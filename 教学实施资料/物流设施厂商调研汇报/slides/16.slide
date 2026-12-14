@@ -1,0 +1,53 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>REGIONAL COMPARISON</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>04 / 三大区域格局</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>江浙领先、东南紧随、西南加速追赶</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 30, marginTop: 16, flex: 1 }}>
+        <Box style={{ width: 660, flexDirection: 'column' }}>
+            <Chart
+                style={{ width: 660, height: 400 }}
+                chartType='barChart'
+                barDirection='column'
+                grouping='clustered'
+                showLegend={false}
+                showDataLabels={true}
+                dataLabelColor='#061F32'
+                legendColor='#44546A'
+                axisColor='#808080'
+                colors={['#061F32']}
+                data={[
+                    ['区域', '样本企业数'],
+                    ['江浙', 20],
+                    ['东南', 12],
+                    ['西南', 6],
+                ]}
+            />
+        </Box>
+        <Box style={{ width: 448, flexDirection: 'column', gap: 14 }}>
+            {[
+                ['江浙｜链条最完整', '从货架、辊筒到整线集成全部本地配套，交付半径短、改单快，适合承接中大型项目。'],
+                ['东南｜集成最强', '深圳的系统集成与东莞佛山的装备制造形成"前店后厂"，出口与 3C、新能源项目多。'],
+                ['西南｜场景最真', '昆船系在烟草、酒类、军工物流沉淀深，成都重庆补货架与输送，本地竞争相对缓和。'],
+            ].map((r, i) => (
+                <Box key={i} style={{ padding: '14px 18px', background: '#F5F7F9', borderLeft: '3px solid ' + (i === 0 ? '#061F32' : i === 1 ? '#001965' : '#08A6F6') }}>
+                    <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#061F32' }}>{r[0]}</Text>
+                    <Text style={{ fontSize: 16, color: '#333333', lineHeight: 1.55, marginTop: 6 }}>{r[1]}</Text>
+                </Box>
+            ))}
+            <Box style={{ padding: '12px 18px', background: '#EAF3FB' }}>
+                <Text style={{ fontSize: 16, color: '#061F32', lineHeight: 1.55 }}>
+                    样本量差异反映集群密度，不代表区域产业全部规模；西南样本少但单体规模大。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 本次调研样本 N=38；江浙=江苏+浙江，东南=广东+福建，西南=四川+重庆+云南。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>16 / 58</Text>
+    </Box>
+</Slide>

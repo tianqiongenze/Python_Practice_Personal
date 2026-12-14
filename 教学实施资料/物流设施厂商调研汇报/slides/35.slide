@@ -1,0 +1,52 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>CORE COMPONENTS</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>06 / 产品与技术图谱</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>核心部件：辊筒已成熟，高端减速机仍在追赶</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ marginTop: 18, flex: 1, flexDirection: 'column' }}>
+        <Box style={{ flexDirection: 'row', gap: 16, height: 300 }}>
+            {[
+                ['已成熟', '国产主导，价格竞争充分', ['电动辊筒', '输送带', '货架型材', '钣金结构件', '普通减速电机'], '#061F32', '#FFFFFF', '#B9D4EC'],
+                ['在追赶', '国产替代进行中，性价比优势', ['伺服系统', 'PLC 与变频器', '读码器 / 工业相机', '中端减速机'], '#0B2E4A', '#FFFFFF', '#B9D4EC'],
+                ['待突破', '高端仍依赖进口，交期与成本受制', ['高端精密减速机', '部分高端传感器', '专用芯片与算法'], '#44546A', '#FFFFFF', '#D6DCE3'],
+            ].map((c, i) => (
+                <Box key={i} style={{ flex: 1, flexDirection: 'column' }}>
+                    <Box style={{ background: c[4], padding: '14px 18px', flexDirection: 'column' }}>
+                        <Text style={{ fontSize: 22, fontWeight: 'bold', color: c[5] }}>{c[0]}</Text>
+                        <Text style={{ fontSize: 14, color: c[6], marginTop: 4 }}>{c[1]}</Text>
+                    </Box>
+                    <Box style={{ background: '#F5F7F9', padding: '14px 18px', flex: 1, flexDirection: 'column', gap: 8 }}>
+                        {c[2].map((it, j) => (
+                            <Box key={j} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                                <Box style={{ width: 4, height: 4, background: '#08A6F6' }} />
+                                <Text style={{ fontSize: 16, color: '#333333' }}>{it}</Text>
+                            </Box>
+                        ))}
+                    </Box>
+                </Box>
+            ))}
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 24, marginTop: 22 }}>
+            <Box style={{ width: 700, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32' }}>国产化程度决定了两类岗位的含金量</Text>
+                <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.65, marginTop: 8 }}>
+                    成熟件对应"装配、质检、备件更换"，门槛低、可替代性强；在追赶与待突破的部件对应"参数调试、故障诊断、品牌替换"，需要懂原理、能查手册、会看波形——这才是高职学生拉开差距的地方。
+                </Text>
+            </Box>
+            <Box style={{ width: 420, padding: '14px 18px', background: '#EAF3FB', borderLeft: '3px solid #08A6F6' }}>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#061F32' }}>教学建议</Text>
+                <Text style={{ fontSize: 16, color: '#333333', lineHeight: 1.6, marginTop: 6 }}>
+                    实训台优先配"伺服 + PLC + 读码器"组合，让学生习惯在品牌差异中找共性，而不是只会一种型号。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 基于行业公开报道与样本企业采购/自製情况归纳；分档为定性判断，不含具体国产化率数字。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>35 / 58</Text>
+    </Box>
+</Slide>

@@ -1,0 +1,62 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>SALARY BAND</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>07 / 岗位与技能要求</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>薪酬带宽：技术岗上限高于管理岗</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 30, marginTop: 16, flex: 1 }}>
+        <Box style={{ width: 700, flexDirection: 'column' }}>
+            <Chart
+                style={{ width: 700, height: 410 }}
+                chartType='barChart'
+                barDirection='bar'
+                grouping='clustered'
+                showLegend={false}
+                showDataLabels={true}
+                dataLabelColor='#061F32'
+                axisColor='#808080'
+                colors={['#001965']}
+                data={[
+                    ['岗位', '月薪中位（万元）'],
+                    ['机械设计工程师', 1.25],
+                    ['电气研发工程师', 1.25],
+                    ['售前规划工程师', 1.15],
+                    ['项目实施工程师', 0.9],
+                    ['售后运维工程师', 0.8],
+                    ['装配 / 质检员', 0.65],
+                ]}
+            />
+        </Box>
+        <Box style={{ width: 438, flexDirection: 'column', gap: 13 }}>
+            <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32' }}>三个读法</Text>
+            <Box style={{ padding: '12px 16px', background: '#F5F7F9' }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32' }}>① 起点低不等于天花板低</Text>
+                <Text style={{ fontSize: 15, color: '#333333', lineHeight: 1.55, marginTop: 4 }}>
+                    运维起薪 0.8 万元，但驻场补贴、加班与项目奖金另计，3 年后可到 1.2–1.5 万元。
+                </Text>
+            </Box>
+            <Box style={{ padding: '12px 16px', background: '#F5F7F9' }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32' }}>② 设计岗高在"门槛"不在"涨幅"</Text>
+                <Text style={{ fontSize: 15, color: '#333333', lineHeight: 1.55, marginTop: 4 }}>
+                    起薪高但要本科 + 3 年经验，涨幅平缓；高职走设计岗通常要先做 2 年拆图。
+                </Text>
+            </Box>
+            <Box style={{ padding: '12px 16px', background: '#F5F7F9' }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32' }}>③ 复合能力溢价明显</Text>
+                <Text style={{ fontSize: 15, color: '#333333', lineHeight: 1.55, marginTop: 4 }}>
+                    "会 PLC + 会排故 + 能出差"的毕业生，起薪可比同班高 20%–30%。
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 13, color: '#808080', lineHeight: 1.5 }}>
+                注：取公开招聘区间中值，未含补贴与奖金；不同城市差异较大，仅作相对比较。
+            </Text>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 猎聘、BOSS 直聘、中国公共招聘网公开薪资区间；江苏六维招聘信息（1–1.5 万元/月）。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>48 / 58</Text>
+    </Box>
+</Slide>

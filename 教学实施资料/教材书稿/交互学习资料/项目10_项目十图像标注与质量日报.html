@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目十 图像标注与质量日报 · 交互学习页</title>
+<style>
+:root{--p:#1B4F72;--a:#E67E22;--ink:#212121;--bg:#F7F9FC;--bd:#D5DBDB;--ok:#2E7D46}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);max-width:960px;margin:0 auto;padding:16px}
+h1{color:var(--p);font-size:1.5em;border-bottom:3px solid var(--p);padding-bottom:8px}
+h2{color:var(--p);font-size:1.15em;margin-top:1.6em}
+.meta{color:#5D6D7E;font-size:.9em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{perspective:900px;min-height:170px;cursor:pointer}
+.face{position:absolute;backface-visibility:hidden;transition:transform .4s;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px;width:100%;box-sizing:border-box}
+.front{transform:rotateY(0)}.back{transform:rotateY(180deg);background:#FDF3E7}
+.card.flip .front{transform:rotateY(180deg)}.card.flip .back{transform:rotateY(0)}
+.grid{display:grid;position:relative}
+.card{position:relative;height:185px}
+.face{position:absolute;height:100%;overflow:auto}
+.tag{display:inline-block;background:var(--p);color:#fff;border-radius:6px;padding:2px 8px;font-size:.8em}
+.scene{color:#5D6D7E;font-size:.9em}.hint{color:var(--a);font-size:.8em;text-align:right}
+ol.steps li{margin:.5em 0}.prog{color:var(--ok);font-weight:700}
+.ans{background:#EEF4FB;border-left:4px solid var(--p);padding:8px}
+button{background:var(--p);color:#fff;border:0;border-radius:6px;padding:6px 14px;cursor:pointer}
+.selfgrade label{margin-right:12px;font-size:.9em}
+table.wp{width:100%;border-collapse:collapse}
+table.wp td,table.wp th{border:1px solid var(--bd);padding:6px;vertical-align:top}
+.wp-name{white-space:nowrap;font-weight:700;background:var(--head,#EBF1F7)}
+.wp-q{color:#5D6D7E;font-size:.9em}
+textarea{width:98%;min-height:44px;font-family:inherit}
+.note{background:#FFF9EC;border:1px solid #E3D5A8;padding:8px;border-radius:8px;font-size:.9em}
+</style></head><body>
+<h1>项目十 图像标注与质量日报</h1>
+<p class="meta">套书：上册｜周次：W10｜工程化项目：w10_daily_report｜载体：雅迪集团重庆基地公司（人物虚构·数值教学改编）</p>
+<h2>① 知识卡（点击翻面自检）</h2>
+<div class="grid">
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B01</div><p>Pillow四步</p><p class="scene">Pillow四步=照片处理流水线：开图→处理→画笔→保存</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：图像原点在左上角——与数学坐标系上下相反，y往下长</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B02</div><p>rectangle标注框</p><p class="scene">rectangle=画框工具：给[左,上,右,下]四个角坐标</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：坐标写反画出反向框——调试先核对左上右下顺序</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B03</div><p>reportlab三件</p><p class="scene">reportlab三件套=排报纸：Paragraph文字/Image贴图/Table表格</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：三件不append进story直接build——零件没上流水线</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B04</div><p>中文字体注册</p><p class="scene">注册字体=给PDF请翻译：TTFont登记后setFont才说中文</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：注册名'ZH'与setFont里名字不一致——两处必须对上</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B05</div><p>四段式日报</p><p class="scene">四段式=新闻倒金字塔：结论先行→分析→异常→附表</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：把结论埋在最后——评委/领导没耐心翻页找重点</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B06</div><p>自动生成价值</p><p class="scene">脚本2分钟出日报 vs 人工排版2小时——一次编写天天受益</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>复利思维：自动化省下的时间是持续的——写脚本才是真摸鱼</p><p class="hint">点击返回</p></div>
+</div></div>
+<h2>② 任务实施核对清单（勾选计进度）</h2>
+<ol class="steps" id="steps"><li><label><input type="checkbox" onchange="prog()">Pillow缩放统一尺寸+红框标注</label></li>
+<li><label><input type="checkbox" onchange="prog()">reportlab注册SimHei中文字体</label></li>
+<li><label><input type="checkbox" onchange="prog()">PDF: 标题+结论+图+表(SimpleTable)</label></li></ol>
+<p class="prog" id="prog"></p>
+<h2>③ 项目自测（先作答，再显示要点并自评）</h2>
+
+<div class="quiz">
+  <p><b>Q1.</b> 划分训练集/验证集时为什么要固定随机种子 `random_state`？</p>
+  <button onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示要点</button>
+  <p class="ans" style="display:none">保证每次运行切分结果一致——结果可复现，才能区分"模型变好了"还是"恰好切到了好数据"。</p>
+  <div class="selfgrade">自评：
+    <label><input type="radio" name="g0" onchange="grade(this,'A')">会</label>
+    <label><input type="radio" name="g0" onchange="grade(this,'B')">基本会</label>
+    <label><input type="radio" name="g0" onchange="grade(this,'C')">需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p><b>Q2.</b> 质量日报自动生成的核心流程有哪几步？</p>
+  <button onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示要点</button>
+  <p class="ans" style="display:none">读取当日数据→计算合格率等指标→按模板渲染→落盘/发送。核心是把"人每天重复做的事"交给程序。</p>
+  <div class="selfgrade">自评：
+    <label><input type="radio" name="g1" onchange="grade(this,'A')">会</label>
+    <label><input type="radio" name="g1" onchange="grade(this,'B')">基本会</label>
+    <label><input type="radio" name="g1" onchange="grade(this,'C')">需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p><b>Q3.</b> 抽检发现某批标注 10% 的框偏移超标，应该怎么办？</p>
+  <button onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示要点</button>
+  <p class="ans" style="display:none">整批退回重标并记录原因，同时检查标注规范是否表述模糊——先治流程，再治个案。</p>
+  <div class="selfgrade">自评：
+    <label><input type="radio" name="g2" onchange="grade(this,'A')">会</label>
+    <label><input type="radio" name="g2" onchange="grade(this,'B')">基本会</label>
+    <label><input type="radio" name="g2" onchange="grade(this,'C')">需复习</label>
+  </div>
+</div>
+<h2>④ 拓展提升（A 层）</h2><p>给日报加"环比"：读取昨日合格率，计算涨跌并在标题用颜色区分（涨绿跌红按厂规）。思考：指标涨跌的通知应该发给谁、以什么频率？</p>
+<h2>⑤ 工作页（六步法·填写自动保存在本机）</h2>
+<table class="wp">
+<tr><td class="wp-name">① 信息单</td><td class="wp-q">本项目要解决什么问题？用到哪些知识？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W10-0',this)"></textarea></td></tr>
+<tr><td class="wp-name">② 计划单</td><td class="wp-q">打算怎么做？分几步？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W10-1',this)"></textarea></td></tr>
+<tr><td class="wp-name">③ 决策单</td><td class="wp-q">方案可行吗/值吗/谁拍板？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W10-2',this)"></textarea></td></tr>
+<tr><td class="wp-name">④ 实施单</td><td class="wp-q">做了什么？证据在哪（截图/commit）？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W10-3',this)"></textarea></td></tr>
+<tr><td class="wp-name">⑤ 检查单</td><td class="wp-q">对照避坑锦囊，逐项打钩结果？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W10-4',this)"></textarea></td></tr>
+<tr><td class="wp-name">⑥ 评价单</td><td class="wp-q">自评档位与理由；互评/教师意见。</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W10-5',this)"></textarea></td></tr></table>
+<p class="note">使用说明：本页为随堂交互资料，勾选/填写内容仅保存在本机浏览器；教材正文与工单为提交与评价依据。资源：工程化项目仓库 <code>w10_daily_report</code>。</p>
+<script>
+function prog(){var b=document.querySelectorAll('#steps input');var n=0;b.forEach(function(x){if(x.checked)n++});
+document.getElementById('prog').textContent='实施进度：'+n+' / '+b.length;localStorage.setItem('W10-steps',JSON.stringify(Array.from(b).map(x=>x.checked)));}
+(function(){var s=localStorage.getItem('W10-steps');if(s){var a=JSON.parse(s);var b=document.querySelectorAll('#steps input');a.forEach(function(v,i){if(b[i])b[i].checked=v});prog();}})();
+function grade(el,g){el.closest('.selfgrade').querySelectorAll('label').forEach(l=>l.style.background='');el.parentElement.style.background='#D5E8D4';localStorage.setItem('项目十-g'+el.name,g);}
+function saveWP(k,ta){localStorage.setItem('wp-'+k,ta.value);}
+(function(){document.querySelectorAll('textarea[oninput^="saveWP"]').forEach(function(ta){var m=ta.getAttribute('oninput').match(/'([^']+)'/);var v=localStorage.getItem('wp-'+m[1]);if(v)ta.value=v;});})();
+</script></body></html>

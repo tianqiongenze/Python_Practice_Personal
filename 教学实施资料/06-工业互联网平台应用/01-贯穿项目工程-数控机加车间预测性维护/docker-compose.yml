@@ -1,0 +1,50 @@
+# 启明智造·数控机加车间预测性维护平台 —— 教学一键部署
+# 对应课程：第 2 周「平台私有化部署实务」
+# 使用：docker compose up -d   （首次拉取镜像约 5~10 分钟）
+# 验证：浏览器打开 http://localhost:8080  （默认租户管理员 tenant@thingsboard.org / tenant）
+services:
+  # ---------------- 时序数据库（模块四） ----------------
+  tdengine:
+    image: tdengine/tdengine:3.3.2.0
+    container_name: workshop-tdengine
+    restart: always
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:6030:6030"       # 原生协议
+      - "${BIND_HOST:-127.0.0.1}:6041:6041"       # RESTful（WebSocket）
+    environment:
+      TAOS_FQDN: tdengine
+    volumes:
+      - tdengine-data:/var/lib/taos
+      - ./sql:/sql:ro                     # 建表脚本挂载，见 sql/tdengine_init.sql
+    healthcheck:
+      test: ["CMD", "taos", "-s", "SELECT SERVER_VERSION();"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+  # ---------------- 工业互联网平台（核心底座） ----------------
+  thingsboard:
+    image: thingsboard/tb-postgres:3.6.3     # 教学推荐 PostgreSQL 持久化版
+    container_name: workshop-thingsboard
+    restart: always
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:8080:9090"       # Web UI 与 HTTP API
+      - "${BIND_HOST:-127.0.0.1}:1883:1883"       # MQTT 设备接入
+      - "${BIND_HOST:-127.0.0.1}:5685:5685/udp"   # LwM2M CoAP（选配，ThingsBoard 默认端口）
+      - "${BIND_HOST:-127.0.0.1}:5687:5687/udp"   # LwM2M CoAP over DTLS（选配，ThingsBoard 默认端口）
+    environment:
+      TB_QUEUE_TYPE: in-memory               # 教学环境内存队列即可
+    volumes:
+      - thingsboard-data:/data
+      - thingsboard-logs:/var/log/thingsboard
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9090/login >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+volumes:
+  tdengine-data:
+  thingsboard-data:
+  thingsboard-logs:

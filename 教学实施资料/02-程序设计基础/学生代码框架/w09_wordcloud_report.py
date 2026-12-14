@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
+# [教学脚手架] 下列导入/变量供 TODO 完成后使用，故标注 noqa 而非删除
 """W09 工业故障分析报告生成系统 —— jieba分词+词云"""
 import os
-from collections import Counter
+from collections import Counter  # noqa: F401
 
 import jieba
-import jieba.analyse
+import jieba.analyse  # noqa: F401
 import matplotlib.pyplot as plt
 
 plt.rcParams["font.sans-serif"] = ["Arial Unicode MS", "SimHei", "Heiti TC"]  # 中文字体
@@ -21,9 +22,9 @@ TEXTS = [
 ] * 3   # ×3扩成48条(可再合并班级语料)
 
 STOP = set("的 了 在 是 请 尽快 处理 影响 生产 班中 巡检 发现 已 挂牌 停机 需 检查".split())
-import os as _os
+import os as _os  # noqa: E402  （置于常量定义之后，教学脚手架）
 FONT = next((f"fonts/{n}" for n in ("ZH_Font.ttf", "SimHei.ttf")
-           if _os.path.exists(f"fonts/{n}")), "SimHei.ttf")  # 资料包字体(含CJK)
+            if _os.path.exists(f"fonts/{n}")), "SimHei.ttf")  # 资料包字体(含CJK)
 
 
 def main():

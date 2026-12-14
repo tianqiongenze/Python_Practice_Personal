@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
+# [教学脚手架] 下列导入/变量供 TODO 完成后使用，故标注 noqa 而非删除
 """W11 工业互联网数据采集系统 —— Modbus采集 + MQTT上报
 前置: 先启动虚拟产线(见README): mini_modbus_server.py 5020 1 与 mini_mqtt_broker.py
 """
-import json
+import json  # noqa: F401
 import time
 
-from pymodbus.client import ModbusTcpClient as Client
+from pymodbus.client import ModbusTcpClient as Client  # noqa: F401
 import paho.mqtt.client as mqtt
 
 PLC_HOST, PLC_PORT = "127.0.0.1", 5020

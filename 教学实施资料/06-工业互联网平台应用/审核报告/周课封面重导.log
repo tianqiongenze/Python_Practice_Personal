@@ -1,0 +1,34 @@
+2026-12-14 08:40:23.413 soffice[73074:40146424] Task policy set failed: 4 ((os/kern) invalid argument)
+convert /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/02-授课PPT/W01_平台认知与架构解析.pptx as a Impress document -> /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W01_平台认知与架构解析.pdf using filter : impress_pdf_Export
+Overwriting: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W01_平台认知与架构解析.pdf
+convert /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/02-授课PPT/W02_平台私有化部署实务.pptx as a Impress document -> /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W02_平台私有化部署实务.pdf using filter : impress_pdf_Export
+Overwriting: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W02_平台私有化部署实务.pdf
+convert /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/02-授课PPT/W03_MQTT设备模拟上云联调.pptx as a Impress document -> /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W03_MQTT设备模拟上云联调.pdf using filter : impress_pdf_Export
+Overwriting: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W03_MQTT设备模拟上云联调.pdf
+convert /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/02-授课PPT/W04_工业网关与协议转换接入.pptx as a Impress document -> /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W04_工业网关与协议转换接入.pdf using filter : impress_pdf_Export
+Overwriting: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W04_工业网关与协议转换接入.pdf
+convert /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/02-授课PPT/W05_物模型构建（一）属性建模.pptx as a Impress document -> /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W05_物模型构建（一）属性建模.pdf using filter : impress_pdf_Export
+Overwriting: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W05_物模型构建（一）属性建模.pdf
+convert /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/02-授课PPT/W06_物模型事件服务与云端反控.pptx as a Impress document -> /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W06_物模型事件服务与云端反控.pdf using filter : impress_pdf_Export
+Overwriting: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W06_物模型事件服务与云端反控.pdf
+convert /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/02-授课PPT/W07_规则引擎与告警链编排.pptx as a Impress document -> /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W07_规则引擎与告警链编排.pdf using filter : impress_pdf_Export
+Overwriting: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W07_规则引擎与告警链编排.pdf
+convert /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/02-授课PPT/W08_工业时序数据库应用.pptx as a Impress document -> /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W08_工业时序数据库应用.pdf using filter : impress_pdf_Export
+Overwriting: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W08_工业时序数据库应用.pdf
+convert /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/02-授课PPT/W09_数据清洗与统计聚合.pptx as a Impress document -> /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W09_数据清洗与统计聚合.pdf using filter : impress_pdf_Export
+Overwriting: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W09_数据清洗与统计聚合.pdf
+convert /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/02-授课PPT/W10_设备健康度评估.pptx as a Impress document -> /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W10_设备健康度评估.pdf using filter : impress_pdf_Export
+Overwriting: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W10_设备健康度评估.pdf
+convert /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/02-授课PPT/W11_孤立森林异常检测.pptx as a Impress document -> /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W11_孤立森林异常检测.pdf using filter : impress_pdf_Export
+Overwriting: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W11_孤立森林异常检测.pdf
+convert /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/02-授课PPT/W12_低代码监控大屏开发.pptx as a Impress document -> /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W12_低代码监控大屏开发.pdf using filter : impress_pdf_Export
+Overwriting: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W12_低代码监控大屏开发.pdf
+convert /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/02-授课PPT/W13_告警工单闭环App.pptx as a Impress document -> /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W13_告警工单闭环App.pdf using filter : impress_pdf_Export
+Overwriting: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W13_告警工单闭环App.pdf
+convert /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/02-授课PPT/W14_综合集成阶段一底座构建.pptx as a Impress document -> /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W14_综合集成阶段一底座构建.pdf using filter : impress_pdf_Export
+Overwriting: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W14_综合集成阶段一底座构建.pdf
+convert /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/02-授课PPT/W15_综合集成阶段二应用交付.pptx as a Impress document -> /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W15_综合集成阶段二应用交付.pdf using filter : impress_pdf_Export
+Overwriting: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W15_综合集成阶段二应用交付.pdf
+convert /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/02-授课PPT/W16_工程验收答辩与期末机试.pptx as a Impress document -> /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W16_工程验收答辩与期末机试.pdf using filter : impress_pdf_Export
+Overwriting: /Users/joelgong/PycharmProjects/ai-course-teaching-resources/06-工业互联网平台应用/09-跨设备阅读版/W16_工程验收答辩与期末机试.pdf
+2026-12-14 08:40:57.650 soffice[73074:40146424] Task policy set failed: 4 ((os/kern) invalid argument)

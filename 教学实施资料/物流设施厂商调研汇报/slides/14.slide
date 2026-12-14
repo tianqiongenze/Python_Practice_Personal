@@ -1,0 +1,53 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>TECHNOLOGY ROADMAP</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>03 / 行业总览：产业链与技术</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>技术路线正从"机械化"走向"柔性智能化"</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ marginTop: 24, flexDirection: 'column', flex: 1 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', height: 3, background: '#061F32' }} />
+        <Box style={{ flexDirection: 'row', gap: 12, marginTop: 0 }}>
+            {[
+                ['1990s', '机械化', '叉车、货架、皮带机', '人搬为主，设备只是工具'],
+                ['2000s', '自动化', '立体库、堆垛机、输送线', '按固定节拍运行，改造成本高'],
+                ['2010s', '信息化', 'WMS/WCS、条码、RFID', '数据上线，库存可视'],
+                ['2020s', '柔性化', 'AGV/AMR、分拣机器人', '可重构，适应多品种小批量'],
+                ['2025+', '智能化', '调度算法、数字孪生、预测维护', '少人化运行，运维前置'],
+            ].map((t, i) => (
+                <Box key={i} style={{ width: 224, flexDirection: 'column' }}>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', height: 28 }}>
+                        <Box style={{ width: 12, height: 12, borderRadius: 6, background: i === 4 ? '#08A6F6' : '#061F32' }} />
+                    </Box>
+                    <Box style={{ background: i === 4 ? '#EAF3FB' : '#F5F7F9', padding: '16px 16px', flexDirection: 'column', marginTop: 6, height: 250 }}>
+                        <Text style={{ fontSize: 24, fontWeight: 'bold', color: i === 4 ? '#08A6F6' : '#99BDED' }}>{t[0]}</Text>
+                        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#061F32', marginTop: 6 }}>{t[1]}</Text>
+                        <Box style={{ height: 1, background: '#D6DCE3', marginTop: 10, marginBottom: 10 }} />
+                        <Text style={{ fontSize: 16, color: '#061F32', lineHeight: 1.5, fontWeight: 'bold' }}>{t[2]}</Text>
+                        <Text style={{ fontSize: 15, color: '#44546A', lineHeight: 1.55, marginTop: 8 }}>{t[3]}</Text>
+                    </Box>
+                </Box>
+            ))}
+        </Box>
+        <Box style={{ marginTop: 26, flexDirection: 'row', gap: 24 }}>
+            <Box style={{ width: 700, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32' }}>越往右，越依赖"会调试、会诊断"的人</Text>
+                <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.65, marginTop: 8 }}>
+                    机械化阶段靠体力与经验，自动化阶段靠固定程序，柔性化与智能化阶段靠参数配置、异常诊断与数据判断。设备越"聪明"，对人的要求越从"操作"转向"排故"。
+                </Text>
+            </Box>
+            <Box style={{ width: 400, padding: '14px 18px', background: '#F5F7F9', borderLeft: '3px solid #061F32' }}>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#061F32' }}>教学落点</Text>
+                <Text style={{ fontSize: 16, color: '#333333', lineHeight: 1.6, marginTop: 6 }}>
+                    课程不能停在"认识设备"，必须进到"改参数、读报警、判故障"。这正是实训室要投的地方。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 基于行业报告与样本企业产品迭代路径归纳；阶段划分为定性框架。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>14 / 58</Text>
+    </Box>
+</Slide>

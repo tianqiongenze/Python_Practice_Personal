@@ -2,7 +2,42 @@
 """《Python编程基础》 环境一键自检（python check_env.py [--deep]）"""
 import sys
 
+# ===== 解释器身份与 numpy 版本门禁（69号轮：防 PyCharm 误选旧环境）=====
+
+
+def _env_guard(min_numpy=2, strict=True):
+    """打印当前解释器身份；numpy 低于要求时给出 PyCharm 排障三步并（严格模式）退出"""
+    exe = sys.executable.replace("\\", "/")
+    env = exe.split("/envs/")[-1].split("/")[0] if "/envs/" in exe else "anaconda-base"
+    print(f"[解释器] {env}  ({exe})")
+    try:
+        import numpy
+        major = int(numpy.__version__.split(".")[0])
+        if major >= min_numpy:
+            print(f"[numpy  ] {numpy.__version__}  OK")
+            return True
+        print(f"[numpy  ] {numpy.__version__}  ✗ 需要 numpy>={min_numpy}.0")
+    except ImportError:
+        print(f"[numpy  ] 未安装（需要 numpy>={min_numpy}.0）")
+    print("=" * 58)
+    print("❗ numpy 版本异常：大概率是 PyCharm 选错了旧解释器环境。")
+    print("   排障三步：")
+    print("   1) PyCharm 右下角解释器 → Add New Interpreter → Conda Environment")
+    print("      → 选择本课程环境（02包=py02 / 03包=pp03 / 05包=ai48）")
+    print("   2) 终端执行: conda activate 课程环境名")
+    print("   3) 重装依赖: pip install -r requirements.txt")
+    print("   详见《软件操作指南/05-PyCharm使用指南.md》'numpy版本异常'排障一节。")
+    print("=" * 58)
+    if strict:
+        sys.exit(1)
+    return False
+
+
+_env_guard(min_numpy=2, strict=False)
+
+
 DEEP = "--deep" in sys.argv
+
 
 def imp(mod):
     def f():
@@ -11,12 +46,14 @@ def imp(mod):
         return getattr(m, "__version__", "ok")
     return f
 
+
 def font(path):
     def f():
         import os
         assert os.path.exists(path), "缺少字体: " + path
         return "OK"
     return f
+
 
 def fileexists(path):
     def f():
@@ -25,15 +62,18 @@ def fileexists(path):
         return ""
     return f
 
+
 def port(host, p):
     def f():
         import socket
-        s = socket.create_connection((host, p), timeout=2); s.close()
+        s = socket.create_connection((host, p), timeout=2)
+        s.close()
         return f"port {p} ✓"
     return f
 
 
 ok = warn = fail = 0
+
 
 def check(name, need, fn):
     global ok, warn, fail
@@ -49,7 +89,14 @@ def check(name, need, fn):
             print(f"[WARN] {name}（按周可选）—— {e}")
             warn += 1
 
-check("Python≥3.12", True, lambda: (__import__("sys").version_info >= (3, 12) and "v%d.%d" % sys.version_info[:2]) or (_ for _ in ()).throw(RuntimeError(sys.version.split()[0])))
+
+def _py_ver():
+    if sys.version_info >= (3, 12):
+        return "v%d.%d" % sys.version_info[:2]
+    raise RuntimeError(sys.version.split()[0])
+
+
+check("Python≥3.12", True, _py_ver)
 check("jieba", False, imp("jieba"))
 check("wordcloud", False, imp("wordcloud"))
 check("Pillow", False, imp("PIL"))

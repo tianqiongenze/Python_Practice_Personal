@@ -1,19 +1,20 @@
 # -*- coding: utf-8 -*-
+# [教学脚手架] 下列导入/变量供 TODO 完成后使用，故标注 noqa 而非删除
 """W10 工业图像处理与报告生成 —— Pillow标注 + reportlab PDF"""
 import os
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw  # noqa: F401
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import (Image as RLImage, Paragraph, SimpleDocTemplate,
+from reportlab.platypus import (Image as RLImage, Paragraph, SimpleDocTemplate,  # noqa: F401
                                 Spacer, Table, TableStyle)
 from reportlab.lib.styles import getSampleStyleSheet
 
 import os as _os
 FONT = next((f"fonts/{n}" for n in ("ZH_Font.ttf", "SimHei.ttf")
-           if _os.path.exists(f"fonts/{n}")), "SimHei.ttf")
+            if _os.path.exists(f"fonts/{n}")), "SimHei.ttf")
 pdfmetrics.registerFont(TTFont("ZH", FONT))          # 中文字体注册(勿删)
 pdfmetrics.registerFont(TTFont("SimHei", FONT))
 
@@ -31,7 +32,7 @@ def make_marked_image(src, dst):
 
 def build_pdf(img_path):
     """TODO-2: 生成PDF日报(标题+结论段+标注图+统计表)"""
-    doc = SimpleDocTemplate("质量日报.pdf", pagesize=A4,
+    doc = SimpleDocTemplate("质量日报.pdf", pagesize=A4,  # noqa: F841
                             leftMargin=20 * mm, rightMargin=20 * mm)
     styles = getSampleStyleSheet()
     styles["Title"].fontName = "SimHei"

@@ -226,7 +226,9 @@ PyCharm 底部工具栏有一排图标，找到 **Commit** 标签页（或快捷
 ### 6.2 克隆仓库（File → New from VCS）
 
 1. 启动 PyCharm → 欢迎界面点击 **Get from VCS**（或菜单 File → New → Project from Version Control）
-2. URL 栏粘贴仓库地址：`https://github.com/你的用户名/py-homework.git`
+2. URL 栏粘贴仓库地址（两平台都是网页仓库页点 **Code/克隆** 按钮复制）：
+   - GitHub：`https://github.com/你的用户名/py-homework.git`
+   - Gitee：`https://gitee.com/你的用户名/py-homework.git`
 3. Directory 选择课程包路径
 4. 点击 **Clone**
 5. 克隆完成后 PyCharm 自动打开项目
@@ -267,10 +269,18 @@ PyCharm 底部工具栏有一排图标，找到 **Commit** 标签页（或快捷
 
 1. 按 `Ctrl+Shift+K`（macOS `⌘⇧K`）打开 **Push** 对话框
 2. 看到要推送的提交列表 → 点击 **Push**
-3. 首次推送会弹出登录框：
-   - **GitHub**：输入用户名和密码/Token
-   - **Gitee**：输入用户名和私人令牌（不是登录密码）
+3. 首次推送会弹出登录框（推荐先在 PyCharm 设置里登录账号，见下方"账号登录"）：
+   - **GitHub**：Token 登录（Settings → Version Control → GitHub → + → Use Token）
+   - **Gitee**：私人令牌登录（Settings → Version Control → Gitee → + → Use Token）
 4. 推送成功后右下角弹出通知 "Push successful"
+
+**PyCharm 账号登录（两平台可同时登录，一次配置终身免密）**：
+
+| 步骤 | GitHub | Gitee |
+|---|---|---|
+| PyCharm 设置 | Settings → Version Control → **GitHub** → + | Settings → Version Control → **Gitee** → + |
+| 获取令牌（浏览器） | 头像 → Settings → Developer settings → Personal access tokens → 勾 `repo` | 头像 → 设置 → 私人令牌 → 勾 `projects` |
+| 登录方式 | Log In via GitHub（浏览器授权）或 Use Token | Use Token（粘贴令牌） |
 
 ### 6.7 拉取更新（Ctrl+T / ⌘T）
 
@@ -353,6 +363,11 @@ Thumbs.db
 | 新建分支 | 右下角分支名→New | 右下角分支名→New |
 | 切换分支 | 右下角分支名→选择 | 右下角分支名→选择 |
 | 解决冲突 | 弹窗自动提示 | 弹窗自动提示 |
+
+### 6.12 双仓并推与平台切换（进阶·A层）
+
+- **双仓备份**：Git → Manage Remotes → **+** 添加第二远程（名称 `gitee`/`github`，URL 填另一平台地址）→ `git push origin dev` + `git push gitee dev` 分别推
+- **平台切换**：Git → Manage Remotes → 编辑 origin 的 URL 换成另一平台地址（等价 `git remote set-url`，详见第十节）
 
 ---
 

@@ -1,0 +1,7 @@
+# W11 孤立森林检测 工程真跑留档（pp03 实测，rc=0）
+稳态样本：1099｜孤立森林检出 33 点，精确率 97%（基准 33 点 / 97%）
+对照 3σ 法：仅检出 2 点 —— 双变量模型显著优于单变量阈值
+[图已保存] w11_iforest.png
+
+[stderr]
+findfont: Failed to find font weight bold for PingFang SC, now using 600.

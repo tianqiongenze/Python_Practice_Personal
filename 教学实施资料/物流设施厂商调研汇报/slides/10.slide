@@ -1,0 +1,65 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>SAMPLE PROFILE</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>02 / 调研设计与样本结构</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>38 家样本：江浙为主、制造与集成为主</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 28, marginTop: 14, flex: 1 }}>
+        <Box style={{ width: 560, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#061F32' }}>区域分布（家）</Text>
+            <Chart
+                style={{ width: 560, height: 300 }}
+                chartType='doughnutChart'
+                showLegend={true}
+                showDataLabels={true}
+                legendColor='#44546A'
+                dataLabelColor='#FFFFFF'
+                colors={['#061F32', '#001965', '#08A6F6', '#99BDED', '#808080']}
+                data={[
+                    ['区域', '企业数'],
+                    ['江苏', 10],
+                    ['浙江', 10],
+                    ['广东', 8],
+                    ['西南', 6],
+                    ['福建', 4],
+                ]}
+            />
+            <Text style={{ fontSize: 15, color: '#44546A', lineHeight: 1.5, marginTop: 4 }}>
+                江浙合计 20 家，占样本 53%，与两省装备制造集群密度一致。
+            </Text>
+        </Box>
+        <Box style={{ width: 552, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#061F32' }}>主营类别（家）</Text>
+            <Chart
+                style={{ width: 552, height: 300 }}
+                chartType='barChart'
+                barDirection='bar'
+                grouping='clustered'
+                showLegend={false}
+                showDataLabels={true}
+                dataLabelColor='#061F32'
+                axisColor='#808080'
+                colors={['#001965']}
+                data={[
+                    ['主营', '企业数'],
+                    ['系统集成与总包', 9],
+                    ['货架 / 立体库', 9],
+                    ['输送分拣装备', 8],
+                    ['叉车 / 搬运设备', 5],
+                    ['机器人 / AGV', 5],
+                    ['输送带 / 配套件', 2],
+                ]}
+            />
+            <Text style={{ fontSize: 15, color: '#44546A', lineHeight: 1.5, marginTop: 4 }}>
+                集成商与货架企业各 9 家，是承接项目、用人最多的两类主体。
+            </Text>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 样本企业公开资料整理（企查查、企业官网、行业展会名录）。N=38。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>10 / 58</Text>
+    </Box>
+</Slide>

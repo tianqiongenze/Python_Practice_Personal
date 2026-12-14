@@ -1,0 +1,118 @@
+# -*- coding: utf-8 -*-
+"""严格审查：生成件 vs 通知原件（附件3 / 附件5）的格式一致性。"""
+import sys
+from docx import Document
+from docx.oxml.ns import qn
+
+SRC = r"D:\现代制造\信息资料\（word版本）关于组建重庆市高等学校微专业建设指导委员会的通知.docx"
+D = r"D:\现代制造\信息资料"
+AI = D + r"\附件5-委员申报表-人工智能类微专业建设指导委员会（宫宇伟）.docx"
+SE = D + r"\附件5-委员申报表-软件信息服务类微专业建设指导委员会（宫宇伟）.docx"
+F3 = D + r"\附件3-委员申报汇总表（宫宇伟）.docx"
+
+
+def grid(tb):
+    """返回 (行数, 列数, 合并签名列表)"""
+    rows, cols = len(tb.rows), len(tb.columns)
+    merges = []
+    for ri, row in enumerate(tb.rows):
+        seen = {}
+        for ci, c in enumerate(row.cells):
+            key = id(c._tc)
+            if key not in seen:
+                seen[key] = ci
+            else:
+                merges.append((ri + 1, seen[key] + 1, ci + 1))
+    return rows, cols, merges
+
+
+def labels(tb):
+    out = []
+    for ri, row in enumerate(tb.rows):
+        cells, seen = [], set()
+        for c in row.cells:
+            if id(c._tc) in seen:
+                continue
+            seen.add(id(c._tc))
+            cells.append(c.text.strip())
+        out.append(cells)
+    return out
+
+
+def shaded(tb):
+    n = 0
+    for row in tb.rows:
+        for c in row.cells:
+            tcPr = c._tc.tcPr
+            if tcPr is None:
+                continue
+            shd = tcPr.find(qn('w:shd'))
+            if shd is not None and shd.get(qn('w:fill')) not in (None, 'auto', 'FFFFFF'):
+                n += 1
+    return n
+
+
+def pageinfo(doc):
+    s = doc.sections[0]
+    return round(s.page_width.cm, 1), round(s.page_height.cm, 1), round(s.top_margin.cm, 2), round(s.left_margin.cm, 2)
+
+
+def paras(doc):
+    return [p.text.strip() for p in doc.paragraphs if p.text.strip()]
+
+
+src = Document(SRC)
+src5 = src.tables[4]
+src3 = src.tables[2]
+
+print("=" * 62)
+print("【附件5】原件 vs 生成件")
+print("=" * 62)
+r0, c0, m0 = grid(src5)
+print("原件：%d 行 × %d 列，合并 %d 处，底纹格 %d，页面 %s" % (r0, c0, len(m0), shaded(src5), pageinfo(src)))
+print("原件列宽:", [round(x.width.cm, 2) if x.width else None for x in src5.columns])
+
+for tag, path in (("人工智能类", AI), ("软件信息服务类", SE)):
+    d = Document(path)
+    tb = d.tables[0]
+    r, c, m = grid(tb)
+    ps = paras(d)
+    print("\n--- %s ---" % tag)
+    print("行×列：%d × %d（原件 %d × %d）%s" % (r, c, r0, c0, "✔" if (r, c) == (r0, c0) else "✘"))
+    print("合并数：%d（原件 %d）%s" % (len(m), len(m0), "✔" if len(m) == len(m0) else "✘"))
+    print("底纹格：%d（原件 0）%s" % (shaded(tb), "✔" if shaded(tb) == 0 else "✘"))
+    print("页面：%s（原件 %s）%s" % (pageinfo(d), pageinfo(src),
+                                    "✔" if pageinfo(d)[:2] == pageinfo(src)[:2] else "✘"))
+    print("段落：", ps[:4])
+    print("列宽:", [round(x.width.cm, 2) if x.width else None for x in tb.columns])
+    # 标签逐项比对
+    gen = labels(tb)
+    exp = labels(src5)
+    bad = []
+    for i in range(min(len(gen), len(exp))):
+        a, b = gen[i], exp[i]
+        if i in (0, 1, 2, 3, 4, 5, 6, 7, 9, 11, 12):
+            # 仅比对标签位（第1格）
+            if a and b and a[0] != b[0]:
+                bad.append((i + 1, a[0], b[0]))
+    print("标签差异:", bad if bad else "无 ✔")
+    print("末尾两行标签:", gen[-2][0].split("\n")[0], "/", gen[-1][0].split("\n")[0])
+
+print("\n" + "=" * 62)
+print("【附件3】原件 vs 生成件")
+print("=" * 62)
+r3, c3, m3 = grid(src3)
+print("原件：%d 行 × %d 列，合并 %d，页面 %s" % (r3, c3, len(m3), pageinfo(src)))
+print("原件表头:", labels(src3)[0])
+print("原件列宽:", [round(x.width.cm, 2) if x.width else None for x in src3.columns])
+d3 = Document(F3)
+t3 = d3.tables[0]
+r, c, m = grid(t3)
+print("\n生成件：%d 行 × %d 列，合并 %d，页面 %s" % (r, c, len(m), pageinfo(d3)))
+print("生成件表头:", labels(t3)[0])
+print("列数一致:", "✔" if c == c3 else "✘ (%d vs %d)" % (c, c3))
+print("表头一致:", "✔" if labels(t3)[0] == labels(src3)[0] else "✘")
+print("段落：", paras(d3))
+print("数据行:")
+for row in labels(t3)[1:]:
+    print("  ", row)

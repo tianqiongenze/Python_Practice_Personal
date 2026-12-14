@@ -1,0 +1,68 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>JOB 05 · PRE-SALES</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>07 / 岗位与技能要求</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>售前规划：方案能力是溢价来源</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 26, marginTop: 16, flex: 1 }}>
+        <Box style={{ width: 340, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32', lineHeight: 1.4 }}>把客户的一句话，变成可报价的方案</Text>
+            <Text style={{ fontSize: 16, color: '#333333', lineHeight: 1.65, marginTop: 10 }}>
+                售前不是"画个图"，而是把产能、场地、SKU、节拍翻译成设备清单与投资额。它决定了项目能不能拿下，也决定了后面实施有多难。
+            </Text>
+            <Box style={{ height: 1, background: '#E7E6E6', marginTop: 14, marginBottom: 14 }} />
+            <Text style={{ fontSize: 15, color: '#44546A', lineHeight: 1.6 }}>
+                这个岗位招人少、要求高，通常要 3 年以上现场经验才转得过去，不适合作为高职毕业生的首岗，但适合作为 5 年后的目标岗。
+            </Text>
+            <Box style={{ marginTop: 'auto', padding: '12px 16px', background: '#EAF3FB' }}>
+                <Text style={{ fontSize: 15, color: '#061F32', lineHeight: 1.5 }}>高职适配：低（首岗）。可作为职业发展目标写入培养方案。</Text>
+            </Box>
+        </Box>
+        <Box style={{ width: 776, flexDirection: 'column' }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'stretch', gap: 0 }}>
+                {[
+                    ['输入', '客户需求', '产能、SKU、场地、预算、工期'],
+                    ['处理', '勘测与设计', '布局、选型、节拍计算、投资估算'],
+                    ['输出', '方案与报价', '方案书、布局图、设备清单、PPT 汇报'],
+                ].map((s, i) => (
+                    <Box key={i} style={{ flex: 1, flexDirection: 'column' }}>
+                        <Box style={{ background: i === 1 ? '#061F32' : '#EAF3FB', padding: '14px 16px', flexDirection: 'column', height: 168 }}>
+                            <Text style={{ fontSize: 13, color: i === 1 ? '#08A6F6' : '#808080' }}>{s[0]}</Text>
+                            <Text style={{ fontSize: 19, fontWeight: 'bold', color: i === 1 ? '#FFFFFF' : '#061F32', marginTop: 4 }}>{s[1]}</Text>
+                            <Text style={{ fontSize: 14, color: i === 1 ? '#D6E6F5' : '#44546A', marginTop: 10, lineHeight: 1.55 }}>{s[2]}</Text>
+                        </Box>
+                        {i < 2 && <Box style={{ height: 3, background: '#99BDED' }} />}
+                    </Box>
+                ))}
+            </Box>
+            <Box style={{ marginTop: 18, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32' }}>四项核心能力</Text>
+                <Box style={{ flexDirection: 'row', gap: 12, marginTop: 10 }}>
+                    {[
+                        ['空间想象', '看懂厂房图，能在 CAD 里排布局'],
+                        ['数据测算', '按件型与节拍算设备数量'],
+                        ['表达呈现', 'PPT 讲清方案与收益'],
+                        ['成本意识', '知道每一项配置对应的钱'],
+                    ].map((c, i) => (
+                        <Box key={i} style={{ flex: 1, padding: '12px 14px', background: '#F5F7F9', borderTop: '3px solid #061F32' }}>
+                            <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32' }}>{c[0]}</Text>
+                            <Text style={{ fontSize: 14, color: '#333333', lineHeight: 1.5, marginTop: 4 }}>{c[1]}</Text>
+                        </Box>
+                    ))}
+                </Box>
+            </Box>
+            <Box style={{ marginTop: 16, padding: '12px 16px', background: '#F5F7F9', borderLeft: '3px solid #08A6F6' }}>
+                <Text style={{ fontSize: 15, color: '#333333', lineHeight: 1.55 }}>
+                    教学落点：把"物流系统规划"课从背概念改成做方案——给定一个厂房尺寸与日出货量，让学生排出布局并算出设备数量。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 招聘平台售前规划/方案工程师岗位要求抽样；企业售前流程访谈归纳。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>44 / 58</Text>
+    </Box>
+</Slide>

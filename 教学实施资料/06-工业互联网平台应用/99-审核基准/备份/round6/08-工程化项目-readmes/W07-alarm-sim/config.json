@@ -1,0 +1,11 @@
+{
+  "week": 7,
+  "project": "alarm-sim",
+  "data_dir": "../../01-贯穿项目工程-数控机加车间预测性维护/analysis/output",
+  "params": {
+    "trig": 70.0,
+    "hold": 12,
+    "clear": 65.0,
+    "clear_hold": 60
+  }
+}

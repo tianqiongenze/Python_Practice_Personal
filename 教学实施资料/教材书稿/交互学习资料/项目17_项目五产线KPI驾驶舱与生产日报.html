@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目五 产线 KPI 驾驶舱与生产日报 · 交互学习页</title>
+<style>
+:root{--p:#1B4F72;--a:#E67E22;--ink:#212121;--bg:#F7F9FC;--bd:#D5DBDB;--ok:#2E7D46}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);max-width:960px;margin:0 auto;padding:16px}
+h1{color:var(--p);font-size:1.5em;border-bottom:3px solid var(--p);padding-bottom:8px}
+h2{color:var(--p);font-size:1.15em;margin-top:1.6em}
+.meta{color:#5D6D7E;font-size:.9em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{perspective:900px;min-height:170px;cursor:pointer}
+.face{position:absolute;backface-visibility:hidden;transition:transform .4s;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px;width:100%;box-sizing:border-box}
+.front{transform:rotateY(0)}.back{transform:rotateY(180deg);background:#FDF3E7}
+.card.flip .front{transform:rotateY(180deg)}.card.flip .back{transform:rotateY(0)}
+.grid{display:grid;position:relative}
+.card{position:relative;height:185px}
+.face{position:absolute;height:100%;overflow:auto}
+.tag{display:inline-block;background:var(--p);color:#fff;border-radius:6px;padding:2px 8px;font-size:.8em}
+.scene{color:#5D6D7E;font-size:.9em}.hint{color:var(--a);font-size:.8em;text-align:right}
+ol.steps li{margin:.5em 0}.prog{color:var(--ok);font-weight:700}
+.ans{background:#EEF4FB;border-left:4px solid var(--p);padding:8px}
+button{background:var(--p);color:#fff;border:0;border-radius:6px;padding:6px 14px;cursor:pointer}
+.selfgrade label{margin-right:12px;font-size:.9em}
+table.wp{width:100%;border-collapse:collapse}
+table.wp td,table.wp th{border:1px solid var(--bd);padding:6px;vertical-align:top}
+.wp-name{white-space:nowrap;font-weight:700;background:var(--head,#EBF1F7)}
+.wp-q{color:#5D6D7E;font-size:.9em}
+textarea{width:98%;min-height:44px;font-family:inherit}
+.note{background:#FFF9EC;border:1px solid #E3D5A8;padding:8px;border-radius:8px;font-size:.9em}
+</style></head><body>
+<h1>项目五 产线 KPI 驾驶舱与生产日报</h1>
+<p class="meta">套书：下册｜周次：W05｜工程化项目：p33_kpi_cockpit｜载体：雅迪集团重庆基地公司（人物虚构·数值教学改编）</p>
+<h2>① 知识卡（点击翻面自检）</h2>
+<div class="grid">
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B01</div><p>Streamlit脚本式交互</p><p class="scene">Streamlit=整页重放的幻灯片：每次点交互从头跑一遍脚本</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：用Web框架思维写全局状态——重跑虽笨但可预测，cache治重算</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B02</div><p>cache缓存</p><p class="scene">@st.cache_data=给函数盖'已算'章：参数不变直接取上次结果</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：数据更新了还拿旧缓存——记得clear或设TTL过期时间</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B03</div><p>st.metric指标卡</p><p class="scene">st.metric=大字报KPI卡：数字+涨跌箭头一眼看板</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：delta正负好坏想当然——停机数上升是坏事，delta_color要对</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B04</div><p>Plotly交互图</p><p class="scene">Plotly=会动会说话的图：悬停看数/框选放大/图例开关</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：matplotlib对象塞给plotly_chart——两套体系不互通，统一用一</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B05</div><p>Jinja2模板</p><p class="scene">Jinja2=填空合同：{{变量}}挖坑，render时数据填坑</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：模板里拼SQL/逻辑——模板只管样式，逻辑留在Python侧</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B06</div><p>四段式日报</p><p class="scene">四段式=新闻倒金字塔：概览→分析→异常→附表（与02课W10同口径）</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：两课各写一套格式——统一模板思维，资产可迁移</p><p class="hint">点击返回</p></div>
+</div></div>
+<h2>② 任务实施核对清单（勾选计进度）</h2>
+<ol class="steps" id="steps"><li><label><input type="checkbox" onchange="prog()">跑通starter最小仪表盘</label></li>
+<li><label><input type="checkbox" onchange="prog()">5个KPI: 趋势/良率/状态灯/告警/对标</label></li>
+<li><label><input type="checkbox" onchange="prog()">侧栏筛选(日期+设备)+cache_data</label></li></ol>
+<p class="prog" id="prog"></p>
+<h2>③ 项目自测（先作答，再显示要点并自评）</h2>
+
+<div class="quiz">
+  <p><b>Q1.</b> 产线合格率的口径为什么必须写清分母？举一种会被操纵的口径。</p>
+  <button onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示要点</button>
+  <p class="ans" style="display:none">分母含不含返修/复检件直接改变数值；如"只算当日交检且一次通过"会低估真实水平——先定口径再算数，口径写入报表脚注。</p>
+  <div class="selfgrade">自评：
+    <label><input type="radio" name="g0" onchange="grade(this,'A')">会</label>
+    <label><input type="radio" name="g0" onchange="grade(this,'B')">基本会</label>
+    <label><input type="radio" name="g0" onchange="grade(this,'C')">需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p><b>Q2.</b> 日报自动化流水线的四个环节是什么？</p>
+  <button onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示要点</button>
+  <p class="ans" style="display:none">取数（当日数据过滤）→ 计算（KPI 汇总）→ 渲染（模板/图表）→ 分发（落盘/邮件）。每一环节独立可测试。</p>
+  <div class="selfgrade">自评：
+    <label><input type="radio" name="g1" onchange="grade(this,'A')">会</label>
+    <label><input type="radio" name="g1" onchange="grade(this,'B')">基本会</label>
+    <label><input type="radio" name="g1" onchange="grade(this,'C')">需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p><b>Q3.</b> 图表中的"环比上涨"要用涨跌色区分，为什么工业报表常"跌红涨绿"以外的规范也可能存在？</p>
+  <button onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示要点</button>
+  <p class="ans" style="display:none">颜色语义随行业/地域习惯而变（股市红涨绿跌、仪表盘绿好红坏）——颜色必须配图例或文字说明，不能只靠颜色传义（色弱不友好）。</p>
+  <div class="selfgrade">自评：
+    <label><input type="radio" name="g2" onchange="grade(this,'A')">会</label>
+    <label><input type="radio" name="g2" onchange="grade(this,'B')">基本会</label>
+    <label><input type="radio" name="g2" onchange="grade(this,'C')">需复习</label>
+  </div>
+</div>
+<h2>④ 拓展提升（A 层）</h2><p>给驾驶舱加"钻取"：点击某日 KPI 可查看当日明细行。思考钻取层级设计到几层合适、每层给谁看。</p>
+<h2>⑤ 工作页（六步法·填写自动保存在本机）</h2>
+<table class="wp">
+<tr><td class="wp-name">① 信息单</td><td class="wp-q">本项目要解决什么问题？用到哪些知识？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W05-0',this)"></textarea></td></tr>
+<tr><td class="wp-name">② 计划单</td><td class="wp-q">打算怎么做？分几步？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W05-1',this)"></textarea></td></tr>
+<tr><td class="wp-name">③ 决策单</td><td class="wp-q">方案可行吗/值吗/谁拍板？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W05-2',this)"></textarea></td></tr>
+<tr><td class="wp-name">④ 实施单</td><td class="wp-q">做了什么？证据在哪（截图/commit）？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W05-3',this)"></textarea></td></tr>
+<tr><td class="wp-name">⑤ 检查单</td><td class="wp-q">对照避坑锦囊，逐项打钩结果？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W05-4',this)"></textarea></td></tr>
+<tr><td class="wp-name">⑥ 评价单</td><td class="wp-q">自评档位与理由；互评/教师意见。</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W05-5',this)"></textarea></td></tr></table>
+<p class="note">使用说明：本页为随堂交互资料，勾选/填写内容仅保存在本机浏览器；教材正文与工单为提交与评价依据。资源：工程化项目仓库 <code>p33_kpi_cockpit</code>。</p>
+<script>
+function prog(){var b=document.querySelectorAll('#steps input');var n=0;b.forEach(function(x){if(x.checked)n++});
+document.getElementById('prog').textContent='实施进度：'+n+' / '+b.length;localStorage.setItem('W05-steps',JSON.stringify(Array.from(b).map(x=>x.checked)));}
+(function(){var s=localStorage.getItem('W05-steps');if(s){var a=JSON.parse(s);var b=document.querySelectorAll('#steps input');a.forEach(function(v,i){if(b[i])b[i].checked=v});prog();}})();
+function grade(el,g){el.closest('.selfgrade').querySelectorAll('label').forEach(l=>l.style.background='');el.parentElement.style.background='#D5E8D4';localStorage.setItem('项目五-g'+el.name,g);}
+function saveWP(k,ta){localStorage.setItem('wp-'+k,ta.value);}
+(function(){document.querySelectorAll('textarea[oninput^="saveWP"]').forEach(function(ta){var m=ta.getAttribute('oninput').match(/'([^']+)'/);var v=localStorage.getItem('wp-'+m[1]);if(v)ta.value=v;});})();
+</script></body></html>

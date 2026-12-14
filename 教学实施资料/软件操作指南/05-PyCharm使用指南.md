@@ -1,6 +1,6 @@
 # PyCharm 使用指南（课程版·详细）
 
-![PyCharm界面与三步](图/pycharm.png)
+![PyCharm界面·conda配置五步·验证三查](图/pycharm.png)
 
 > **适用课程**：02-Python编程基础 / 03-Python程序设计（项目实战）/ 05-AI应用基础（48课时版）
 > **版本**：PyCharm Community Edition 2025.x（免费开源版，无需注册）
@@ -114,73 +114,95 @@ PyCharm CE 支持打开和编辑 `.ipynb` 文件（需安装 Jupyter 插件）�
 | 复制行 | Ctrl+D | ⌘D |
 | 删除行 | Ctrl+Y | ⌘⌫ |
 
-## 七、在 PyCharm 中使用 Git（详细）
+## 七、在 PyCharm 中使用 Git（详细·GitHub/Gitee 双仓支持）
 
-> PyCharm CE 内置 Git 支持，无需安装插件。以下操作以 2025.x 版为准（以官网最新为准）。
-> 完整的 Git 操作指南见 `03-Git与GitHub-Gitee使用指南.md`，此处聚焦 PyCharm 中的操作细节。
+> PyCharm CE 内置 Git 支持，无需安装插件。以下操作以 2025.x 版为准。
+> **本课程支持两种代码托管平台**——操作完全平行，只是"账号、仓库地址、令牌"三处不同：
+>
+> | | GitHub（首选） | Gitee（备选·国内快） |
+> |---|---|---|
+> | 网址 | github.com | gitee.com |
+> | 仓库地址形如 | `https://github.com/用户名/仓库.git` | `https://gitee.com/用户名/仓库.git` |
+> | 推送密码 | Personal Access Token | 私人令牌 |
+> | 何时用 | 能正常访问时 | GitHub超时/克隆慢(>30秒)时切换 |
+>
+> 完整 Git 命令与切换流程见 `03-Git与GitHub-Gitee使用指南.md`。
 
-### 7.1 克隆仓库
+### 7.1 克隆仓库（双仓地址都这么贴）
 
-1. 启动 PyCharm → 欢迎界面点击 **Get from VCS**（或菜单 File → New → Project from Version Control）
-2. URL 栏粘贴仓库地址：`https://github.com/你的用户名/py-homework.git`
-3. Directory 选择课程包路径
-4. 点击 **Clone** → 克隆完成后自动打开项目
+1. 启动 PyCharm → 欢迎界面点 **Get from VCS**（或 File → New → Project from Version Control）
+2. URL 栏粘贴**你的仓库地址**（两平台都在网页仓库页点绿色 **Code/克隆** 按钮复制）：
+   - GitHub：`https://github.com/你的用户名/py-homework.git`
+   - Gitee：`https://gitee.com/你的用户名/py-homework.git`
+3. Directory 选课程包路径 → 点 **Clone** → 完成后自动打开项目
 
-> ⚠️ 克隆超时？先在终端用 `git clone` 命令完成，再用 File → Open 打开克隆目录
+> ⚠️ GitHub 克隆超时？两个办法：①先在终端 `git clone` 再 File→Open 打开目录；②按 03-Git指南第十节两步切换到 Gitee
 
-### 7.2 提交代码（Ctrl+K / ⌘K）
+### 7.2 PyCharm 里登录 GitHub 账号（一次配置，终身免密）
 
-1. 按 `Ctrl+K`（macOS `⌘K`）打开 **Commit Changes** 对话框
-2. 左侧列表勾选要提交的文件
-3. **Commit Message** 输入提交信息（带前缀 `feat:`/`fix:`/`docs:` 等）
-4. 点击 **Commit**
+1. 菜单 **File → Settings**（macOS：PyCharm → Settings）→ 左侧 **Version Control → GitHub**
+2. 点 **+** → **Log In via GitHub**（会打开浏览器授权）或 **Use Token**（粘贴 Token）
+3. 登录后列表显示你的账号 = 后续 push 不再要密码
 
-> 💡 PyCharm 会在提交前自动检查代码（语法错误会提示），比命令行多一层保护
+**Token 怎么来**（浏览器操作）：
+GitHub → 右上头像 → **Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token** → 勾选 `repo` 权限 → 生成 → **立即复制**（只显示一次）→ 回到 PyCharm 粘贴
 
-### 7.3 推送代码（Ctrl+Shift+K / ⌘⇧K）
+### 7.3 PyCharm 里登录 Gitee 账号（同理）
+
+1. **File → Settings → Version Control → Gitee**（没有此项点 **+** 添加 Gitee 插件，PyCharm 2025 已内置）
+2. 点 **+** → **Use Token** → 粘贴私人令牌
+
+**私人令牌怎么来**（浏览器操作）：
+Gitee → 右上头像 → **设置 → 私人令牌 → 生成新令牌** → 勾选 `projects` 权限 → 提交 → **立即复制** → 回到 PyCharm 粘贴
+
+> 💡 两个账号可以同时登录——本地仓库推 GitHub 还是 Gitee 取决于它的远程地址，与登录无关
+
+### 7.4 提交代码（Ctrl+K / ⌘K）——两平台操作完全相同
+
+1. 按 `Ctrl+K`（macOS `⌘K`）打开 **Commit** 对话框
+2. 左侧勾选要提交的文件
+3. **Commit Message** 按前缀规范写：`feat: 完成W5数据清洗` / `fix: 修复阈值判断`
+4. 点 **Commit**
+
+> 💡 PyCharm 提交前自动做代码检查（语法错误会拦提示）——比命令行多一层保护
+
+### 7.5 推送代码（Ctrl+Shift+K / ⌘⇧K）
 
 1. 按 `Ctrl+Shift+K`（macOS `⌘⇧K`）打开 **Push** 对话框
-2. 看到要推送的提交列表 → 点击 **Push**
-3. 首次推送弹出登录框：
-   - GitHub：输入用户名和 Personal Access Token（不是登录密码）
-   - Gitee：输入用户名和私人令牌
-4. 推送成功后右下角弹出 "Push successful" ✅
+2. 确认提交列表 → 点 **Push**
+3. 已按 7.2/7.3 登录过 → 直接推送成功，右下角弹 "Push successful" ✅
+4. 没登录过 → 首次弹登录框：GitHub 选 Token 登录 / Gitee 选私人令牌
 
-### 7.4 拉取更新（Ctrl+T / ⌘T）
+**推错了平台/想换平台？改远程地址**：
+菜单 **Git → Manage Remotes**（旧版 VCS → Git → Remotes）→ 选中 origin → 编辑 URL：
+- 换成 GitHub：`https://github.com/你的用户名/仓库.git`
+- 换成 Gitee：`https://gitee.com/你的用户名/仓库.git`
 
-1. 按 `Ctrl+T`（macOS `⌘T`）→ 选择 **Merge**
-2. PyCharm 自动拉取并合并
+> 等价命令行：`git remote set-url origin 新地址`（验证：`git remote -v`）
 
-### 7.5 分支管理
+### 7.6 拉取更新（Ctrl+T / ⌘T）——两平台相同
 
-- **右下角**显示当前分支名（如 `main` 或 `dev`）
-- 点击分支名 → 弹出分支菜单：
-  - **+ New Branch**：新建分支
-  - 选择已有分支切换
-  - **Delete**：删除分支
+按 `Ctrl+T`（macOS `⌘T`）→ 选 **Merge** → 自动拉取合并；有冲突见 7.8
 
-### 7.6 查看提交历史
+### 7.7 分支管理与提交历史
 
-底部 **Git** 标签页 → **Log** 子标签：
-- 树状图显示所有提交（提交信息、作者、时间、哈希）
-- 双击某次提交查看该次改动详情
-- 右键提交 → **Checkout Revision** 回到那个版本
+- **右下角**显示当前分支（main/dev）→ 点击可 New Branch / 切换 / Delete
+- 底部 **Git → Log** 标签：树状提交历史；双击看改动详情；右键 → Checkout Revision 回到该版本
 
-> 教师审查代码时主要看提交历史——提交次数太少或 message 都是 "test" 会被扣分
+> 教师审查代码就看这个提交历史——提交太少或 message 全是 "test" 会扣工程素养分
 
-### 7.7 解决冲突（三窗合并视图）
+### 7.8 解决冲突（三窗合并视图）——两平台相同
 
-当 pull/merge 产生冲突时：
-1. PyCharm 弹出 **Merge Conflicts** 对话框
-2. 选择冲突文件 → 点击 **Merge**
-3. 三窗合并视图：
-   - **左窗**：你本地的版本
-   - **中间**：合并结果
-   - **右窗**：云端/队友的版本
-4. 点击左右窗的 **»** / **«** 箭头选择接受哪一边
-5. 合并完成 → **Apply** → Commit + Push
+pull/merge 冲突时：弹窗选冲突文件 → **Merge** → 三窗视图（左=本地/中=结果/右=云端）→ 点 **»**/«** 箭头取舍 → **Apply** → Commit + Push
 
-### 7.8 Git 快捷键速查
+### 7.9 GitHub/Gitee 双仓并推（进阶·A层选读）
+
+想让代码同时备份在两个平台（A层推荐）：
+1. **Git → Manage Remotes** → **+** 添加第二个远程：名称填 `gitee`（或 `github`），URL 填另一平台地址
+2. 推送时分别推：`git push origin dev`（主平台）+ `git push gitee dev`（备份平台）
+3. 或 PyCharm Push 对话框里下拉选择目标远程逐个推
+
+### 7.10 Git 快捷键速查（两平台通用）
 
 | 操作 | Windows | macOS |
 |---|---|---|
@@ -189,12 +211,61 @@ PyCharm CE 支持打开和编辑 `.ipynb` 文件（需安装 Jupyter 插件）�
 | 拉取 | Ctrl+T | ⌘T |
 | 查看历史 | 底部 Git 标签页 | 底部 Git 标签页 |
 | 新建分支 | 右下角分支名→New | 右下角分支名→New |
+| 管理远程 | Git → Manage Remotes | Git → Manage Remotes |
 
-## 八、常见问题
+## 八、排障专题：numpy 版本异常（69号轮新增·高频）
+
+> 现象：在 PyCharm 里点运行，报
+> `A module that was compiled using NumPy 1.x cannot be run in NumPy 2.x...`，
+> 或 `AttributeError: module 'numpy' has no attribute 'float_'/'ptp'...`，
+> 程序随即崩溃。
+
+### 8.1 根因（一句话版）
+
+**PyCharm 当前解释器不是本课程环境**——它指向了一个装有 numpy 1.x 时代旧包的环境
+（本机 anaconda 的 `envs` 目录下常有多个历史环境：py27/py37/py38-tensorflow 等，
+numpy 全是 1.16~1.26；而三课程环境统一 numpy 2.x）。
+新课代码按 numpy 2.x 编写，旧环境一跑就炸。
+
+### 8.2 三步修复（照做即好）
+
+1. **换解释器**：PyCharm 右下角点当前解释器名 → `Add New Interpreter` →
+   `Add Local Interpreter` → 左侧选 `Conda Environment` →
+   `Existing environment` → 选对应课程环境：
+   | 课程包 | 环境名 | 解释器路径示例 |
+   |---|---|---|
+   | 02-程序设计基础 | `py02` | `/opt/anaconda3/envs/py02/bin/python` |
+   | 03-项目实战 | `pp03` | `/opt/anaconda3/envs/pp03/bin/python` |
+   | 05-AI应用基础 | `ai48` | `/opt/anaconda3/envs/ai48/bin/python` |
+   （找不到 Conda 选项就用 `System Interpreter` / `Virtualenv`，直接指向上表路径同样有效）
+2. **确认激活**：PyCharm 底部 Terminal 执行 `conda activate 课程环境名`，
+   再 `python -c "import numpy; print(numpy.__version__)"` 应 ≥ 2.0。
+3. **重装依赖**（仅当仍报缺包）：在课程环境里
+   `pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple`。
+
+### 8.3 两种报错对照表
+
+| 报错关键字 | 含义 | 处置 |
+|---|---|---|
+| `compiled using NumPy 1.x cannot be run in NumPy 2.x` | 环境里有旧编译包（旧 torch/sklearn 等）跑在 numpy 2.x 上 | 换课程环境；或 `pip install --upgrade torch scikit-learn`（升包不降 numpy） |
+| `module 'numpy' has no attribute 'float_'` 等 AttributeError | 新代码跑在旧 numpy 1.x 上（属性已被 2.x 删除/更名） | 换课程环境（numpy≥2.0），不要改代码迁就旧版 |
+| `numpy.core.multiarray failed to import` | 混装：pip 与 conda 包互相覆盖 | `pip uninstall numpy` 后重装一次 |
+
+### 8.4 防呆自检
+
+每包根目录的 `check_env.py` 已内置**解释器身份 + numpy 版本门禁**：
+跑 `python check_env.py`，第一行就会打印你当前在哪个环境、numpy 几点几；
+不对会红字给出上面三步并退出——**先跑它，再跑代码**。
+
+> 铁律：**升包不降级**——永远把 torch/sklearn 等升到兼容 numpy 2.x 的新版，
+> 不要把 numpy 降回 1.x 迁就旧包（会连锁炸出更多坑）。
+
+## 九、常见问题
 
 - **解释器标红**：删掉 `.idea` 文件夹重新打开项目（File → Open → 重新选目录）
 - **运行灰色**：没配置运行目标——右键文件 → Run
 - **太卡**：关掉多余插件（Settings → Plugins），或轻量场景用 Jupyter
 - **commit 按钮灰色**：没有改动或改动未暂存——先按 Ctrl+K 勾选文件
-- **push 报 403/401**：GitHub 不再支持密码，需用 Personal Access Token（见 `03-Git与GitHub-Gitee使用指南.md` 第九节Q1）
+- **push 报 403/401**：两平台都不再支持登录密码——GitHub 用 Personal Access Token、Gitee 用私人令牌（PyCharm 内配置见 7.2/7.3；浏览器生成令牌步骤也在其中）
+- **GitHub 连不上/克隆超时**：切换 Gitee——先在 gitee.com 建同名仓库，再 PyCharm 里 Git → Manage Remotes 把 origin 的 URL 换成 Gitee 地址（详见 7.5 换平台步骤与 03-Git指南第十节）
 - **push 报 rejected**：云端有新提交，先 Ctrl+T 拉取更新再推送

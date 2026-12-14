@@ -1,0 +1,214 @@
+# -*- coding: utf-8 -*-
+"""按通知原件规格重建：附件5（15行×7列）+ 附件3（横向A4，13列）。"""
+import os
+
+OUT = r"C:/Users/Lenovo/AppData/Local/Temp/wb_form2"
+os.makedirs(OUT, exist_ok=True)
+
+COMMON = dict(name="宫宇伟", gender="男", birth="1985.10", title="高级工程师", post="专业负责人",
+              party="群众", school="泰莱大学 计算机科学与技术专业人工智能方向 2025 年 3 月",
+              edu="硕士研究生", degree="硕士", unit="重庆现代制造职业学院",
+              phone="13910603562", mail="javanetgongzheng@aliyun.com",
+              addr="重庆市永川区文荟路 666 号", zipcode="402160")
+
+AI = dict(
+    committee="人工智能类微专业建设指导委员会",
+    current=[
+        "1. 重庆现代制造职业学院智能控制学院工业互联网应用专业负责人（2025.07 至今），主持专业建设、人才培养方案修订与课程体系设计。",
+        "2. 智能控制学院 AI 与大数据领域学术委员会委员，负责推动人工智能、大数据技术与工业生产控制场景的融合落地。",
+        "3. 重庆市教育评估院人工智能领域教育评估监测专家（2026.04 聘任，聘期五年），参与人工智能领域教育评估与监测工作。",
+    ],
+    history=[
+        ("2025.07—至今", "重庆现代制造职业学院", "专业负责人",
+         "主持专业建设、企业级项目开发与教学实施；牵头工业企业 AI 知识库平台等智能化改造项目群的需求分析与方案设计。"),
+        ("2022.01—至今", "尼恩硬核架构师班", "企业联席导师",
+         "负责架构师课程设计与优化、就业指导，承担架构设计辅导与架构师技术面试辅导。"),
+        ("2022.01—2023.12", "优管家消费金融电商平台", "技术总监",
+         "主持 PHP 后端向 Java 技术栈迁移；负责消费金融千亿级数据中台（ETL 数据分析平台、流批一体数据湖仓、用户画像）与智能推荐服务的架构设计与实现。"),
+        ("2020.06—2022.01", "北京开课吧科技有限公司", "资深架构师／技术总监／讲师",
+         "负责信息推送业务中台、订单交易中台、课程推荐业务中台及技术中台、数据中台的架构设计与演进；承担阿里巴巴 Java 编程规约课程、架构师之路课程的课程设计与授课。"),
+        ("2014.02—2016.04", "北京亿沃特科技有限公司", "资深架构师",
+         "负责南水北调东线、中线工程集成平台设计；城市水资源管理、水务管理系统架构设计；水资源监控大数据平台架构设计与实现。"),
+        ("2012.11—2014.02", "北京润宇国际科技有限公司", "架构师",
+         "负责中国商品城电商平台促销活动中心、财务结算及支付中心架构设计与基础框架设计。"),
+        ("2010.10—2012.11", "北京无限立通通讯技术有限责任公司", "Java 高级工程师",
+         "负责中国移动 MAS 通信产品 2.0／3.0 版本、彩信 Push 服务、商户管家多版本研发；ADC 平台短信、彩信推送模块架构重构与优化。"),
+    ],
+    achievements=[
+        "1. 专业建设：主持工业互联网应用专业人才培养方案修订、课程设计与专业团队建设；牵头学校人工智能技术应用、大数据技术应用等新专业申报与备案工作。",
+        "2. 课程教学：承担多个专业大学生职业生涯规划、就业指导及创新创业课程授课与竞赛指导，获校级比赛优秀指导教师。",
+        "3. 评审与标准：多次担任人工智能、大模型、智能体等领域竞赛评委；作为学术委员会委员参与学校新教师教师资格教学能力考核评审；受聘重庆市教育评估院人工智能领域教育评估监测专家。",
+        "4. 科研项目：主持重庆市教委科研计划重点项目《基于大数据和 AI 的“千人千面”个性化智能课程资源系统研究与构建》。",
+    ],
+)
+
+SE = dict(
+    committee="软件信息服务类微专业建设指导委员会",
+    current=[
+        "1. 重庆现代制造职业学院智能控制学院工业互联网应用专业负责人（2025.07 至今），主持专业建设、人才培养方案修订与课程体系设计，重点面向工业软件应用与智能制造系统集成方向。",
+        "2. 智能控制学院 AI 与大数据领域学术委员会委员，负责软件与数据技术在工业生产控制环节的融合应用与落地。",
+        "3. 重庆市教育评估院人工智能领域教育评估监测专家（2026.04 聘任，聘期五年），参与相关领域教育评估与监测工作。",
+    ],
+    history=[
+        ("2025.07—至今", "重庆现代制造职业学院", "专业负责人",
+         "主持工业互联网应用专业建设与课程体系设计；牵头工业企业 AI 知识库平台等系统集成类项目的需求分析与总体设计。"),
+        ("2022.01—至今", "尼恩硬核架构师班", "企业联席导师",
+         "负责架构师课程体系设计与优化、就业指导，承担架构设计与技术面试辅导。"),
+        ("2022.01—2023.12", "优管家消费金融电商平台", "技术总监",
+         "主持 PHP 向 Java 的技术栈迁移与系统重构；负责千亿级数据中台（ETL 数据分析平台、流批一体数据湖仓、用户画像）及智能推荐服务的架构设计与实现。"),
+        ("2020.06—2022.01", "北京开课吧科技有限公司", "资深架构师／技术总监／讲师",
+         "负责信息推送、订单交易、课程推荐等业务中台及技术中台、数据中台的架构设计与演进；承担 Java 编程规范、架构师之路课程的课程设计与授课。"),
+        ("2014.02—2016.04", "北京亿沃特科技有限公司", "资深架构师",
+         "负责南水北调东线、中线工程集成平台设计；城市水资源管理、水务管理系统架构设计；水资源监控大数据平台设计与实现。"),
+        ("2012.11—2014.02", "北京润宇国际科技有限公司", "架构师",
+         "负责中国商品城电商平台促销活动中心、财务结算及支付中心架构设计与基础框架设计。"),
+        ("2010.10—2012.11", "北京无限立通通讯技术有限责任公司", "Java 高级工程师",
+         "负责中国移动 MAS 通信产品 2.0／3.0 版本、彩信 Push 服务、商户管家多版本研发；ADC 平台短信与彩信推送模块架构重构。"),
+    ],
+    achievements=[
+        "1. 专业与课程建设：主持工业互联网应用专业人才培养方案修订与课程体系设计，牵头人工智能技术应用、大数据技术应用等新专业申报与备案；承担职业生涯规划、就业指导、创新创业课程授课与竞赛指导，获校级比赛优秀指导教师。",
+        "2. 软件类教学资源建设：将企业级 Java 架构、微服务、数据中台、流批一体等工程实践转化为课程案例，承担架构师课程体系设计与授课。",
+        "3. 评审与标准：多次担任人工智能、大模型、智能体等领域竞赛评委；参与学校新教师教师资格教学能力考核评审；受聘重庆市教育评估院人工智能领域教育评估监测专家。",
+        "4. 科研项目：主持重庆市教委科研计划重点项目《基于大数据和 AI 的“千人千面”个性化智能课程资源系统研究与构建》。",
+    ],
+)
+
+CSS5 = """
+<style>
+  @page { size: A4 portrait; }
+  body { font-family: "宋体",SimSun,serif; font-size: 11pt; line-height: 1.5; }
+  p { margin: 0; }
+  .attach { font-family: "方正黑体_GBK","黑体",SimHei; font-size: 16pt; margin: 0 0 10pt 0; }
+  .title { font-family: "方正小标宋_GBK","宋体",SimSun; font-size: 16pt; font-weight: bold;
+           text-align: center; margin: 0 0 12pt 0; }
+  .sub { font-size: 14pt; margin: 0 0 4pt 0; }
+  table { border-collapse: collapse; width: 14.82cm; table-layout: fixed; }
+  td { border: 1px solid #000000; padding: 3pt 4pt; font-family: "宋体",SimSun,serif;
+       font-size: 11pt; line-height: 1.45; vertical-align: middle; word-wrap: break-word; }
+  td.lbl { text-align: center; font-size: 10.5pt; }
+  td.val { font-size: 12pt; }
+  td.sec { text-align: center; font-size: 11pt; }
+  td.body11 { font-size: 11pt; vertical-align: top; text-align: justify; }
+  .note { font-size: 10.5pt; margin-top: 6pt; }
+  .r { text-align: right; }
+  .ind { text-indent: 22pt; }
+</style>
+"""
+
+
+def hist_html(items):
+    out = []
+    for period, org, role, desc in items:
+        out.append("<p><b>%s</b>　%s　%s</p><p class='ind'>%s</p>" % (period, org, role, desc))
+    return "".join(out)
+
+
+def build5(d, path):
+    c = COMMON
+    r = []
+    r.append("<tr><td class='lbl' style='width:1.99cm'>姓名</td><td class='val' style='width:2.25cm'>%s</td>"
+             "<td class='lbl' colspan='2' style='width:1.75cm'>性别</td><td class='val' style='width:2.25cm'>%s</td>"
+             "<td class='lbl' style='width:2.25cm'>出生年月</td><td class='val' style='width:4.33cm'>%s</td></tr>"
+             % (c["name"], c["gender"], c["birth"]))
+    r.append("<tr><td class='lbl'>职称</td><td class='val'>%s</td><td class='lbl' colspan='2'>职务</td>"
+             "<td class='val'>%s</td><td class='lbl'>政治面貌</td><td class='val'>%s</td></tr>"
+             % (c["title"], c["post"], c["party"]))
+    r.append("<tr><td class='lbl' colspan='3'>最后毕业院校、专业与时间</td><td class='val' colspan='4'>%s</td></tr>" % c["school"])
+    r.append("<tr><td class='lbl'>最高学历</td><td class='val' colspan='4'>%s</td><td class='lbl'>最高学位</td>"
+             "<td class='val'>%s</td></tr>" % (c["edu"], c["degree"]))
+    r.append("<tr><td class='lbl'>工作单位</td><td class='val' colspan='4'>%s</td><td class='lbl'>手机号码</td>"
+             "<td class='val'>%s</td></tr>" % (c["unit"], c["phone"]))
+    r.append("<tr><td class='lbl'>电子邮箱</td><td class='val' colspan='6'>%s</td></tr>" % c["mail"])
+    r.append("<tr><td class='lbl'>通讯地址</td><td class='val' colspan='4'>%s</td><td class='lbl'>邮政编码</td>"
+             "<td class='val'>%s</td></tr>" % (c["addr"], c["zipcode"]))
+
+    r.append("<tr><td class='sec' colspan='7'>现任相关教学、专业团体及职务</td></tr>")
+    r.append("<tr><td class='body11' colspan='7'>%s</td></tr>" % "".join("<p>%s</p>" % x for x in d["current"]))
+
+    r.append("<tr><td class='sec' colspan='7'>相关专业工作经历</td></tr>")
+    r.append("<tr><td class='body11' colspan='7'>%s</td></tr>" % hist_html(d["history"]))
+
+    r.append("<tr><td class='sec' colspan='7'>近五年相关教学或管理工作业绩</td></tr>")
+    r.append("<tr><td class='body11' colspan='7'>%s</td></tr>" % "".join("<p>%s</p>" % x for x in d["achievements"]))
+
+    r.append("<tr><td class='body11' colspan='7'><p><b>个人声明</b></p>"
+             "<p class='ind'>本人知悉指导委员会的各项工作要求，自愿参加指导委员会，愿意为重庆市高等教育事业做出应有的贡献。</p>"
+             "<p class='ind'>申请人姓名：%s　　　　　　手机号码：%s</p>"
+             "<p class='r'>2026 年 10 月 20 日</p></td></tr>" % (c["name"], c["phone"]))
+
+    r.append("<tr><td class='body11' colspan='7'><p><b>单位推荐意见</b></p>"
+             "<p class='ind'>本单位知悉指导委员会的各项工作要求，认为%s同志符合指导委员会要求的条件，"
+             "同意推荐其参加指导委员会工作，并为其提供必要的人财物支持。</p>"
+             "<p class='r' style='margin-top:36pt'>（单位盖章）</p>"
+             "<p class='r'>年　　月　　日</p></td></tr>" % c["name"])
+
+    html = (CSS5 + "<p class='attach'>附件5</p>"
+            + "<p class='title'>重庆市高等学校微专业建设指导委员会委员申报表</p>"
+            + "<p class='sub'>申报指导委员会名称：%s</p>" % d["committee"]
+            + "<table>" + "".join(r) + "</table>"
+            + "<p class='note'>注：同时申报 2 个指导委员会委员，需分别填表。</p>")
+    open(path, "w", encoding="utf-8").write(html)
+    return html
+
+
+# ---------------- 附件3 ----------------
+CSS3 = """
+<style>
+  @page { size: A4 landscape; }
+  body { font-family: "宋体",SimSun,serif; font-size: 10.5pt; line-height: 1.4; }
+  p { margin: 0; }
+  .attach { font-family: "方正黑体_GBK","黑体",SimHei; font-size: 16pt; margin: 0 0 8pt 0; }
+  .title { font-family: "方正小标宋_GBK","宋体",SimSun; font-size: 16pt; font-weight: bold;
+           text-align: center; margin: 0 0 10pt 0; }
+  .head { font-size: 11pt; margin: 0 0 4pt 0; }
+  table { border-collapse: collapse; width: 26.74cm; table-layout: fixed; }
+  td { border: 1px solid #000000; padding: 2pt 3pt; font-size: 8.5pt; line-height: 1.3;
+       vertical-align: middle; word-wrap: break-word; text-align: center; }
+  td.h { font-size: 8.5pt; }
+  td.l { text-align: left; }
+  .note { font-size: 10.5pt; margin-top: 5pt; }
+</style>
+"""
+
+F3_ROWS = [
+    ["1", "人工智能类微专业建设指导委员会", "宫宇伟", "男", "高级工程师", "专业负责人", "1985.10",
+     "重庆现代制造职业学院", "人工智能技术应用、大数据技术应用",
+     "主持市教委科研计划重点项目 1 项；牵头人工智能技术应用、大数据技术应用专业申报备案；"
+     "市教育评估院 AI 领域评估监测专家", "13910603562", "javanetgongzheng@aliyun.com", "—"],
+    ["2", "软件信息服务类微专业建设指导委员会", "宫宇伟", "男", "高级工程师", "专业负责人", "1985.10",
+     "重庆现代制造职业学院", "软件架构、数据中台、工业软件与系统集成",
+     "主持市教委科研计划重点项目 1 项；15 年软件研发与架构经历（Java／微服务／数据中台）；"
+     "校级优秀指导教师", "13910603562", "javanetgongzheng@aliyun.com", "—"],
+]
+
+F3_HEAD = ["序号", "指导委员会名称", "姓名", "性别", "职称", "职务", "出生年月", "工作单位",
+           "主要专业领域", "最高教学或管理奖项（或业绩）", "手机号码", "电子邮件", "备注"]
+F3_W = ["1.49cm", "2.5cm", "1.25cm", "1.5cm", "1.5cm", "1.75cm", "2.25cm", "2.25cm",
+        "3.0cm", "3.25cm", "2.25cm", "2.25cm", "2.25cm"]
+
+
+def build3(path):
+    cols = ""
+    head = "".join("<td class='h' style='width:%s'><b>%s</b></td>" % (w, h) for w, h in zip(F3_W, F3_HEAD))
+    rows = []
+    for d in F3_ROWS:
+        cells = []
+        for i, v in enumerate(d):
+            cls = "l" if i in (1, 7, 8, 9, 11) else ""
+            cells.append("<td class='%s' style='width:%s'>%s</td>" % (cls, F3_W[i], v))
+        rows.append("<tr>%s</tr>" % "".join(cells))
+    html = (CSS3 + "<p class='attach'>附件3</p>"
+            + "<p class='title'>重庆市高等学校微专业建设指导委员会委员申报汇总表</p>"
+            + "<p class='head'>学校名称（盖章）：　　　　　　　　　　联系人：　　　　　　　手机号码：　　　　　　　电子邮箱：</p>"
+            + "<table><colgroup>" + cols + "</colgroup><tr>%s</tr>%s</table>" % (head, "".join(rows))
+            + "<p class='note'>注：1.本表序号和指导委员会名称参照附件 1 填写。</p>"
+            + "<p class='note'>　　2.同一指导委员会推荐人选请按优先推荐顺序排序。</p>")
+    open(path, "w", encoding="utf-8").write(html)
+    return html
+
+
+if __name__ == "__main__":
+    a = build5(AI, os.path.join(OUT, "ai5.html"))
+    b = build5(SE, os.path.join(OUT, "se5.html"))
+    c = build3(os.path.join(OUT, "f3.html"))
+    print("附件5-AI %d 字 / 附件5-SE %d 字 / 附件3 %d 字" % (len(a), len(b), len(c)))

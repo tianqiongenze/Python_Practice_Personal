@@ -1,0 +1,80 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>JOB 06 · ASSEMBLY &amp; QC</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>07 / 岗位与技能要求</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>装配质检：高职毕业生的第一站</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 28, marginTop: 16, flex: 1 }}>
+        <Box style={{ width: 268, flexDirection: 'column' }}>
+            <Box style={{ background: '#061F32', padding: '16px 18px', flexDirection: 'column' }}>
+                <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#FFFFFF' }}>装配钳工 / 电工</Text>
+                <Text style={{ fontSize: 13, color: '#B9D4EC', marginTop: 3 }}>质检员 / 调试员</Text>
+            </Box>
+            <Box style={{ background: '#F5F7F9', padding: '14px 18px', flexDirection: 'column', gap: 9 }}>
+                <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                    <Text style={{ fontSize: 14, color: '#44546A' }}>学历</Text>
+                    <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#061F32' }}>中职 / 大专</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                    <Text style={{ fontSize: 14, color: '#44546A' }}>月薪</Text>
+                    <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#061F32' }}>0.5–0.8 万元</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                    <Text style={{ fontSize: 14, color: '#44546A' }}>特点</Text>
+                    <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#061F32' }}>上手快、可计件</Text>
+                </Box>
+            </Box>
+            <Box style={{ marginTop: 12, padding: '11px 15px', background: '#EAF3FB' }}>
+                <Text style={{ fontSize: 14, color: '#061F32', lineHeight: 1.5 }}>
+                    适配：最高（首岗）。3–6 个月可独立作业，是进入行业的低门槛入口。
+                </Text>
+            </Box>
+        </Box>
+        <Box style={{ width: 560, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32' }}>四道工序</Text>
+            <Box style={{ marginTop: 10, flexDirection: 'column', gap: 8 }}>
+                {[
+                    ['识图备料', '看装配图与 BOM，核对零件与标准件'],
+                    ['部件装配', '按扭矩与间隙要求组装，做标记'],
+                    ['整机接线', '按电气图接线、编号、压端子'],
+                    ['出厂测试', '空载/负载试运行，记录参数与问题'],
+                ].map((s, i) => (
+                    <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: '10px 14px', background: i % 2 === 0 ? '#F5F7F9' : '#FFFFFF', border: '1px solid #E7E6E6' }}>
+                        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#99BDED', width: 22 }}>{i + 1}</Text>
+                        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32', width: 96 }}>{s[0]}</Text>
+                        <Text style={{ fontSize: 15, color: '#333333', flex: 1, lineHeight: 1.4 }}>{s[1]}</Text>
+                    </Box>
+                ))}
+            </Box>
+        </Box>
+        <Box style={{ width: 268, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32' }}>技能与素养</Text>
+            <Box style={{ marginTop: 10, flexDirection: 'column', gap: 7 }}>
+                {[
+                    '机械/电气图纸识读',
+                    '常用工具与量具',
+                    '扭矩、间隙、平行度',
+                    '接线规范与线号管理',
+                    '5S 与安全生产',
+                ].map((s, i) => (
+                    <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                        <Box style={{ width: 5, height: 5, background: '#08A6F6' }} />
+                        <Text style={{ fontSize: 15, color: '#333333' }}>{s}</Text>
+                    </Box>
+                ))}
+            </Box>
+            <Box style={{ marginTop: 14, padding: '11px 14px', background: '#F5F7F9' }}>
+                <Text style={{ fontSize: 14, color: '#44546A', lineHeight: 1.5 }}>
+                    这一岗最容易被忽视，却是企业判断"这个人能不能留"的第一道筛子。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 泰州润杰等企业招聘信息（生产管理/装配岗、大专学历）；招聘平台装配钳工/质检员岗位抽样。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>45 / 58</Text>
+    </Box>
+</Slide>

@@ -1,0 +1,51 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>VALUE CHAIN</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>03 / 行业总览：产业链与技术</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>产业链六段，价值集中在集成与核心部件</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ marginTop: 20, flexDirection: 'column', flex: 1 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'stretch', gap: 8 }}>
+            {[
+                ['01', '原材料与型材', '钢材、铝型材、皮带、电机', '毛利低', '#EAF3FB', '#061F32'],
+                ['02', '核心部件', '辊筒、减速机、伺服、读码器', '毛利中高', '#D6E6F5', '#061F32'],
+                ['03', '单机装备', '堆垛机、穿梭车、分拣机、AGV', '规模效应', '#B9D4EC', '#061F32'],
+                ['04', '系统集成', '方案设计、WMS/WCS、总包交付', '价值最高', '#061F32', '#FFFFFF'],
+                ['05', '软件与数据', '调度算法、数字孪生、预测维护', '高毛利', '#001965', '#FFFFFF'],
+                ['06', '运维服务', '驻场维保、备件、改造升级', '现金流稳', '#0B2E4A', '#FFFFFF'],
+            ].map((c, i) => (
+                <Box key={i} style={{ width: 184, flexDirection: 'column' }}>
+                    <Box style={{ height: 132, background: c[4], padding: '14px 14px', flexDirection: 'column', justifyContent: 'space-between' }}>
+                        <Text style={{ fontSize: 14, fontWeight: 'bold', color: c[5], opacity: 0.75 }}>{c[0]}</Text>
+                        <Text style={{ fontSize: 19, fontWeight: 'bold', color: c[5], lineHeight: 1.35 }}>{c[1]}</Text>
+                    </Box>
+                    <Box style={{ padding: '12px 14px', background: '#F5F7F9', flex: 1 }}>
+                        <Text style={{ fontSize: 15, color: '#333333', lineHeight: 1.55 }}>{c[2]}</Text>
+                        <Text style={{ fontSize: 14, color: '#08A6F6', marginTop: 6, fontWeight: 'bold' }}>{c[3]}</Text>
+                    </Box>
+                </Box>
+            ))}
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 26, marginTop: 22 }}>
+            <Box style={{ width: 700, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32' }}>三段能力，对应三类企业</Text>
+                <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.65, marginTop: 8 }}>
+                    做单机的是制造型企业（如诺力、中力、顺力），做集成的是项目型企业（如今天国际、昆船智能、中鼎集成），做软件与运维的是服务型企业。三者用人结构不同：制造看工艺与装配，集成看调试与协调，服务看诊断与响应。
+                </Text>
+            </Box>
+            <Box style={{ width: 400, padding: '14px 18px', background: '#EAF3FB', borderLeft: '3px solid #08A6F6' }}>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#061F32' }}>对专业的直接含义</Text>
+                <Text style={{ fontSize: 16, color: '#333333', lineHeight: 1.6, marginTop: 6 }}>
+                    高职不必去抢"算法"和"方案"，主战场在 03–06 段的安装、调试、运维与改造——这四段用人最多、学历门槛最匹配。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 基于 38 家样本企业主营业务归纳；毛利率为行业定性判断，非企业披露数据。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>12 / 58</Text>
+    </Box>
+</Slide>

@@ -1,0 +1,51 @@
+# -*- coding: utf-8 -*-
+"""实训14：接口一致性校验 —— 三件套交叉核对"""
+import json
+
+# %% [markdown]
+# ## 任务背景
+# 集成阶段 90% 的故障源于接口不一致。三件套：Token 表 / 点位表 / 数据源清单。
+# 本实训实现交叉校验器：任一引用断裂都要在集成前暴露。
+
+# %%
+token_table = [
+    {"device": "CNC-01", "owner": "接入组", "token": "T-A1"},
+    {"device": "CNC-02", "owner": "接入组", "token": "T-B2"},
+    {"device": "CNC-03", "owner": "接入组", "token": "T-C3"},
+    {"device": "workshop-plc", "owner": "建模组", "token": "T-P4"},
+]
+point_table = [
+    {"device": "CNC-01", "telemetry": ["spindle_speed", "vibration", "bearing_temp"]},
+    {"device": "CNC-02", "telemetry": ["spindle_speed", "vibration", "bearing_temp"]},
+    {"device": "CNC-03", "telemetry": ["spindle_speed", "vibration", "bearing_temp"]},
+    {"device": "workshop-plc", "telemetry": ["x_position", "spindle_load", "air_pressure"]},
+]
+datasource = [
+    {"widget": "rt-curve", "device": "CNC-02", "key": "vibration"},
+    {"widget": "topology", "device": "CNC-04", "key": "status"},   # ← 故意埋一个冲突
+    {"widget": "workorder", "device": "workshop-plc", "key": "air_pressure"},
+]
+
+# %%
+tokens = {t["device"] for t in token_table}
+points = {p["device"] for p in point_table}
+print("=== 交叉校验 ===")
+problems = []
+miss = points - tokens
+if miss: problems.append(f"点位表引用了 Token 表不存在的设备：{miss}")
+for d in datasource:
+#@ANS 校验数据源引用的设备是否已在 Token 表注册
+    if d["device"] not in tokens:
+#@END
+        problems.append(f"大屏组件 {d['widget']} 引用未注册设备：{d['device']}")
+    elif d["key"] not in next((p["telemetry"] for p in point_table if p["device"] == d["device"]), []):
+        problems.append(f"大屏组件 {d['widget']} 引用的遥测键 {d['key']} 不在该设备点位表")
+for p in problems:
+    print("  [冲突]", p)
+if not problems:
+    print("  全部一致 —— PASS")
+
+# %%
+print("\n=== 校验汇总 ===")
+print(f"Token 表 {len(tokens)} 设备｜点位表 {len(points)} 设备｜数据源 {len(datasource)} 引用｜发现冲突 {len(problems)} 处")
+print("集成纪律：冲突清零后才允许进入联调；接口变更必须广播全组并更新三件套。")

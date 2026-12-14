@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
+# [教学脚手架] 下列导入/变量供 TODO 完成后使用，故标注 noqa 而非删除
 """W08 工业数据文件处理系统 —— 文件IO与数据验证
 运行自动生成脏数据样例 raw_metrics.csv。
 """
 import csv
-import json
+import json  # noqa: F401
 import os
 import random
 
@@ -37,7 +38,7 @@ def validate(row):
 
 
 def main():
-    ok, bad_rows = 0, []
+    ok, bad_rows = 0, []  # noqa: F841
     # TODO-2: with open读取RAW, 逐行validate
     #   None→写入CLEAN并ok+1 ; 错误→bad_rows.append([行内容,错误类型])
     # TODO-3: bad_rows写入BAD(带表头)

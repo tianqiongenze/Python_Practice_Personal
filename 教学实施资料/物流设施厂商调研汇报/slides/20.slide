@@ -1,0 +1,72 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>COMPETITIVENESS</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>04 / 三大区域格局</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>区域竞争力：江浙强在链条，西南强在场景</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 30, marginTop: 16, flex: 1 }}>
+        <Box style={{ width: 812, flexDirection: 'column' }}>
+            <Box style={{ flexDirection: 'row', gap: 10, marginBottom: 8 }}>
+                <Box style={{ width: 40 }} />
+                <Text style={{ fontSize: 14, color: '#808080', flex: 1, textAlign: 'center' }}>产业链完整度　低 ←→ 高</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 10 }}>
+                <Box style={{ width: 40, justifyContent: 'center', alignItems: 'center' }}>
+                    <Text style={{ fontSize: 14, color: '#808080' }}>高</Text>
+                </Box>
+                <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+                    <Box style={{ flexDirection: 'row', gap: 10, height: 206 }}>
+                        <Box style={{ width: 374, background: '#F5F7F9', padding: 18, flexDirection: 'column' }}>
+                            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#808080' }}>场景强 · 链条弱</Text>
+                            <Box style={{ marginTop: 12, padding: '10px 14px', background: '#FFFFFF', border: '1px solid #061F32' }}>
+                                <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32' }}>西南</Text>
+                                <Text style={{ fontSize: 14, color: '#44546A', marginTop: 3 }}>烟草、酒类、军工场景深；本地配套少</Text>
+                            </Box>
+                        </Box>
+                        <Box style={{ width: 374, background: '#EAF3FB', padding: 18, flexDirection: 'column' }}>
+                            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#061F32' }}>场景强 · 链条强</Text>
+                            <Box style={{ marginTop: 12, padding: '10px 14px', background: '#061F32' }}>
+                                <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#FFFFFF' }}>东南</Text>
+                                <Text style={{ fontSize: 14, color: '#B9D4EC', marginTop: 3 }}>3C、新能源、跨境电商项目密集</Text>
+                            </Box>
+                        </Box>
+                    </Box>
+                    <Box style={{ flexDirection: 'row', gap: 10, height: 206 }}>
+                        <Box style={{ width: 374, background: '#F5F7F9', padding: 18, flexDirection: 'column' }}>
+                            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#808080' }}>场景弱 · 链条弱</Text>
+                            <Text style={{ fontSize: 15, color: '#808080', marginTop: 12 }}>（不在本次调研范围）</Text>
+                        </Box>
+                        <Box style={{ width: 374, background: '#F5F7F9', padding: 18, flexDirection: 'column' }}>
+                            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#808080' }}>场景中 · 链条强</Text>
+                            <Box style={{ marginTop: 12, padding: '10px 14px', background: '#FFFFFF', border: '1px solid #99BDED' }}>
+                                <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32' }}>江浙</Text>
+                                <Text style={{ fontSize: 14, color: '#44546A', marginTop: 3 }}>全链条配套，项目以制造业仓储为主</Text>
+                            </Box>
+                        </Box>
+                    </Box>
+                </Box>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 10, marginTop: 8 }}>
+                <Box style={{ width: 40 }} />
+                <Text style={{ fontSize: 14, color: '#808080', flex: 1, textAlign: 'center' }}>产业链完整度　低 ←→ 高</Text>
+            </Box>
+        </Box>
+        <Box style={{ width: 326, flexDirection: 'column', gap: 14, justifyContent: 'center' }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#061F32' }}>怎么用这张图</Text>
+            <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.6 }}>
+                东南适合"高质量就业"，但竞争激烈、生活成本高；江浙适合"规模化就业"，岗位多、上手快；西南适合"就近稳定就业"，留任率高。
+            </Text>
+            <Box style={{ height: 1, background: '#E7E6E6' }} />
+            <Text style={{ fontSize: 16, color: '#44546A', lineHeight: 1.6 }}>
+                建议按 4:4:2 配置实习基地：西南 4 家保底、江浙 4 家扩量、东南 2 家提质。
+            </Text>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 基于样本企业分布与区域产业特征作定性判断；象限位置为相对比较。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>20 / 58</Text>
+    </Box>
+</Slide>

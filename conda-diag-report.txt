@@ -1,0 +1,137 @@
+
+===== 1. 当前进程环境变量 (conda 相关) =====
+CONDA_DEFAULT_ENV = base
+CONDA_EXE = /opt/anaconda3/bin/conda
+CONDA_PREFIX = /opt/anaconda3
+CONDA_PROMPT_MODIFIER = (base) 
+CONDA_PYTHON_EXE = /opt/anaconda3/bin/python
+CONDA_SHLVL = 1
+GSETTINGS_SCHEMA_DIR_CONDA_BACKUP = 
+HOME = /Users/joelgong
+PATH = /Users/joelgong/.codeium/windsurf/bin | /Users/joelgong/.local/bin | /Users/joelgong/.sdkman/candidates/java/current/bin | /opt/homebrew/bin | /opt/homebrew/opt/rustup/bin | /opt/homebrew/share/cargo/bin | /Users/joelgong/.rd/bin | /Users/joelgong/.gvm/pkgsets/go1.26.5/global/bin | /Users/joelgong/.gvm/gos/go1.26.5/bin | /Users/joelgong/.gvm/pkgsets/go1.26.5/global/overlay/bin | /Users/joelgong/.gvm/bin | /usr/local/bin | /Users/joelgong/.opencode/bin | /opt/homebrew/opt/ffmpeg@4/bin | /opt/anaconda3/bin | /opt/anaconda3/condabin | /Users/joelgong/.nvm/versions/node/v25.5.0/bin | /Library/Frameworks/Python.framework/Versions/3.7/bin | /Library/Frameworks/Python.framework/Versions/3.10/bin | /Library/Frameworks/Python.framework/Versions/3.12/bin | /Library/Frameworks/Python.framework/Versions/3.11/bin | /opt/homebrew/bin | /opt/homebrew/sbin | /System/Cryptexes/App/usr/bin | /usr/bin | /bin | /usr/sbin | /sbin | /var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin | /var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin | /var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin | /opt/pkg/env/active/bin | /opt/pmk/env/global/bin | /Applications/VMware | Fusion.app/Contents/Public | /Applications/iTerm.app/Contents/Resources/utilities | /Users/joelgong/Java/apache-maven-3.6.2/bin
+SHELL = /bin/zsh
+_CE_CONDA = 
+_CONDA_EXE = /opt/anaconda3/bin/conda
+_CONDA_ROOT = /opt/anaconda3
+
+===== 2. 本机 conda 安装目录探测 =====
+[存在] /opt/anaconda3
+shutil.which('conda') = /opt/anaconda3/bin/conda
+
+===== 3. ~/.conda/environments.txt (历史环境登记) =====
+[存在] /opt/anaconda3
+[存在] /Users/joelgong/miniforge3/envs/py38
+[存在] /Users/joelgong/miniforge3/envs/pytorch-cuda
+[存在] /Users/joelgong/miniforge3/envs/pytorch-cuda39
+[存在] /Users/joelgong/miniforge3/envs/pytorch-cuda392
+[存在] /Users/joelgong/miniforge3/envs/py38-2
+[存在] /Users/joelgong/miniforge3/envs/py37
+[存在] /Users/joelgong/miniforge3/envs/py372
+[存在] /Users/joelgong/miniforge3/envs/py27
+[存在] /Users/joelgong/miniforge3/envs/py38-tensorflow
+[存在] /Users/joelgong/miniforge3/envs/py383
+[存在] /Users/joelgong/miniforge3/envs/py383-mps
+[存在] /Users/joelgong/miniforge3/envs/ds-playground
+[存在] /Users/joelgong/.codegeex/mamba/envs/codegeex-agent
+[存在] /opt/anaconda3/envs/py38
+[存在] /opt/anaconda3/envs/pytorch-cuda
+[存在] /opt/anaconda3/envs/pytorch-cuda39
+[存在] /opt/anaconda3/envs/pytorch-cuda392
+[存在] /opt/anaconda3/envs/py38-2
+[存在] /opt/anaconda3/envs/py37
+[存在] /opt/anaconda3/envs/py372
+[存在] /opt/anaconda3/envs/py27
+[存在] /opt/anaconda3/envs/py38-tensorflow
+[存在] /opt/anaconda3/envs/py383
+[存在] /opt/anaconda3/envs/py383-mps
+[存在] /opt/anaconda3/envs/ds-playground
+[存在] /Users/joelgong/miniforge3/envs/py02
+[存在] /opt/anaconda3/envs/py02
+
+===== 4. 全盘搜索 py02 环境目录 =====
+[找到] /Users/joelgong/miniforge3/envs/py02  (conda-env=True)
+[找到] /Users/joelgong/.anaconda/navigator/scripts/py02  (conda-env=False)
+[找到] /opt/anaconda3/envs/py02  (conda-env=True)
+
+===== 5. py02 环境内容验证 =====
+-- /Users/joelgong/miniforge3/envs/py02
+   bin/python3 存在: /Users/joelgong/miniforge3/envs/py02/bin/python3
+   conda-meta python 包: ['python-3.14.7-hafa0b4b_106_cp314.json']
+-- /opt/anaconda3/envs/py02
+   bin/python3 存在: /opt/anaconda3/envs/py02/bin/python3
+   conda-meta python 包: ['python-3.14.7-hafa0b4b_106_cp314.json']
+
+===== 6. 各 conda 安装的 envs/ 目录内容 =====
+/opt/anaconda3/envs: ['.conda_envs_dir_test', 'ds-playground', 'py02', 'py27', 'py37', 'py372', 'py38', 'py38-2', 'py38-tensorflow', 'py383', 'py383-mps', 'pytorch-cuda', 'pytorch-cuda39', 'pytorch-cuda392']
+
+===== 7. shell 配置文件 conda init 块 =====
+-- ~/.zshrc (11 行命中):
+   107: # export PATH="/opt/homebrew/anaconda3/bin:$PATH"  # commented out by conda initialize
+   113: # >>> conda initialize >>>
+   114: # !! Contents within this block are managed by 'conda init' !!
+   115: __conda_setup="$('/opt/anaconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+   117:     eval "$__conda_setup"
+   119:     if [ -f "/opt/anaconda3/etc/profile.d/conda.sh" ]; then
+   120:         . "/opt/anaconda3/etc/profile.d/conda.sh"
+   122:         export PATH="/opt/anaconda3/bin:$PATH"
+   125: unset __conda_setup
+   126: # <<< conda initialize <<<
+   146: export PATH="/opt/homebrew/bin:/opt/homebrew/opt/rustup/bin:/opt/homebrew/share/cargo/bin:/Users/joelgong/.rd/bin:/Users/joelgong/.gvm/pkgsets/go1.26.5/global/bin:/Users/joelgong/.gvm/gos/go1.26.5/bin:/Users/joelgong/.gvm/pkgsets/go1.26.5/global/overlay/bin:/Users/joelgong/.gvm/bin:/usr/local/bin:/Users/joelgong/.opencode/bin:/opt/homebrew/opt/ffmpeg@4/bin:/opt/anaconda3/bin:/opt/anaconda3/condabin:/Users/joelgong/.nvm/versions/node/v25.5.0/bin:/Library/Frameworks/Python.framework/Versions/3.7/bin:/Library/Frameworks/Python.framework/Versions/3.10/bin:/Library/Frameworks/Python.framework/Versions/3.12/bin:/Library/Frameworks/Python.framework/Versions/3.11/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/opt/pkg/env/active/bin:/opt/pmk/env/global/bin:/Applications/VMware:Fusion.app/Contents/Public:/Applications/iTerm.app/Contents/Resources/utilities:/Users/joelgong/Java/apache-maven-3.6.2/bin"
+-- ~/.bash_profile (12 行命中):
+   13: export CONDA_HOME="/opt/homebrew/anaconda3/bin"
+   14: alias conda='export CONDA_HOME'
+   15: # export PATH="/opt/homebrew/anaconda3/bin:$PATH"  # commented out by conda initialize
+   18: # >>> conda initialize >>>
+   19: # !! Contents within this block are managed by 'conda init' !!
+   20: __conda_setup="$('/opt/anaconda3/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
+   22:     eval "$__conda_setup"
+   24:     if [ -f "/opt/anaconda3/etc/profile.d/conda.sh" ]; then
+   25:         . "/opt/anaconda3/etc/profile.d/conda.sh"
+   27:         export PATH="/opt/anaconda3/bin:$PATH"
+   30: unset __conda_setup
+   31: # <<< conda initialize <<<
+
+===== 8. VS Code 用户设置 (conda/python 相关) =====
+
+===== 9. 运行 conda 命令复现 =====
+$ conda --version
+conda 26.5.3
+$ conda info --base
+/opt/anaconda3
+$ conda env list
+# conda environments:
+#
+# * -> active
+# + -> frozen
+                         /Users/joelgong/.codegeex/mamba/envs/codegeex-agent
+                         /Users/joelgong/miniforge3/envs/ds-playground
+                         /Users/joelgong/miniforge3/envs/py02
+                         /Users/joelgong/miniforge3/envs/py27
+                         /Users/joelgong/miniforge3/envs/py37
+                         /Users/joelgong/miniforge3/envs/py372
+                         /Users/joelgong/miniforge3/envs/py38
+                         /Users/joelgong/miniforge3/envs/py38-2
+                         /Users/joelgong/miniforge3/envs/py38-tensorflow
+                         /Users/joelgong/miniforge3/envs/py383
+                         /Users/joelgong/miniforge3/envs/py383-mps
+                         /Users/joelgong/miniforge3/envs/pytorch-cuda
+                         /Users/joelgong/miniforge3/envs/pytorch-cuda39
+                         /Users/joelgong/miniforge3/envs/pytorch-cuda392
+base                 *   /opt/anaconda3
+ds-playground            /opt/anaconda3/envs/ds-playground
+py02                     /opt/anaconda3/envs/py02
+py27                     /opt/anaconda3/envs/py27
+py37                     /opt/anaconda3/envs/py37
+py372                    /opt/anaconda3/envs/py372
+py38                     /opt/anaconda3/envs/py38
+py38-2                   /opt/anaconda3/envs/py38-2
+py38-tensorflow          /opt/anaconda3/envs/py38-tensorflow
+py383                    /opt/anaconda3/envs/py383
+py383-mps                /opt/anaconda3/envs/py383-mps
+pytorch-cuda             /opt/anaconda3/envs/pytorch-cuda
+pytorch-cuda39           /opt/anaconda3/envs/pytorch-cuda39
+pytorch-cuda392          /opt/anaconda3/envs/pytorch-cuda392
+
+===== 10. 复现 conda activate py02 =====
+[/bin/zsh] exit=0 
+[/bin/bash] exit=0 

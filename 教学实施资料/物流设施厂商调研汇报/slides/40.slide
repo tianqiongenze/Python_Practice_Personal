@@ -1,0 +1,84 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>JOB 01 · MECHANICAL</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>07 / 岗位与技能要求</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>机械设计：会画图更要懂结构与工艺</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 24, marginTop: 16, flex: 1 }}>
+        <Box style={{ width: 300, flexDirection: 'column' }}>
+            <Box style={{ background: '#061F32', padding: '16px 20px', flexDirection: 'column' }}>
+                <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#FFFFFF' }}>机械设计工程师</Text>
+                <Text style={{ fontSize: 14, color: '#B9D4EC', marginTop: 4 }}>Mechanical Design Engineer</Text>
+            </Box>
+            <Box style={{ background: '#F5F7F9', padding: '16px 20px', flexDirection: 'column', gap: 10 }}>
+                <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                    <Text style={{ fontSize: 15, color: '#44546A' }}>学历</Text>
+                    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#061F32' }}>本科为主</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                    <Text style={{ fontSize: 15, color: '#44546A' }}>经验</Text>
+                    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#061F32' }}>3 年以上</Text>
+                </Box>
+                <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                    <Text style={{ fontSize: 15, color: '#44546A' }}>月薪</Text>
+                    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#061F32' }}>1.0–1.5 万元</Text>
+                </Box>
+                <Box style={{ height: 1, background: '#E7E6E6' }} />
+                <Text style={{ fontSize: 14, color: '#44546A', lineHeight: 1.55 }}>
+                    薪资区间取自公开招聘信息，随城市与经验浮动。
+                </Text>
+            </Box>
+            <Box style={{ marginTop: 14, padding: '12px 16px', background: '#EAF3FB' }}>
+                <Text style={{ fontSize: 15, color: '#061F32', lineHeight: 1.55 }}>
+                    高职适配度：中。可胜任"拆图、出图、工艺支持"辅助岗，需补力学与工艺。
+                </Text>
+            </Box>
+        </Box>
+        <Box style={{ width: 400, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32' }}>主要职责</Text>
+            <Box style={{ marginTop: 10, flexDirection: 'column', gap: 9 }}>
+                {[
+                    '按方案完成货架、堆垛机、输送线的结构设计',
+                    '输出零件图、装配图与 BOM，跟进外协加工',
+                    '处理现场安装中的尺寸与干涉问题',
+                    '参与样机试制与结构优化',
+                ].map((t, i) => (
+                    <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+                        <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#08A6F6', width: 18 }}>{'0' + (i + 1)}</Text>
+                        <Text style={{ fontSize: 16, color: '#333333', lineHeight: 1.5, flex: 1 }}>{t}</Text>
+                    </Box>
+                ))}
+            </Box>
+        </Box>
+        <Box style={{ width: 400, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32' }}>技能要求（权重）</Text>
+            <Box style={{ marginTop: 10, flexDirection: 'column', gap: 11 }}>
+                {[
+                    ['SolidWorks / AutoCAD', 96],
+                    ['材料与型材选型', 82],
+                    ['公差配合与工艺', 78],
+                    ['受力分析与简化计算', 66],
+                    ['现场问题处理', 60],
+                ].map((s, i) => (
+                    <Box key={i} style={{ flexDirection: 'column' }}>
+                        <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}>
+                            <Text style={{ fontSize: 15, color: '#333333' }}>{s[0]}</Text>
+                            <Text style={{ fontSize: 14, color: '#808080' }}>{s[1]}%</Text>
+                        </Box>
+                        <Box style={{ height: 6, background: '#E7E6E6' }}>
+                            <Box style={{ width: s[1] * 3.6, height: 6, background: i === 0 ? '#061F32' : '#99BDED' }} />
+                        </Box>
+                    </Box>
+                ))}
+            </Box>
+            <Text style={{ fontSize: 13, color: '#808080', marginTop: 8 }}>权重为岗位要求重要性评分，非出现频率统计。</Text>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 江苏六维招聘信息（机械设计 1–1.5 万元/月、3 年经验、本科）、猎聘物流机械设计工程师岗位抽样。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>40 / 58</Text>
+    </Box>
+</Slide>

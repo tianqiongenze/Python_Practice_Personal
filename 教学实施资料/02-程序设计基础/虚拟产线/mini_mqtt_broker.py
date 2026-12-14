@@ -43,11 +43,16 @@ class MiniBroker:
 
     @staticmethod
     def topic_match(flt, topic):
-        if flt == topic:
-            return True
-        if flt.endswith("#"):
-            return topic.startswith(flt[:-1])
-        return False
+        """主题过滤器匹配（MQTT 3.1.1 语义）：
+        '+' 匹配**一层**（device/+/status ↔ device/DEV-A1/status），
+        '#' 匹配其后所有层（device/# ↔ device/A/status/extra）。"""
+        if "#" in flt:
+            head = flt.rpartition("#")[0].rstrip("/")
+            if not head:                        # 根过滤器 "#" 匹配一切
+                return True
+            return topic == head or topic.startswith(head + "/")
+        f, t = flt.split("/"), topic.split("/")
+        return len(f) == len(t) and all(a == "+" or a == b for a, b in zip(f, t))
 
     def route(self, topic, payload, sender):
         with self.lock:
@@ -55,9 +60,8 @@ class MiniBroker:
                        if self.topic_match(f, topic) for c in cs if c is not sender]
         for c in targets:
             try:
-                body = topic.encode() + payload
-                pkt = bytes([0x30]) + self.enc_remaining(len(body)) \
-                    + struct_h(len(topic)) + body
+                body = struct_h(len(topic)) + topic.encode() + payload
+                pkt = bytes([0x30]) + self.enc_remaining(len(body)) + body
                 c.sendall(pkt)
             except OSError:
                 pass
@@ -90,7 +94,6 @@ class MiniBroker:
             conn.sendall(b"\x20\x02\x00\x00")
         elif ptype == 8:                      # SUBSCRIBE → SUBACK
             rl, i = self.dec_remaining(pkt, 1)
-            pid = struct_h_parse(pkt[i:i + 2])
             topic_len = struct_h_parse(pkt[i + 2:i + 4])
             topic = pkt[i + 4:i + 4 + topic_len].decode()
             with self.lock:

@@ -1,0 +1,31 @@
+import json
+import os
+import sys
+import urllib.request
+
+TOKEN = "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"
+PROXY = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+
+
+def api(url):
+    req = urllib.request.Request(url, headers={
+        "Authorization": "token " + TOKEN,
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "wb-sync",
+    })
+    opener = urllib.request.build_opener(
+        urllib.request.ProxyHandler({"http": PROXY, "https": PROXY})
+    )
+    with opener.open(req, timeout=30) as r:
+        return json.load(r)
+
+
+repos = api("https://api.github.com/user/repos?per_page=100&sort=created&direction=asc")
+print("GitHub 用户 tianqiongenze 共 %d 个仓库:" % len(repos))
+for r in repos:
+    print("  %-42s %-8s %5dKB  %s" % (
+        r["name"],
+        "private" if r["private"] else "public",
+        (r.get("size") or 0),
+        (r.get("description") or "")[:40],
+    ))

@@ -1,0 +1,61 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>CASE 03 · NOBLELIFT</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>05 / 企业名录</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>诺力股份：从搬运设备到智慧物流系统</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 30, marginTop: 18, flex: 1 }}>
+        <Box style={{ width: 430, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.65 }}>
+                2000 年成立于浙江长兴，2015 年上交所主板上市（603611）。以电动仓储叉车起家，逐步扩展到四向穿梭车密集存储系统与智慧物流整体方案，是国家技术创新示范企业、国家企业技术中心。
+            </Text>
+            <Box style={{ marginTop: 16, flexDirection: 'row', gap: 12 }}>
+                <Box style={{ width: 134, background: '#061F32', padding: '12px 14px', flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#FFFFFF' }}>603611</Text>
+                    <Text style={{ fontSize: 13, color: '#B9D4EC', marginTop: 2 }}>上交所主板</Text>
+                </Box>
+                <Box style={{ width: 134, background: '#EAF3FB', padding: '12px 14px', flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#061F32' }}>2000</Text>
+                    <Text style={{ fontSize: 13, color: '#44546A', marginTop: 2 }}>成立年份</Text>
+                </Box>
+                <Box style={{ width: 134, background: '#EAF3FB', padding: '12px 14px', flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#061F32' }}>全球</Text>
+                    <Text style={{ fontSize: 13, color: '#44546A', marginTop: 2 }}>销售网络</Text>
+                </Box>
+            </Box>
+            <Box style={{ marginTop: 16, padding: '12px 16px', background: '#F5F7F9', borderLeft: '3px solid #08A6F6' }}>
+                <Text style={{ fontSize: 16, color: '#333333', lineHeight: 1.55 }}>
+                    这类"整机起家、再往系统走"的企业，最缺的是既懂叉车结构、又能对接 WMS 的复合型技术员。
+                </Text>
+            </Box>
+        </Box>
+        <Box style={{ width: 526, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#061F32' }}>三段式业务演进</Text>
+            <Box style={{ marginTop: 12, flexDirection: 'column', gap: 10 }}>
+                {[
+                    ['2000–2010', '搬运设备', '电动仓储叉车、手动搬运车，以单机销售为主', '#F5F7F9', '#061F32'],
+                    ['2010–2020', '智能仓储', '四向穿梭车、密集存储系统，进入项目型交付', '#D6E6F5', '#061F32'],
+                    ['2020 至今', '智慧物流系统', '整厂物流方案、软件调度、海外本地化服务', '#061F32', '#FFFFFF'],
+                ].map((s, i) => (
+                    <Box key={i} style={{ background: s[3], padding: '16px 20px', flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+                        <Text style={{ fontSize: 17, fontWeight: 'bold', color: s[4], width: 108 }}>{s[0]}</Text>
+                        <Box style={{ flexDirection: 'column', flex: 1 }}>
+                            <Text style={{ fontSize: 20, fontWeight: 'bold', color: s[4] }}>{s[1]}</Text>
+                            <Text style={{ fontSize: 15, color: i === 2 ? '#B9D4EC' : '#44546A', marginTop: 3, lineHeight: 1.5 }}>{s[2]}</Text>
+                        </Box>
+                    </Box>
+                ))}
+            </Box>
+            <Text style={{ fontSize: 15, color: '#44546A', marginTop: 14, lineHeight: 1.55 }}>
+                演进规律：单机 → 系统 → 服务。每往右走一步，对"调试 + 软件对接 + 现场协调"的要求就高一档。
+            </Text>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 诺力智能装备股份有限公司官网、百度百科（成立时间、上市板块、资质）；阶段划分为定性归纳。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>28 / 58</Text>
+    </Box>
+</Slide>

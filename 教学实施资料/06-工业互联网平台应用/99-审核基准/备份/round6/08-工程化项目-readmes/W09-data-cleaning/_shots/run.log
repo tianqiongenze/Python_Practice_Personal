@@ -1,0 +1,9 @@
+# W09 数据清洗与降采样 工程真跑留档（pp03 实测，rc=0）
+基准复现：缺失 103（基准 103）｜ 振动超量程尖峰 149（基准 149）
+清洗参数 VIB_MAX=8.0：聚合后 2016 行（基准 2016）
+[图已保存] w09_cleaning.png
+
+自检：若把 VIB_MAX 改为 15，10~15 区间的真实尖峰将残留污染聚合均值 —— 这就是量程必须贴传感器手册的原因。
+
+[stderr]
+findfont: Failed to find font weight bold for PingFang SC, now using 600.

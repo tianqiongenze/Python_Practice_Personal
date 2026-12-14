@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目七 产线数据容器与报文解析 · 交互学习页</title>
+<style>
+:root{--p:#1B4F72;--a:#E67E22;--ink:#212121;--bg:#F7F9FC;--bd:#D5DBDB;--ok:#2E7D46}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);max-width:960px;margin:0 auto;padding:16px}
+h1{color:var(--p);font-size:1.5em;border-bottom:3px solid var(--p);padding-bottom:8px}
+h2{color:var(--p);font-size:1.15em;margin-top:1.6em}
+.meta{color:#5D6D7E;font-size:.9em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{perspective:900px;min-height:170px;cursor:pointer}
+.face{position:absolute;backface-visibility:hidden;transition:transform .4s;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px;width:100%;box-sizing:border-box}
+.front{transform:rotateY(0)}.back{transform:rotateY(180deg);background:#FDF3E7}
+.card.flip .front{transform:rotateY(180deg)}.card.flip .back{transform:rotateY(0)}
+.grid{display:grid;position:relative}
+.card{position:relative;height:185px}
+.face{position:absolute;height:100%;overflow:auto}
+.tag{display:inline-block;background:var(--p);color:#fff;border-radius:6px;padding:2px 8px;font-size:.8em}
+.scene{color:#5D6D7E;font-size:.9em}.hint{color:var(--a);font-size:.8em;text-align:right}
+ol.steps li{margin:.5em 0}.prog{color:var(--ok);font-weight:700}
+.ans{background:#EEF4FB;border-left:4px solid var(--p);padding:8px}
+button{background:var(--p);color:#fff;border:0;border-radius:6px;padding:6px 14px;cursor:pointer}
+.selfgrade label{margin-right:12px;font-size:.9em}
+table.wp{width:100%;border-collapse:collapse}
+table.wp td,table.wp th{border:1px solid var(--bd);padding:6px;vertical-align:top}
+.wp-name{white-space:nowrap;font-weight:700;background:var(--head,#EBF1F7)}
+.wp-q{color:#5D6D7E;font-size:.9em}
+textarea{width:98%;min-height:44px;font-family:inherit}
+.note{background:#FFF9EC;border:1px solid #E3D5A8;padding:8px;border-radius:8px;font-size:.9em}
+</style></head><body>
+<h1>项目七 产线数据容器与报文解析</h1>
+<p class="meta">套书：上册｜周次：W07｜工程化项目：w07_packet_parser｜载体：雅迪集团重庆基地公司（人物虚构·数值教学改编）</p>
+<h2>① 知识卡（点击翻面自检）</h2>
+<div class="grid">
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B01</div><p>列表与字典选型</p><p class="scene">列表=点名册(有序可重复)；字典=查号台(按键秒查O(1))</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>选型口诀：按顺序用列表按名字找用字典——选错全程序别扭</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B02</div><p>集合与元组</p><p class="scene">集合=去重筐(无序)；元组=封条箱子(装好不许改)</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：元组作字典键可以列表不行——可变对象不可哈希</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B03</div><p>正则八积木</p><p class="scene">正则=给文本画的'通缉画像'：\d数字\w字符+至少1 []任选</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：想一次写出完美正则——先匹配简单版再逐步收紧</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B04</div><p>re三方法</p><p class="scene">match=从头核身份/findall=全城搜人/search=全城找第一个</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：match匹配不到返回None不是报错——先判None再用</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B05</div><p>r前缀防转义</p><p class="scene">r前缀='原样念'：\d不被Python抢先翻译一层</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：Windows路径同理用r'C:\data'——少一半反斜杠烦恼</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B06</div><p>统一schema</p><p class="scene">统一schema=进港集装箱规格统一——码头只认一种箱型</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：边接边改格式=下游每接一源改一版——适配做在入口</p><p class="hint">点击返回</p></div>
+</div></div>
+<h2>② 任务实施核对清单（勾选计进度）</h2>
+<ol class="steps" id="steps"><li><label><input type="checkbox" onchange="prog()">正则解析报文串DEV-01:temp=56.3C;...</label></li>
+<li><label><input type="checkbox" onchange="prog()">CSV行/JSON串解析</label></li>
+<li><label><input type="checkbox" onchange="prog()">统一转标准字典结构</label></li></ol>
+<p class="prog" id="prog"></p>
+<h2>③ 项目自测（先作答，再显示要点并自评）</h2>
+
+<div class="quiz">
+  <p><b>Q1.</b> 存储"10 台设备各自的实时温度"，用列表还是字典？键是什么？</p>
+  <button onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示要点</button>
+  <p class="ans" style="display:none">字典 `{设备号: 温度}`，键用设备号（如 "PUMP-03"）；按设备名查找是 O(1)，列表按下标查则要先知道位置。</p>
+  <div class="selfgrade">自评：
+    <label><input type="radio" name="g0" onchange="grade(this,'A')">会</label>
+    <label><input type="radio" name="g0" onchange="grade(this,'B')">基本会</label>
+    <label><input type="radio" name="g0" onchange="grade(this,'C')">需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p><b>Q2.</b> `d.get("temp", 0.0)` 与 `d["temp"]` 的区别是什么？</p>
+  <button onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示要点</button>
+  <p class="ans" style="display:none">键不存在时 `get` 返回默认值 0.0 不报错；`d["temp"]` 抛 KeyError。读可选字段用 `get` 更健壮。</p>
+  <div class="selfgrade">自评：
+    <label><input type="radio" name="g1" onchange="grade(this,'A')">会</label>
+    <label><input type="radio" name="g1" onchange="grade(this,'B')">基本会</label>
+    <label><input type="radio" name="g1" onchange="grade(this,'C')">需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p><b>Q3.</b> 报文 `"TEMP=78.5,UNIT=C"` 如何取出 78.5？写出代码。</p>
+  <button onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示要点</button>
+  <p class="ans" style="display:none">`parts = s.split(","); kv = parts[0].split("="); value = float(kv[1])`——先按逗号分段，再按等号拆键值。</p>
+  <div class="selfgrade">自评：
+    <label><input type="radio" name="g2" onchange="grade(this,'A')">会</label>
+    <label><input type="radio" name="g2" onchange="grade(this,'B')">基本会</label>
+    <label><input type="radio" name="g2" onchange="grade(this,'C')">需复习</label>
+  </div>
+</div>
+<h2>④ 拓展提升（A 层）</h2><p>把解析逻辑封装成 `parse(text) -&gt; dict`，并设计 3 条"坏报文"（缺字段、类型错、空串）验证它的健壮性——这就是最小可用的单元测试思想。</p>
+<h2>⑤ 工作页（六步法·填写自动保存在本机）</h2>
+<table class="wp">
+<tr><td class="wp-name">① 信息单</td><td class="wp-q">本项目要解决什么问题？用到哪些知识？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W07-0',this)"></textarea></td></tr>
+<tr><td class="wp-name">② 计划单</td><td class="wp-q">打算怎么做？分几步？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W07-1',this)"></textarea></td></tr>
+<tr><td class="wp-name">③ 决策单</td><td class="wp-q">方案可行吗/值吗/谁拍板？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W07-2',this)"></textarea></td></tr>
+<tr><td class="wp-name">④ 实施单</td><td class="wp-q">做了什么？证据在哪（截图/commit）？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W07-3',this)"></textarea></td></tr>
+<tr><td class="wp-name">⑤ 检查单</td><td class="wp-q">对照避坑锦囊，逐项打钩结果？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W07-4',this)"></textarea></td></tr>
+<tr><td class="wp-name">⑥ 评价单</td><td class="wp-q">自评档位与理由；互评/教师意见。</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W07-5',this)"></textarea></td></tr></table>
+<p class="note">使用说明：本页为随堂交互资料，勾选/填写内容仅保存在本机浏览器；教材正文与工单为提交与评价依据。资源：工程化项目仓库 <code>w07_packet_parser</code>。</p>
+<script>
+function prog(){var b=document.querySelectorAll('#steps input');var n=0;b.forEach(function(x){if(x.checked)n++});
+document.getElementById('prog').textContent='实施进度：'+n+' / '+b.length;localStorage.setItem('W07-steps',JSON.stringify(Array.from(b).map(x=>x.checked)));}
+(function(){var s=localStorage.getItem('W07-steps');if(s){var a=JSON.parse(s);var b=document.querySelectorAll('#steps input');a.forEach(function(v,i){if(b[i])b[i].checked=v});prog();}})();
+function grade(el,g){el.closest('.selfgrade').querySelectorAll('label').forEach(l=>l.style.background='');el.parentElement.style.background='#D5E8D4';localStorage.setItem('项目七-g'+el.name,g);}
+function saveWP(k,ta){localStorage.setItem('wp-'+k,ta.value);}
+(function(){document.querySelectorAll('textarea[oninput^="saveWP"]').forEach(function(ta){var m=ta.getAttribute('oninput').match(/'([^']+)'/);var v=localStorage.getItem('wp-'+m[1]);if(v)ta.value=v;});})();
+</script></body></html>

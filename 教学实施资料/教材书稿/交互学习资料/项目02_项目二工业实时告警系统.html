@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目二 工业实时告警系统 · 交互学习页</title>
+<style>
+:root{--p:#1B4F72;--a:#E67E22;--ink:#212121;--bg:#F7F9FC;--bd:#D5DBDB;--ok:#2E7D46}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);max-width:960px;margin:0 auto;padding:16px}
+h1{color:var(--p);font-size:1.5em;border-bottom:3px solid var(--p);padding-bottom:8px}
+h2{color:var(--p);font-size:1.15em;margin-top:1.6em}
+.meta{color:#5D6D7E;font-size:.9em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{perspective:900px;min-height:170px;cursor:pointer}
+.face{position:absolute;backface-visibility:hidden;transition:transform .4s;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px;width:100%;box-sizing:border-box}
+.front{transform:rotateY(0)}.back{transform:rotateY(180deg);background:#FDF3E7}
+.card.flip .front{transform:rotateY(180deg)}.card.flip .back{transform:rotateY(0)}
+.grid{display:grid;position:relative}
+.card{position:relative;height:185px}
+.face{position:absolute;height:100%;overflow:auto}
+.tag{display:inline-block;background:var(--p);color:#fff;border-radius:6px;padding:2px 8px;font-size:.8em}
+.scene{color:#5D6D7E;font-size:.9em}.hint{color:var(--a);font-size:.8em;text-align:right}
+ol.steps li{margin:.5em 0}.prog{color:var(--ok);font-weight:700}
+.ans{background:#EEF4FB;border-left:4px solid var(--p);padding:8px}
+button{background:var(--p);color:#fff;border:0;border-radius:6px;padding:6px 14px;cursor:pointer}
+.selfgrade label{margin-right:12px;font-size:.9em}
+table.wp{width:100%;border-collapse:collapse}
+table.wp td,table.wp th{border:1px solid var(--bd);padding:6px;vertical-align:top}
+.wp-name{white-space:nowrap;font-weight:700;background:var(--head,#EBF1F7)}
+.wp-q{color:#5D6D7E;font-size:.9em}
+textarea{width:98%;min-height:44px;font-family:inherit}
+.note{background:#FFF9EC;border:1px solid #E3D5A8;padding:8px;border-radius:8px;font-size:.9em}
+</style></head><body>
+<h1>项目二 工业实时告警系统</h1>
+<p class="meta">套书：上册｜周次：W02｜工程化项目：w02_alarm_engine｜载体：雅迪集团重庆基地公司（人物虚构·数值教学改编）</p>
+<h2>① 知识卡（点击翻面自检）</h2>
+<div class="grid">
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B01</div><p>if/elif/else分支</p><p class="scene">程序岔路口：if问一句'满不满足'，满足走这条路</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：缩进漏4空格→IndentationError——缩进即语法不是美观</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B02</div><p>比较与赋值</p><p class="scene">=是'装进去'，==是'比一比'——一横之差意思全变</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：=写进if→SyntaxError；比较浮点用差值&lt;1e-6不用==</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B03</div><p>逻辑运算and/or/not</p><p class="scene">and同真才真/or一真即真/not翻面——复杂条件加括号</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：优先级记不清就全加括号——and比or优先，加括号最稳</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B04</div><p>嵌套判断</p><p class="scene">if里套if=先粗筛再细筛——像分拣机先挑大类再细分</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：嵌套超2层读不动——再深就抽函数（下节课）</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B05</div><p>边界值三测法</p><p class="scene">边界三测：限值前/限值上/限值后各测一遍</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：只测中间值——工业验收规定边界必测，&gt;=和&gt;差一台停机</p><p class="hint">点击返回</p></div>
+</div>
+
+<div class="card" onclick="this.classList.toggle('flip')">
+  <div class="face front"><div class="tag">B06</div><p>告警三级分级</p><p class="scene">提示=记本子/警告=喊人/停机=自动断——轻重分级</p><p class="hint">点击看误区自检 →</p></div>
+  <div class="face back"><div class="tag">误区自检</div><p>误区：elif从严到窄写——先写&gt;=70会把90也截走，顺序即逻辑</p><p class="hint">点击返回</p></div>
+</div></div>
+<h2>② 任务实施核对清单（勾选计进度）</h2>
+<ol class="steps" id="steps"><li><label><input type="checkbox" onchange="prog()">实现两级温度阈值判断(80/95℃)</label></li>
+<li><label><input type="checkbox" onchange="prog()">设计alarm(level,msg)告警函数</label></li>
+<li><label><input type="checkbox" onchange="prog()">边界五组测试(79.9/80/94.9/95/100)</label></li></ol>
+<p class="prog" id="prog"></p>
+<h2>③ 项目自测（先作答，再显示要点并自评）</h2>
+
+<div class="quiz">
+  <p><b>Q1.</b> 当 `temp = 80` 时，`temp &gt;= 80` 与 `temp &gt; 80` 的结果分别是什么？多级告警应选哪一个？</p>
+  <button onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示要点</button>
+  <p class="ans" style="display:none">True 与 False；预警线用 `&gt;=`（80℃ 整正好到达预警线就应告警），边界值的取舍要对照工艺文件确认。</p>
+  <div class="selfgrade">自评：
+    <label><input type="radio" name="g0" onchange="grade(this,'A')">会</label>
+    <label><input type="radio" name="g0" onchange="grade(this,'B')">基本会</label>
+    <label><input type="radio" name="g0" onchange="grade(this,'C')">需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p><b>Q2.</b> 多级告警为什么用 `if/elif/else` 而不是写三个独立的 `if`？</p>
+  <button onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示要点</button>
+  <p class="ans" style="display:none">`elif` 保证命中一级后不再继续判断，避免一台设备同时触发"停机+预警+正常"三条矛盾告警；独立 `if` 会全部执行。</p>
+  <div class="selfgrade">自评：
+    <label><input type="radio" name="g1" onchange="grade(this,'A')">会</label>
+    <label><input type="radio" name="g1" onchange="grade(this,'B')">基本会</label>
+    <label><input type="radio" name="g1" onchange="grade(this,'C')">需复习</label>
+  </div>
+</div>
+
+<div class="quiz">
+  <p><b>Q3.</b> 写出"温度超 95 或压力超 0.8 就停机"的条件表达式。</p>
+  <button onclick="this.nextElementSibling.style.display='block';this.style.display='none'">显示要点</button>
+  <p class="ans" style="display:none">`if temp &gt; 95 or pressure &gt; 0.8:`——或关系用 `or`，两个条件任一满足即触发。</p>
+  <div class="selfgrade">自评：
+    <label><input type="radio" name="g2" onchange="grade(this,'A')">会</label>
+    <label><input type="radio" name="g2" onchange="grade(this,'B')">基本会</label>
+    <label><input type="radio" name="g2" onchange="grade(this,'C')">需复习</label>
+  </div>
+</div>
+<h2>④ 拓展提升（A 层）</h2><p>为告警系统增加"告警分级通知"：一级只记日志、二级发消息、三级停机并通知值班工程师。思考三种告警的处理时限应该分别是多少，依据是什么？</p>
+<h2>⑤ 工作页（六步法·填写自动保存在本机）</h2>
+<table class="wp">
+<tr><td class="wp-name">① 信息单</td><td class="wp-q">本项目要解决什么问题？用到哪些知识？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W02-0',this)"></textarea></td></tr>
+<tr><td class="wp-name">② 计划单</td><td class="wp-q">打算怎么做？分几步？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W02-1',this)"></textarea></td></tr>
+<tr><td class="wp-name">③ 决策单</td><td class="wp-q">方案可行吗/值吗/谁拍板？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W02-2',this)"></textarea></td></tr>
+<tr><td class="wp-name">④ 实施单</td><td class="wp-q">做了什么？证据在哪（截图/commit）？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W02-3',this)"></textarea></td></tr>
+<tr><td class="wp-name">⑤ 检查单</td><td class="wp-q">对照避坑锦囊，逐项打钩结果？</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W02-4',this)"></textarea></td></tr>
+<tr><td class="wp-name">⑥ 评价单</td><td class="wp-q">自评档位与理由；互评/教师意见。</td>
+<td><textarea placeholder="随堂填写…" oninput="saveWP('W02-5',this)"></textarea></td></tr></table>
+<p class="note">使用说明：本页为随堂交互资料，勾选/填写内容仅保存在本机浏览器；教材正文与工单为提交与评价依据。资源：工程化项目仓库 <code>w02_alarm_engine</code>。</p>
+<script>
+function prog(){var b=document.querySelectorAll('#steps input');var n=0;b.forEach(function(x){if(x.checked)n++});
+document.getElementById('prog').textContent='实施进度：'+n+' / '+b.length;localStorage.setItem('W02-steps',JSON.stringify(Array.from(b).map(x=>x.checked)));}
+(function(){var s=localStorage.getItem('W02-steps');if(s){var a=JSON.parse(s);var b=document.querySelectorAll('#steps input');a.forEach(function(v,i){if(b[i])b[i].checked=v});prog();}})();
+function grade(el,g){el.closest('.selfgrade').querySelectorAll('label').forEach(l=>l.style.background='');el.parentElement.style.background='#D5E8D4';localStorage.setItem('项目二-g'+el.name,g);}
+function saveWP(k,ta){localStorage.setItem('wp-'+k,ta.value);}
+(function(){document.querySelectorAll('textarea[oninput^="saveWP"]').forEach(function(ta){var m=ta.getAttribute('oninput').match(/'([^']+)'/);var v=localStorage.getItem('wp-'+m[1]);if(v)ta.value=v;});})();
+</script></body></html>

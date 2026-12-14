@@ -1,0 +1,66 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>JOB FAMILY</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>07 / 岗位与技能要求</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>六类岗位族，构成一条完整交付链</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ marginTop: 20, flexDirection: 'column', flex: 1 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 0 }}>
+            {[
+                ['拿单', '前端'],
+                ['设计', '研发'],
+                ['制造', '生产'],
+                ['交付', '实施'],
+                ['守单', '服务'],
+            ].map((s, i) => (
+                <Box key={i} style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
+                    <Box style={{ flex: 1, background: i === 3 ? '#061F32' : '#EAF3FB', padding: '10px 0', alignItems: 'center', flexDirection: 'column' }}>
+                        <Text style={{ fontSize: 19, fontWeight: 'bold', color: i === 3 ? '#FFFFFF' : '#061F32' }}>{s[0]}</Text>
+                        <Text style={{ fontSize: 13, color: i === 3 ? '#B9D4EC' : '#44546A', marginTop: 2 }}>{s[1]}</Text>
+                    </Box>
+                    {i < 4 && <Text style={{ fontSize: 18, color: '#99BDED', width: 26, textAlign: 'center' }}>›</Text>}
+                </Box>
+            ))}
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 12, marginTop: 16 }}>
+            {[
+                ['售前规划工程师', '方案与布局', '本科为主', '少', '#F5F7F9'],
+                ['销售工程师', '客户与投标', '大专起', '少', '#F5F7F9'],
+                ['机械设计工程师', '结构设计', '本科为主', '中', '#F5F7F9'],
+                ['电气 / PLC 工程师', '控制与调试', '本科为主', '中', '#F5F7F9'],
+                ['装配钳工 / 电工', '按图装配接线', '中职 / 大专', '多', '#D6E6F5'],
+                ['质检 / 调试员', '出厂检验', '大专', '多', '#D6E6F5'],
+                ['项目实施工程师', '现场安装协调', '大专 / 本科', '最多', '#061F32'],
+                ['售后运维工程师', '驻场维保排故', '大专', '最多', '#061F32'],
+            ].map((j, i) => (
+                <Box key={i} style={{ flex: 1, background: j[4], padding: '14px 12px', flexDirection: 'column', height: 232 }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: i >= 6 ? '#FFFFFF' : '#061F32', lineHeight: 1.35 }}>{j[0]}</Text>
+                    <Text style={{ fontSize: 13, color: i >= 6 ? '#B9D4EC' : '#08A6F6', marginTop: 6 }}>{j[1]}</Text>
+                    <Box style={{ height: 1, background: i >= 6 ? '#44546A' : '#D6DCE3', marginTop: 10, marginBottom: 10 }} />
+                    <Text style={{ fontSize: 13, color: i >= 6 ? '#D6E6F5' : '#44546A', lineHeight: 1.5 }}>学历：{j[2]}</Text>
+                    <Text style={{ fontSize: 15, fontWeight: 'bold', color: i >= 6 ? '#08A6F6' : '#061F32', marginTop: 'auto' }}>需求：{j[3]}</Text>
+                </Box>
+            ))}
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 20, marginTop: 20 }}>
+            <Box style={{ width: 690, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32' }}>用人峰值在"交付"和"守单"两端</Text>
+                <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.65, marginTop: 8 }}>
+                    一个项目从签约到验收，实施阶段人数最多；验收后转入运维，人数少但周期长。制造端岗位数量大但单价低，研发端岗位少且学历门槛高。高职毕业生的主战场在中间偏右的四个岗位。
+                </Text>
+            </Box>
+            <Box style={{ width: 430, padding: '14px 18px', background: '#EAF3FB', borderLeft: '3px solid #08A6F6' }}>
+                <Text style={{ fontSize: 16, color: '#061F32', lineHeight: 1.55 }}>
+                    这张图就是课程地图：左边两个岗位对应"方案与设计"课程，中间对应"装配与调试"，右边对应"运维与排故"。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 基于 38 家样本企业在招岗位与招聘平台公开信息归纳；学历与需求强度为定性判断。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>38 / 58</Text>
+    </Box>
+</Slide>

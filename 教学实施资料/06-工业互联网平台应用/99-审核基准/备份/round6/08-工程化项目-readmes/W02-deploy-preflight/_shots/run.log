@@ -1,0 +1,16 @@
+# W02 平台部署预检 工程真跑留档（pp03 实测，rc=0）
+=== ① docker-compose.yml 静态校验 ===
+服务定义：['tdengine', 'thingsboard'] -> PASS
+ThingsBoard 端口映射（8080/1883）：['1883', '5699', '8080'] -> PASS
+数据卷持久化：PASS
+
+=== ② 磁盘容量预检（要求 ≥ 20GB 空闲） ===
+根分区空闲：285.7 GB -> PASS
+
+=== ③ 端口占用预检（8080/1883/6041 应可用） ===
+port 8080: WARN（已被占用：若为本方案容器则正常，否则需改映射）
+port 1883: PASS（可绑定）
+port 6041: PASS（可绑定）
+
+=== 预检汇总 ===
+硬性 FAIL 项： 无 —— 可以执行 docker compose up -d

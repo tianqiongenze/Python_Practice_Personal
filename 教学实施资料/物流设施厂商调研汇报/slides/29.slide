@@ -1,0 +1,54 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>CASE 04 · NEW TREND</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>05 / 企业名录</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>今天国际：项目型集成的交付逻辑</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 32, marginTop: 18, flex: 1 }}>
+        <Box style={{ width: 470, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.65 }}>
+                深圳，创业板上市（300532），以智能物流系统集成为主业，覆盖烟草、新能源、石化等行业。子公司今天国际智能机器人（2016 年成立，国家级专精特新）承担装备研发与生产。
+            </Text>
+            <Box style={{ height: 1, background: '#E7E6E6', marginTop: 14, marginBottom: 14 }} />
+            <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.65 }}>
+                集成商不生产所有设备，而是"选型 + 集成 + 交付"。它的核心能力是项目管理与接口打通，因此用人结构里"项目实施工程师"占比最高。
+            </Text>
+            <Box style={{ marginTop: 14, padding: '12px 16px', background: '#EAF3FB' }}>
+                <Text style={{ fontSize: 16, color: '#061F32', lineHeight: 1.55 }}>
+                    对高职的含义：集成商是"项目实施岗"的最大雇主，也是最愿意接收实习生的类型。
+                </Text>
+            </Box>
+        </Box>
+        <Box style={{ width: 646, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#061F32' }}>一个项目的五个阶段与用工峰值</Text>
+            <Box style={{ marginTop: 14, flexDirection: 'column', gap: 0 }}>
+                {[
+                    ['01', '售前规划', '现场勘测、布局方案、报价', '规划工程师'],
+                    ['02', '详细设计', '机械/电气图纸、接口协议', '设计工程师'],
+                    ['03', '制造采购', '设备生产、外协件、到货', '装配 / 质检'],
+                    ['04', '安装调试', '进场安装、单机调试、联调', '实施 / 调试（峰值）'],
+                    ['05', '验收运维', '试运行、培训、驻场维保', '运维工程师'],
+                ].map((s, i) => (
+                    <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: '11px 0', borderBottom: '1px solid #E7E6E6' }}>
+                        <Text style={{ fontSize: 18, fontWeight: 'bold', color: i === 3 ? '#08A6F6' : '#99BDED', width: 34 }}>{s[0]}</Text>
+                        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#061F32', width: 100 }}>{s[1]}</Text>
+                        <Text style={{ fontSize: 15, color: '#333333', flex: 1, lineHeight: 1.4 }}>{s[2]}</Text>
+                        <Box style={{ padding: '4px 10px', background: i === 3 ? '#061F32' : '#F5F7F9' }}>
+                            <Text style={{ fontSize: 13, color: i === 3 ? '#FFFFFF' : '#44546A' }}>{s[3]}</Text>
+                        </Box>
+                    </Box>
+                ))}
+            </Box>
+            <Text style={{ fontSize: 15, color: '#44546A', marginTop: 12, lineHeight: 1.55 }}>
+                第 04 阶段是唯一"人必须在现场、且人数最多"的阶段，也是高职毕业生最容易进入的入口。
+            </Text>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 今天国际（300532）公开资料、今天机器人百度百科；流程为行业通行交付阶段归纳。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>29 / 58</Text>
+    </Box>
+</Slide>

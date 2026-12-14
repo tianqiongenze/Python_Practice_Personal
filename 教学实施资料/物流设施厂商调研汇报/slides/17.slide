@@ -1,0 +1,71 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>SOUTHWEST</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>04 / 三大区域格局</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>西南：昆船系为核，成都重庆补链</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 34, marginTop: 18, flex: 1 }}>
+        <Box style={{ width: 640, flexDirection: 'column', alignItems: 'center' }}>
+            <Box style={{ width: 470, background: '#061F32', padding: '14px 18px', flexDirection: 'column' }}>
+                <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#FFFFFF' }}>昆船智能技术股份有限公司（昆明）</Text>
+                <Text style={{ fontSize: 15, color: '#B9D4EC', marginTop: 4 }}>堆垛机 · AGV · RGV · 分拣机　全系列自主知识产权</Text>
+            </Box>
+            <Box style={{ width: 1, height: 18, background: '#061F32' }} />
+            <Box style={{ width: 470, flexDirection: 'row', gap: 10 }}>
+                <Box style={{ width: 230, background: '#EAF3FB', padding: '12px 14px', flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32' }}>昆明昆船物流信息</Text>
+                    <Text style={{ fontSize: 14, color: '#44546A', marginTop: 4 }}>AGV 与物流信息</Text>
+                </Box>
+                <Box style={{ width: 230, background: '#EAF3FB', padding: '12px 14px', flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32' }}>四川昆船智能仓储</Text>
+                    <Text style={{ fontSize: 14, color: '#44546A', marginTop: 4 }}>德阳广汉 · 注册资本 2000 万</Text>
+                </Box>
+            </Box>
+            <Box style={{ width: 1, height: 18, background: '#061F32' }} />
+            <Box style={{ width: 470, flexDirection: 'row', gap: 8 }}>
+                {[
+                    ['四川科华', '成都 · 注册资本 1.6 亿'],
+                    ['重庆宏双达', '重庆 · 货架与提升'],
+                    ['重庆起重机厂', '重庆 · 物料搬运'],
+                ].map((c, i) => (
+                    <Box key={i} style={{ width: 151, background: '#F5F7F9', padding: '10px 12px', flexDirection: 'column' }}>
+                        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#061F32' }}>{c[0]}</Text>
+                        <Text style={{ fontSize: 13, color: '#44546A', marginTop: 3, lineHeight: 1.4 }}>{c[1]}</Text>
+                    </Box>
+                ))}
+            </Box>
+            <Text style={{ fontSize: 14, color: '#808080', marginTop: 14 }}>西南样本 6 家：1 家全系列龙头 + 2 家系内配套 + 3 家区域制造</Text>
+        </Box>
+        <Box style={{ width: 458, flexDirection: 'column', gap: 14 }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#061F32' }}>三个判断</Text>
+            <Box style={{ flexDirection: 'row', gap: 12 }}>
+                <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#99BDED', width: 34 }}>01</Text>
+                <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.6, flex: 1 }}>
+                    昆船系是西南唯一具备"堆垛机—AGV—分拣机"全系列的基地，烟草、酒类、军工场景积累深，项目多为总包。
+                </Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 12 }}>
+                <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#99BDED', width: 34 }}>02</Text>
+                <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.6, flex: 1 }}>
+                    成都、重庆以货架、输送、起重等单机与配套为主，规模中等，但本地项目响应快，适合作为实习基地。
+                </Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 12 }}>
+                <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#99BDED', width: 34 }}>03</Text>
+                <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.6, flex: 1 }}>
+                    区域竞争相对缓和，本地院校少、对口供给不足，是"就近就业 + 稳定留任"的优质市场。
+                </Text>
+            </Box>
+            <Box style={{ padding: '12px 16px', background: '#EAF3FB', marginTop: 2 }}>
+                <Text style={{ fontSize: 16, color: '#061F32', lineHeight: 1.5 }}>对我校：地理最近、竞争最小，应作为实习就业的第一圈层。</Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 企业公开资料（企查查、企业官网、百度百科）；注册资本为工商登记信息。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>17 / 58</Text>
+    </Box>
+</Slide>

@@ -1,0 +1,11 @@
+{
+  "week": 11,
+  "project": "iforest-anomaly",
+  "data_dir": "../../01-贯穿项目工程-数控机加车间预测性维护/analysis/output",
+  "params": {
+    "n_trees": 100,
+    "sample": 256,
+    "seed": 42,
+    "quantile": 0.97
+  }
+}

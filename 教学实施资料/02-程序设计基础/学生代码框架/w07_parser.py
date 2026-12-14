@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
+# [教学脚手架] 下列导入/变量供 TODO 完成后使用，故标注 noqa 而非删除
 """W07 工业数据格式转换工具 —— 容器+正则(六步法: 决策→实施)"""
-import json
-import re
+import json  # noqa: F401
+import re  # noqa: F401
 
 # 三种原始格式样例(可扩充)
 MSG = "DEV-01:temp=56.3C;press=0.45MPa;status=RUN"

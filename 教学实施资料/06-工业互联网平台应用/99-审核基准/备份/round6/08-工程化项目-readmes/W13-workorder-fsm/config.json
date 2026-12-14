@@ -1,0 +1,9 @@
+{
+  "week": 13,
+  "project": "workorder-fsm",
+  "data_dir": "../../01-贯穿项目工程-数控机加车间预测性维护/analysis/output",
+  "params": {
+    "kpi_target_min": 240,
+    "mock_api_port": 8013
+  }
+}

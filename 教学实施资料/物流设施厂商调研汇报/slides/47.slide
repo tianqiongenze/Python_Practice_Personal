@@ -1,0 +1,64 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>EDUCATION THRESHOLD</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>07 / 岗位与技能要求</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>学历门槛不高，但证书与经验卡人</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 30, marginTop: 16, flex: 1 }}>
+        <Box style={{ width: 660, flexDirection: 'column' }}>
+            <Chart
+                style={{ width: 660, height: 400 }}
+                chartType='barChart'
+                barDirection='column'
+                grouping='clustered'
+                showLegend={false}
+                showDataLabels={true}
+                dataLabelColor='#061F32'
+                axisColor='#808080'
+                colors={['#061F32']}
+                data={[
+                    ['最低学历要求', '岗位数'],
+                    ['中职起', 1],
+                    ['大专起', 4],
+                    ['本科起', 3],
+                ]}
+            />
+        </Box>
+        <Box style={{ width: 478, flexDirection: 'column', gap: 14 }}>
+            <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32' }}>八个岗位里，五个不卡本科</Text>
+            <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.65 }}>
+                装配质检、安装调试、项目实施、售后运维、销售，最低学历均为中职或大专。真正卡人的不是学历，而是三样东西：
+            </Text>
+            <Box style={{ padding: '12px 16px', background: '#F5F7F9', borderLeft: '3px solid #F47B39' }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32' }}>① 证书</Text>
+                <Text style={{ fontSize: 15, color: '#333333', lineHeight: 1.5, marginTop: 3 }}>
+                    电工证几乎是现场岗的硬门槛，登高证、安全员证按项目要求。
+                </Text>
+            </Box>
+            <Box style={{ padding: '12px 16px', background: '#F5F7F9', borderLeft: '3px solid #F47B39' }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32' }}>② 经验</Text>
+                <Text style={{ fontSize: 15, color: '#333333', lineHeight: 1.5, marginTop: 3 }}>
+                    设计岗普遍要求 3 年以上；实施与运维接受应届，但要求"能出差、能吃苦"。
+                </Text>
+            </Box>
+            <Box style={{ padding: '12px 16px', background: '#F5F7F9', borderLeft: '3px solid #F47B39' }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32' }}>③ 现场适应</Text>
+                <Text style={{ fontSize: 15, color: '#333333', lineHeight: 1.5, marginTop: 3 }}>
+                    长期驻场、倒班、跨省出差，是这一行最真实的筛选条件。
+                </Text>
+            </Box>
+            <Box style={{ padding: '12px 16px', background: '#EAF3FB' }}>
+                <Text style={{ fontSize: 15, color: '#061F32', lineHeight: 1.5 }}>
+                    对专业的含义：把"电工证 + 一个厂商认证"写进培养方案，比多开一门理论课更有用。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 依据本册 P38 岗位族的八类岗位最低学历要求统计；岗位划分为调研归纳。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>47 / 58</Text>
+    </Box>
+</Slide>

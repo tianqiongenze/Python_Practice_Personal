@@ -1,0 +1,12 @@
+# W07 告警逻辑仿真 工程真跑留档（pp03 实测，rc=0）
+=== 告警事件时间线 ===
+2026-11-09 10:10:55  TRIGGER
+
+防抖验证：40~51 点 71.5℃ 越限 11 点(55s<60s)边界内回落未触发 -> PASS
+触发验证：持续超限段触发 1 次 -> PASS
+
+[图已保存] w07_alarm_sim.png
+
+[stderr]
+findfont: Failed to find font weight bold for PingFang SC, now using 600.
+findfont: Failed to find font weight bold for PingFang SC, now using 600.

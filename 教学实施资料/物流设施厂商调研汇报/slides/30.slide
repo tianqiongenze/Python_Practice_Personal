@@ -1,0 +1,55 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>CASE 05 · DAMON</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>05 / 企业名录</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>德马科技：输送分拣的模块化打法</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 30, marginTop: 18, flex: 1 }}>
+        <Box style={{ width: 620, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#061F32' }}>把整线拆成可复用的四类模块</Text>
+            <Box style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
+                {[
+                    ['输送模块', '皮带机 / 滚筒线', '标准化段长，现场拼装'],
+                    ['分拣模块', '滚筒分拣 / 摆轮', '按件型选型'],
+                    ['控制模块', '电控柜 / 现场总线', 'PLC + 变频 + 传感'],
+                    ['接口模块', 'WMS / WCS 对接', '协议与数据格式'],
+                ].map((m, i) => (
+                    <Box key={i} style={{ width: 143, background: i === 2 ? '#061F32' : '#F5F7F9', padding: '14px 12px', flexDirection: 'column', height: 168 }}>
+                        <Text style={{ fontSize: 17, fontWeight: 'bold', color: i === 2 ? '#FFFFFF' : '#061F32', lineHeight: 1.35 }}>{m[0]}</Text>
+                        <Text style={{ fontSize: 14, color: i === 2 ? '#B9D4EC' : '#08A6F6', marginTop: 6, lineHeight: 1.4 }}>{m[1]}</Text>
+                        <Text style={{ fontSize: 13, color: i === 2 ? '#D6E6F5' : '#44546A', marginTop: 10, lineHeight: 1.5 }}>{m[2]}</Text>
+                    </Box>
+                ))}
+            </Box>
+            <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.65, marginTop: 16 }}>
+                模块化的直接后果是"现场作业标准化"：装配按图、接线按图、调试按参数表。这意味着新人可以在 3–6 个月内达到独立作业水平，也意味着企业愿意批量招应届生。
+            </Text>
+        </Box>
+        <Box style={{ width: 488, flexDirection: 'column', gap: 12 }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#061F32' }}>客户结构与岗位影响</Text>
+            {[
+                ['电商快递', '京东、菜鸟、拼多多等', '末端分拣线，节拍要求高'],
+                ['制造业仓储', '汽车、医药、快消', '整线交付，调试周期长'],
+                ['海外项目', '东南亚、欧洲', '需英文图纸与远程支持'],
+            ].map((c, i) => (
+                <Box key={i} style={{ padding: '12px 16px', background: '#F5F7F9', borderLeft: '3px solid #99BDED' }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32' }}>{c[0]}</Text>
+                    <Text style={{ fontSize: 15, color: '#333333', marginTop: 3 }}>{c[1]}</Text>
+                    <Text style={{ fontSize: 14, color: '#44546A', marginTop: 3 }}>{c[2]}</Text>
+                </Box>
+            ))}
+            <Box style={{ padding: '12px 16px', background: '#EAF3FB' }}>
+                <Text style={{ fontSize: 15, color: '#061F32', lineHeight: 1.55 }}>
+                    模块化企业最适合"工学交替"：学生按模块轮岗，3 个月可覆盖装配、接线、调试三道工序。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 浙江德马科技股份有限公司公开资料、行业分拣设备厂商报道；模块划分为基于产品线的归纳。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>30 / 58</Text>
+    </Box>
+</Slide>

@@ -9,6 +9,8 @@ import re
 import sys
 
 # ======================================================================
+
+
 def w01():
     device_id = "DEV-2026-001"
     name = "智能注塑机"
@@ -147,7 +149,7 @@ def w06():
     log = logging.getLogger("collector")
 
     raw = "temp,press\n56.2,0.45\nerr,0.46\n57.5,\n61.0,0.47\n58.3,0.44\n"
-    ok = skip = fail = 0
+    ok = skip = 0
     for i, line in enumerate(raw.splitlines()):
         if line.startswith("temp"):
             continue
@@ -278,12 +280,34 @@ def w10():
     print("已生成 质量日报.pdf")
 
 
+def _ensure_local_sims():
+    """教师参考一键可跑: 自动拉起本地Modbus(5020)与MQTT(1883)模拟服务, 进程随本脚本退出"""
+    import subprocess
+    import sys
+    import os
+    import atexit
+    import time as _t
+    base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    sims = [(os.path.join(base, "虚拟产线", "mini_modbus_server.py"), ["5020", "1"]),
+            (os.path.join(base, "虚拟产线", "mini_mqtt_broker.py"), [])]
+    procs = []
+    for script, args in sims:
+        if os.path.exists(script):
+            p_ = subprocess.Popen([sys.executable, script] + args,
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            procs.append(p_)
+            atexit.register(p_.terminate)
+    _t.sleep(1.5)
+    return procs
+
+
 def w11():
     import time
     import json
     from pymodbus.client import ModbusTcpClient as Client
     import paho.mqtt.client as mqtt
 
+    _ensure_local_sims()
     c = Client(host="127.0.0.1", port=5020)
     c.connect()
     mq = mqtt.Client()

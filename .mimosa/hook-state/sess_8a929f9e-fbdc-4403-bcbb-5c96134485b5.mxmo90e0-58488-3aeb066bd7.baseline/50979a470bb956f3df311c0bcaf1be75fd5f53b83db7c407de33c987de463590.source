@@ -1,0 +1,58 @@
+import subprocess
+import sys
+
+MIRROR = "C:/Users/Lenovo/.github2gitee_mirrors/python-programming-practice.git"
+
+
+def run(args):
+    return subprocess.run(args, capture_output=True, text=False).stdout
+
+
+def ls_tree(ref, recursive=True, name_only=False):
+    args = ["git", "--git-dir", MIRROR, "ls-tree"]
+    if recursive:
+        args.append("-r")
+    if name_only:
+        args.append("--name-only")
+    args.append(ref)
+    out = run(args + ["-z"])
+    return [x.decode("utf-8", "replace") for x in out.split(b"\x00") if x]
+
+
+# 1) 顶层条目（含模式）
+top = run(["git", "--git-dir", MIRROR, "ls-tree", "-z", "HEAD"])
+print("=== 顶层条目（mode type name）===")
+for ent in top.split(b"\x00"):
+    if not ent:
+        continue
+    parts = ent.split(b"\t", 1)
+    if len(parts) != 2:
+        continue
+    meta, name = parts
+    m = meta.decode().split()
+    print("  %-7s %-5s %s" % (m[0], m[1], name.decode("utf-8", "replace")[:60]))
+
+# 2) 全部文件路径（-z 无引号）
+files = ls_tree("HEAD", recursive=True, name_only=True)
+print("\n=== 仓库文件总数:", len(files))
+
+# 3) 按顶层目录归类
+from collections import Counter
+
+c = Counter()
+for f in files:
+    c[f.split("/")[0]] += 1
+print("\n=== 顶层分布 ===")
+for k, v in c.most_common():
+    print("  %-52s %d" % (k[:52], v))
+
+# 4) 含 03 的路径
+p03 = [f for f in files if "03-Python" in f]
+print("\n=== 含 03-Python 的路径数:", len(p03))
+for f in p03[:6]:
+    print("   ", f[:78])
+# 是否 root 层有 03 文件
+root03 = [f for f in p03 if f.count("/") == 0]
+print("\n=== root 层 03 条目数:", len(root03))
+dirs = sorted(set(f.split("/")[0] for f in p03 if "/" in f))
+print("=== 03 路径所属顶层目录:", dirs)

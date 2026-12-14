@@ -1,0 +1,72 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>FOUR SYSTEMS</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>03 / 行业总览：产业链与技术</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>四大系统决定一家厂商的能力边界</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ marginTop: 18, flexDirection: 'column', flex: 1, gap: 14 }}>
+        <Box style={{ flexDirection: 'row', gap: 14, height: 224 }}>
+            <Box style={{ width: 577, background: '#F5F7F9', padding: '18px 22px', flexDirection: 'column' }}>
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                    <FAIcon name='warehouse' style={{ fill: '#061F32', width: 26, height: 26 }} />
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#061F32' }}>存取系统</Text>
+                    <Text style={{ fontSize: 14, color: '#08A6F6', marginLeft: 6 }}>价值占比最高</Text>
+                </Box>
+                <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.6, marginTop: 10 }}>
+                    堆垛机、四向穿梭车、密集货架、提升机。决定仓库高度与密度，是立体库项目的核心。
+                </Text>
+                <Box style={{ marginTop: 8 }}>
+                    <Text style={{ fontSize: 15, color: '#44546A' }}>代表企业：音飞储存 · 六维 · 顺力 · 科华 · 昆船智能</Text>
+                </Box>
+            </Box>
+            <Box style={{ width: 577, background: '#F5F7F9', padding: '18px 22px', flexDirection: 'column' }}>
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                    <FAIcon name='arrows-alt-h' style={{ fill: '#061F32', width: 26, height: 26 }} />
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#061F32' }}>输送系统</Text>
+                    <Text style={{ fontSize: 14, color: '#08A6F6', marginLeft: 6 }}>项目体量最大</Text>
+                </Box>
+                <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.6, marginTop: 10 }}>
+                    皮带机、滚筒线、链条机、螺旋提升机。连接各工位，决定整线节拍与稳定性。
+                </Text>
+                <Box style={{ marginTop: 8 }}>
+                    <Text style={{ fontSize: 15, color: '#44546A' }}>代表企业：德马科技 · 德能 · 同日 · 信源 · 双箭</Text>
+                </Box>
+            </Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 14, height: 224 }}>
+            <Box style={{ width: 577, background: '#F5F7F9', padding: '18px 22px', flexDirection: 'column' }}>
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                    <FAIcon name='sort-amount-down' style={{ fill: '#061F32', width: 26, height: 26 }} />
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#061F32' }}>分拣系统</Text>
+                    <Text style={{ fontSize: 14, color: '#08A6F6', marginLeft: 6 }}>增速最快</Text>
+                </Box>
+                <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.6, marginTop: 10 }}>
+                    交叉带、滑块、摆轮分拣机与分拣机器人。快递电商刚需，效率以"件/小时"计。
+                </Text>
+                <Box style={{ marginTop: 8 }}>
+                    <Text style={{ fontSize: 15, color: '#44546A' }}>代表企业：中科微至 · 立镖 · 德马 · 蓝兴泰</Text>
+                </Box>
+            </Box>
+            <Box style={{ width: 577, background: '#F5F7F9', padding: '18px 22px', flexDirection: 'column' }}>
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                    <FAIcon name='robot' style={{ fill: '#061F32', width: 26, height: 26 }} />
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#061F32' }}>搬运系统</Text>
+                    <Text style={{ fontSize: 14, color: '#08A6F6', marginLeft: 6 }}>柔性最强</Text>
+                </Box>
+                <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.6, marginTop: 10 }}>
+                    AGV/AMR、电动仓储叉车、无人叉车。可重构、可扩展，适合多品种小批量场景。
+                </Text>
+                <Box style={{ marginTop: 8 }}>
+                    <Text style={{ fontSize: 15, color: '#44546A' }}>代表企业：诺力 · 中力 · 海康机器人 · 国自 · 嘉腾 · 怡丰</Text>
+                </Box>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 企业官网产品谱系与公开资料整理；"价值占比""增速"为行业定性判断。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>13 / 58</Text>
+    </Box>
+</Slide>

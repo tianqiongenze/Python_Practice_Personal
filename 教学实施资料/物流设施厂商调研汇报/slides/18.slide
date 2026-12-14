@@ -1,0 +1,59 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>SOUTHEAST</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>04 / 三大区域格局</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>东南：深圳集成 + 东莞佛山制造 + 闽系细分</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 34, marginTop: 18, flex: 1 }}>
+        <Box style={{ width: 430, flexDirection: 'column', gap: 12 }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#061F32' }}>"前店后厂"的三层结构</Text>
+            <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.65 }}>
+                深圳聚集系统集成与软件能力，东莞、佛山承担装备制造与机加配套，福建在货架、搬运、机器人系统集成上做细分。三地车程 1–2 小时，形成快速交付圈。
+            </Text>
+            <Box style={{ height: 1, background: '#E7E6E6' }} />
+            <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.65 }}>
+                项目多为 3C 电子、新能源、跨境电商，节拍快、改单多，对"现场调试 + 快速响应"的人需求最旺。
+            </Text>
+            <Box style={{ padding: '12px 16px', background: '#EAF3FB' }}>
+                <Text style={{ fontSize: 16, color: '#061F32', lineHeight: 1.5 }}>对我校：岗位质量高但生活成本高，适合作为"高质量就业"的冲刺圈层。</Text>
+            </Box>
+        </Box>
+        <Box style={{ width: 668, flexDirection: 'column', gap: 10 }}>
+            <Box style={{ background: '#061F32', padding: '14px 20px', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                <Box style={{ flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#FFFFFF' }}>深圳 · 系统集成与软件</Text>
+                    <Text style={{ fontSize: 15, color: '#B9D4EC', marginTop: 3 }}>今天国际 · 今天机器人 · 怡丰 · 中集天达</Text>
+                </Box>
+                <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#08A6F6' }}>4</Text>
+            </Box>
+            <Box style={{ width: 1, height: 14, background: '#061F32', marginLeft: 40 }} />
+            <Box style={{ background: '#0B2E4A', padding: '14px 20px', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                <Box style={{ flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#FFFFFF' }}>东莞 / 佛山 · 装备制造</Text>
+                    <Text style={{ fontSize: 15, color: '#B9D4EC', marginTop: 3 }}>顺力 · 嘉腾 · 远能</Text>
+                </Box>
+                <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#08A6F6' }}>3</Text>
+            </Box>
+            <Box style={{ width: 1, height: 14, background: '#061F32', marginLeft: 40 }} />
+            <Box style={{ background: '#44546A', padding: '14px 20px', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                <Box style={{ flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#FFFFFF' }}>福建 · 货架与细分装备</Text>
+                    <Text style={{ fontSize: 15, color: '#D6DCE3', marginTop: 3 }}>龙合智能 · 蓝兴泰 · 鹏远 · 思尔特</Text>
+                </Box>
+                <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#08A6F6' }}>4</Text>
+            </Box>
+            <Box style={{ marginTop: 8, padding: '12px 16px', background: '#F5F7F9' }}>
+                <Text style={{ fontSize: 15, color: '#44546A', lineHeight: 1.55 }}>
+                    注：广东信源（广州南沙，中邮科技控股）承担邮政系统物流装备，计入东南样本，图中按"集成"归类。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 企业公开资料整理；东南样本 12 家（广东 8 + 福建 4）。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>18 / 58</Text>
+    </Box>
+</Slide>

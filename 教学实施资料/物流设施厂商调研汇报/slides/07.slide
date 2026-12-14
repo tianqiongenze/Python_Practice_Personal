@@ -1,0 +1,56 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>SEGMENT STRUCTURE</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>01 / 调研背景与产业判断</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>结构分化：增量集中在"柔性 + 高密度"品类</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 26, marginTop: 16, flex: 1 }}>
+        <Box style={{ width: 830, flexDirection: 'column' }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 6 }}>
+                <Text style={{ fontSize: 15, color: '#808080' }}>增速</Text>
+                <Text style={{ fontSize: 15, color: '#808080' }}>高 ↑</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', height: 200, gap: 10 }}>
+                <Box style={{ width: 404, background: '#F5F7F9', padding: 16, flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#808080' }}>规模小 · 增速高</Text>
+                    <Text style={{ fontSize: 17, color: '#333333', marginTop: 8, lineHeight: 1.6 }}>分拣机器人 · AGV/AMR<br />四向穿梭车 · 智能分拣线</Text>
+                </Box>
+                <Box style={{ width: 404, background: '#EAF3FB', padding: 16, flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32' }}>规模大 · 增速高</Text>
+                    <Text style={{ fontSize: 17, color: '#061F32', marginTop: 8, lineHeight: 1.6 }}>叉车（含电动仓储车）<br />自动化立体库 AS/RS</Text>
+                </Box>
+            </Box>
+            <Box style={{ flexDirection: 'row', height: 200, gap: 10, marginTop: 10 }}>
+                <Box style={{ width: 404, background: '#F5F7F9', padding: 16, flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#808080' }}>规模小 · 增速平</Text>
+                    <Text style={{ fontSize: 17, color: '#333333', marginTop: 8, lineHeight: 1.6 }}>托盘与周转容器<br />单机配件 · 工位器具</Text>
+                </Box>
+                <Box style={{ width: 404, background: '#F5F7F9', padding: 16, flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#808080' }}>规模大 · 增速平</Text>
+                    <Text style={{ fontSize: 17, color: '#333333', marginTop: 8, lineHeight: 1.6 }}>传统横梁货架<br />通用皮带/滚筒输送</Text>
+                </Box>
+            </Box>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 6 }}>
+                <Text style={{ fontSize: 15, color: '#808080' }}>规模</Text>
+                <Text style={{ fontSize: 15, color: '#808080' }}>小 ←→ 大</Text>
+            </Box>
+        </Box>
+        <Box style={{ width: 282, flexDirection: 'column', gap: 14, justifyContent: 'center' }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#061F32', lineHeight: 1.4 }}>右上角是机会区</Text>
+            <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.6 }}>
+                叉车与立体库规模大、增速高，用工量大且稳定；分拣机器人与 AGV 增速最快，但单项目人数少、要求高。
+            </Text>
+            <Box style={{ height: 1, background: '#E7E6E6' }} />
+            <Text style={{ fontSize: 16, color: '#44546A', lineHeight: 1.6 }}>
+                对专业的含义：<br />主攻"立体库 + 分拣线"的安装调试与运维，兼顾叉车与输送设备的售后，覆盖面最宽。
+            </Text>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 基于公开行业报告与 38 家样本企业主营分布作定性判断，象限位置不代表精确份额。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>07 / 58</Text>
+    </Box>
+</Slide>

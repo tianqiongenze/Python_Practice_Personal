@@ -1,0 +1,52 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>METHODOLOGY</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>02 / 调研设计与样本结构</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>四条线交叉验证，避免"网上抄名录"</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ marginTop: 22, flexDirection: 'column', flex: 1 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'stretch', gap: 0 }}>
+            {[
+                ['01', '工商信息核验', '企查查 / 爱企查', '成立时间、注册资本、经营范围、参保人数'],
+                ['02', '官网产品核对', '企业官网', '产品谱系、应用行业、典型案例'],
+                ['03', '行业榜单交叉', '行业报告 / 展会', 'CeMAT 展商、细分榜单、上市公司年报'],
+                ['04', '招聘信息反推', 'BOSS / 猎聘 / 公共招聘网', '在招岗位、学历、经验、技能关键词'],
+                ['05', '区域产业对照', '地方产业规划', '园区分布、产业集群、招商方向'],
+            ].map((s, i) => (
+                <Box key={i} style={{ width: 226, flexDirection: 'column' }}>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                        <Box style={{ width: 34, height: 34, background: '#061F32', justifyContent: 'center', alignItems: 'center' }}>
+                            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF' }}>{s[0]}</Text>
+                        </Box>
+                        <Box style={{ flex: 1, height: 1, background: i < 4 ? '#061F32' : 'transparent' }} />
+                    </Box>
+                    <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32', marginTop: 12 }}>{s[1]}</Text>
+                    <Text style={{ fontSize: 15, color: '#08A6F6', marginTop: 4 }}>{s[2]}</Text>
+                    <Text style={{ fontSize: 15, color: '#44546A', marginTop: 6, lineHeight: 1.5, paddingRight: 14 }}>{s[3]}</Text>
+                </Box>
+            ))}
+        </Box>
+        <Box style={{ height: 1, background: '#E7E6E6', marginTop: 26 }} />
+        <Box style={{ flexDirection: 'row', gap: 26, marginTop: 24 }}>
+            <Box style={{ width: 548, padding: '16px 20px', background: '#F5F7F9' }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#061F32' }}>入选标准（四条同时满足）</Text>
+                <Text style={{ fontSize: 16, color: '#333333', lineHeight: 1.7, marginTop: 8 }}>
+                    ① 注册地在西南、东南、江浙范围内；② 主营为物流装备制造或系统集成；③ 有可查的实体生产/集成能力；④ 近两年有公开招投标或在招岗位。
+                </Text>
+            </Box>
+            <Box style={{ width: 548, padding: '16px 20px', background: '#F5F7F9' }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#061F32' }}>剔除规则（避免"名录注水"）</Text>
+                <Text style={{ fontSize: 16, color: '#333333', lineHeight: 1.7, marginTop: 8 }}>
+                    纯贸易商、纯物流地产商、仅做软件不碰装备的企业不计入；同一集团下属多个主体只保留有独立生产/集成能力的一家。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 调研方法自建。样本口径：企业主体层面，数据截至 2026 年 10 月。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>09 / 58</Text>
+    </Box>
+</Slide>

@@ -1,0 +1,10 @@
+{
+  "week": 16,
+  "project": "exam-grader",
+  "data_dir": "../../01-贯穿项目工程-数控机加车间预测性维护/analysis/output",
+  "params": {
+    "grade_excellent": 90,
+    "grade_good": 75,
+    "grade_pass": 60
+  }
+}

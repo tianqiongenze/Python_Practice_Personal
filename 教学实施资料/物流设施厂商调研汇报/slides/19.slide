@@ -1,0 +1,51 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>JIANGSU &amp; ZHEJIANG</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>04 / 三大区域格局</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>江浙：从货架到系统，全链条最完整</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 32, marginTop: 16, flex: 1 }}>
+        <Box style={{ width: 306, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#061F32', lineHeight: 1.4 }}>一个项目所需的全部环节，本地都能找到供应商</Text>
+            <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.65, marginTop: 12 }}>
+                江苏以南京、无锡、苏州为轴，货架、分拣、集成齐备；浙江以湖州、杭州、长兴为轴，输送分拣、叉车、移动机器人见长。
+            </Text>
+            <Box style={{ height: 1, background: '#E7E6E6', marginTop: 16, marginBottom: 16 }} />
+            <Text style={{ fontSize: 16, color: '#44546A', lineHeight: 1.6 }}>
+                两省合计 20 家，占样本 53%。产业链完整带来的直接结果是：交付周期短、改单成本低、对"能上手"的技术员需求密度最高。
+            </Text>
+            <Box style={{ marginTop: 'auto', padding: '12px 16px', background: '#EAF3FB' }}>
+                <Text style={{ fontSize: 16, color: '#061F32', lineHeight: 1.5 }}>对我校：岗位数量最多，是"规模就业"的基本盘。</Text>
+            </Box>
+        </Box>
+        <Box style={{ width: 794, flexDirection: 'column', gap: 9 }}>
+            {[
+                ['货架与立体库', '音飞储存 · 六维 · 华章 · 百朗', '高精密货架、立体库、穿梭车', '4'],
+                ['输送与分拣', '德马科技 · 德能 · 昆山同日 · 中科微至', '皮带/滚筒输送、交叉带分拣、电动辊筒', '4'],
+                ['集成与软件', '中鼎集成 · 高科物流 · 华瑞德', '立体库总包、WMS/WCS 集成', '3'],
+                ['搬运与机器人', '诺力 · 中力 · 海康机器人 · 国自 · 立镖 · 凯乐士', '电动仓储叉车、AMR、分拣机器人', '6'],
+                ['配套与部件', '双箭 · 双友 · 润杰', '输送带、捆绑紧固、物流安全装备', '3'],
+            ].map((g, i) => (
+                <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', padding: '12px 16px', background: i % 2 === 0 ? '#F5F7F9' : '#FFFFFF', border: '1px solid #E7E6E6' }}>
+                    <Box style={{ width: 132, flexDirection: 'column' }}>
+                        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#061F32' }}>{g[0]}</Text>
+                        <Text style={{ fontSize: 13, color: '#08A6F6', marginTop: 2 }}>{g[3]} 家</Text>
+                    </Box>
+                    <Box style={{ width: 386, flexDirection: 'column' }}>
+                        <Text style={{ fontSize: 16, color: '#333333', lineHeight: 1.45 }}>{g[1]}</Text>
+                    </Box>
+                    <Box style={{ flex: 1, flexDirection: 'column' }}>
+                        <Text style={{ fontSize: 15, color: '#44546A', lineHeight: 1.45 }}>{g[2]}</Text>
+                    </Box>
+                </Box>
+            ))}
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 企业公开资料整理；江浙样本 20 家（江苏 10 + 浙江 10）。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>19 / 58</Text>
+    </Box>
+</Slide>

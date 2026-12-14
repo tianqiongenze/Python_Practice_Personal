@@ -1,0 +1,67 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>JOB 04 · MAINTENANCE</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>07 / 岗位与技能要求</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>售后运维：驻场能力决定客户续约</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 28, marginTop: 16, flex: 1 }}>
+        <Box style={{ width: 700, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32' }}>现场故障的四类来源</Text>
+            <Box style={{ marginTop: 12, flexDirection: 'column', gap: 10 }}>
+                {[
+                    ['机械类', '卡阻、跑偏、异响、磨损', '看、听、摸、量', '占现场故障多数'],
+                    ['电气类', '跳闸、缺相、信号丢失、接触不良', '万用表、图纸、PLC 诊断', '最考验基本功'],
+                    ['软件类', '任务不下发、路径冲突、数据不同步', '日志、WCS/WMS 界面', '需懂流程不只懂设备'],
+                    ['网络类', '丢包、掉线、IP 冲突', 'ping、抓包、交换机配置', '项目现场高频'],
+                ].map((f, i) => (
+                    <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', padding: '12px 16px', background: i === 1 ? '#EAF3FB' : '#F5F7F9' }}>
+                        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#061F32', width: 92 }}>{f[0]}</Text>
+                        <Text style={{ fontSize: 15, color: '#333333', flex: 1, lineHeight: 1.45 }}>{f[1]}</Text>
+                        <Text style={{ fontSize: 14, color: '#08A6F6', width: 168, lineHeight: 1.4 }}>{f[2]}</Text>
+                        <Text style={{ fontSize: 13, color: '#808080', width: 108, textAlign: 'right' }}>{f[3]}</Text>
+                    </Box>
+                ))}
+            </Box>
+            <Box style={{ marginTop: 14, padding: '12px 16px', background: '#F5F7F9', borderLeft: '3px solid #061F32' }}>
+                <Text style={{ fontSize: 16, color: '#333333', lineHeight: 1.55 }}>
+                    排故顺序是"先看现象、再查电气、后疑软件、最后查网络"。这条顺序能解决 70% 的现场问题，也是教学最该训练的思路。
+                </Text>
+            </Box>
+        </Box>
+        <Box style={{ width: 412, flexDirection: 'column', gap: 12 }}>
+            <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32' }}>岗位画像</Text>
+            <Box style={{ background: '#061F32', padding: '14px 18px', flexDirection: 'row', gap: 22 }}>
+                <Box style={{ flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#08A6F6' }}>0.6–1.0</Text>
+                    <Text style={{ fontSize: 13, color: '#B9D4EC' }}>万元 / 月</Text>
+                </Box>
+                <Box style={{ flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#08A6F6' }}>大专</Text>
+                    <Text style={{ fontSize: 13, color: '#B9D4EC' }}>主流学历</Text>
+                </Box>
+            </Box>
+            {[
+                ['晋升路径', '运维工程师 → 区域服务主管 → 项目经理'],
+                ['核心证书', '电工证（必备）、登高证、厂商认证'],
+                ['工作形态', '驻场或区域巡检，响应时效写进合同'],
+            ].map((c, i) => (
+                <Box key={i} style={{ padding: '11px 15px', background: '#F5F7F9' }}>
+                    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#061F32' }}>{c[0]}</Text>
+                    <Text style={{ fontSize: 14, color: '#333333', lineHeight: 1.5, marginTop: 3 }}>{c[1]}</Text>
+                </Box>
+            ))}
+            <Box style={{ padding: '11px 15px', background: '#EAF3FB' }}>
+                <Text style={{ fontSize: 14, color: '#061F32', lineHeight: 1.5 }}>
+                    高职适配：最高。学历门槛最低、经验价值最高，是"越干越值钱"的典型岗位。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 招聘平台售后/运维工程师岗位抽样；企业售后部门访谈共性归纳；占比为定性判断。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>43 / 58</Text>
+    </Box>
+</Slide>

@@ -1,0 +1,354 @@
+[
+ {
+  "project": "w01_device_init",
+  "course": "02",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "w02_alarm_engine",
+  "course": "02",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "w03_patrol_loop",
+  "course": "02",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "w04_device_model",
+  "course": "02",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "w05_device_family",
+  "course": "02",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "w06_robust_collector",
+  "course": "02",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "w07_packet_parser",
+  "course": "02",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "w08_data_fileio",
+  "course": "02",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "w09_text_report",
+  "course": "02",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "w10_daily_report",
+  "course": "02",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "w11_telemetry_upload",
+  "course": "02",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "w12_capstone",
+  "course": "02",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "__pycache__",
+  "course": "03",
+  "score": 0,
+  "checks": {
+   "README/说明": false,
+   "需求文档(GB/T 9385)": false,
+   "设计文档(GB/T 8567)": false,
+   "测试文档(GB/T 15532)": false,
+   "run.py 一键运行": false,
+   "pytest 测试": false,
+   "配置外置(config)": false,
+   "验收报告(output)": false,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "p11_exercises",
+  "course": "03",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "p12_proj_template",
+  "course": "03",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "p21_pandas_clean",
+  "course": "03",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "p22_feature_factory",
+  "course": "03",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "p33_kpi_cockpit",
+  "course": "03",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "p41_collector_hub",
+  "course": "03",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "p55_warehouse_orm",
+  "course": "03",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "p66_ml_service",
+  "course": "03",
+  "score": 8,
+  "checks": {
+   "README/说明": true,
+   "需求文档(GB/T 9385)": true,
+   "设计文档(GB/T 8567)": true,
+   "测试文档(GB/T 15532)": true,
+   "run.py 一键运行": true,
+   "pytest 测试": true,
+   "配置外置(config)": true,
+   "验收报告(output)": true,
+   "数据字典/口径": false
+  }
+ },
+ {
+  "project": "runtime",
+  "course": "03",
+  "score": 0,
+  "checks": {
+   "README/说明": false,
+   "需求文档(GB/T 9385)": false,
+   "设计文档(GB/T 8567)": false,
+   "测试文档(GB/T 15532)": false,
+   "run.py 一键运行": false,
+   "pytest 测试": false,
+   "配置外置(config)": false,
+   "验收报告(output)": false,
+   "数据字典/口径": false
+  }
+ }
+]

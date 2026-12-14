@@ -1,0 +1,57 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>CASE 02 · KSEC</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>05 / 企业名录</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>昆船智能：西南唯一的全系列装备基地</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 32, marginTop: 18, flex: 1 }}>
+        <Box style={{ width: 660, flexDirection: 'column' }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#061F32' }}>产品谱系（全系列自主知识产权）</Text>
+            <Box style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
+                {[
+                    ['堆垛机', 'AS/RS 核心', '高度 / 速度 / 定位精度'],
+                    ['AGV', '柔性搬运', '导航方式 / 载重'],
+                    ['RGV', '轨道穿梭', '节拍 / 对接'],
+                    ['分拣机', '订单履约', '件/小时'],
+                ].map((p, i) => (
+                    <Box key={i} style={{ width: 155, background: i === 0 ? '#061F32' : '#F5F7F9', padding: '14px 14px', flexDirection: 'column', height: 156 }}>
+                        <Text style={{ fontSize: 20, fontWeight: 'bold', color: i === 0 ? '#FFFFFF' : '#061F32' }}>{p[0]}</Text>
+                        <Text style={{ fontSize: 14, color: i === 0 ? '#B9D4EC' : '#08A6F6', marginTop: 4 }}>{p[1]}</Text>
+                        <Text style={{ fontSize: 14, color: i === 0 ? '#D6E6F5' : '#44546A', marginTop: 10, lineHeight: 1.5 }}>{p[2]}</Text>
+                    </Box>
+                ))}
+            </Box>
+            <Box style={{ marginTop: 16, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#061F32' }}>场景沉淀</Text>
+                <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.65, marginTop: 8 }}>
+                    烟草制丝与成品物流、酒类仓储、军工与医药等对可靠性和追溯要求高的行业。这类场景的单项目金额大、周期长，对"能长期驻场、能读懂工艺"的技术员需求稳定。
+                </Text>
+            </Box>
+        </Box>
+        <Box style={{ width: 420, flexDirection: 'column', gap: 12 }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#061F32' }}>为什么它是西南的锚点</Text>
+            {[
+                ['唯一性', '西南唯一同时具备堆垛机、AGV、RGV、分拣机四条产品线的企业。'],
+                ['带动力', '带动昆明、德阳、成都一批配套厂做货架、钣金、电控柜。'],
+                ['人才池', '项目遍布全国，本地招聘 + 外地驻场并行，适合作为订单班合作对象。'],
+            ].map((r, i) => (
+                <Box key={i} style={{ padding: '12px 16px', background: '#F5F7F9' }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32' }}>{r[0]}</Text>
+                    <Text style={{ fontSize: 15, color: '#333333', lineHeight: 1.55, marginTop: 4 }}>{r[1]}</Text>
+                </Box>
+            ))}
+            <Box style={{ padding: '12px 16px', background: '#EAF3FB', borderLeft: '3px solid #08A6F6' }}>
+                <Text style={{ fontSize: 15, color: '#061F32', lineHeight: 1.55 }}>
+                    合作切口：从"堆垛机安装调试"单一岗位切入，逐步扩展到分拣线与 AGV 调度。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 昆船智能官网（ksecit.com）、昆明昆船物流信息产业有限公司官网、公开报道。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>27 / 58</Text>
+    </Box>
+</Slide>

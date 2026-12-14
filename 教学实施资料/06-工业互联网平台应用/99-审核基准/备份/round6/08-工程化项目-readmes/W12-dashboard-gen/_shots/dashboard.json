@@ -1,0 +1,78 @@
+{
+  "name": "机加车间监控大屏",
+  "layout": "grid-6",
+  "widgets": [
+    {
+      "id": "topology",
+      "title": "车间设备拓扑",
+      "dataSource": "entity:CNC-01/02/03.status",
+      "refreshSec": 5,
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 2
+      }
+    },
+    {
+      "id": "rt-curve",
+      "title": "实时遥测曲线",
+      "dataSource": "timeseries:CNC-02.vibration",
+      "refreshSec": 5,
+      "layout": {
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 2
+      }
+    },
+    {
+      "id": "alarm",
+      "title": "告警中心",
+      "dataSource": "alarms:spindle_overheat",
+      "refreshSec": 10,
+      "layout": {
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 2
+      }
+    },
+    {
+      "id": "health",
+      "title": "设备健康榜",
+      "dataSource": "external:health_1h.csv",
+      "refreshSec": 60,
+      "layout": {
+        "x": 0,
+        "y": 2,
+        "w": 4,
+        "h": 2
+      }
+    },
+    {
+      "id": "trend",
+      "title": "健康度趋势",
+      "dataSource": "external:health_1h.csv",
+      "refreshSec": 300,
+      "layout": {
+        "x": 4,
+        "y": 2,
+        "w": 4,
+        "h": 2
+      }
+    },
+    {
+      "id": "workorder",
+      "title": "待办工单",
+      "dataSource": "api:/api/workorders?status=open",
+      "refreshSec": 30,
+      "layout": {
+        "x": 8,
+        "y": 2,
+        "w": 4,
+        "h": 2
+      }
+    }
+  ]
+}

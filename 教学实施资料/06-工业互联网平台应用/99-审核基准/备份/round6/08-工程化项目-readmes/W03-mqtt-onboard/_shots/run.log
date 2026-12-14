@@ -1,0 +1,21 @@
+# W03 MQTT载荷自测 工程真跑留档（pp03 实测，rc=0）
+=== 10 个采样点 ===
+ spindle_speed  vibration  bearing_temp  status
+        2941.7       1.70          51.5 running
+        4102.5       1.78          56.2 running
+        4690.9       1.76          59.9 running
+           0.0       0.12          36.0    idle
+        5229.4       1.98          60.1 running
+        5901.0       1.87          62.3 running
+        6170.2       2.12          61.4 running
+        5660.7       2.08          61.8 running
+        5488.7       2.07          62.5 running
+        5407.9       1.85          61.3 running
+
+振动统计：mean=1.732  max=2.120（正常工况应 < 2.2）
+=== 协议校验 ===
+① 主题格式 v1/devices/me/telemetry -> PASS
+② JSON 必备键（10 条）-> PASS（0 缺键）
+③ 载荷示例：{"spindle_speed": 2941.7, "vibration": 1.698, "bearing_temp": 51.5, "motor_current": 12....
+
+结论：逻辑层自测通过后，替换 Token 即可上机房联调。

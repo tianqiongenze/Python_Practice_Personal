@@ -1,0 +1,24 @@
+{
+  "week": 14,
+  "project": "integration-check",
+  "data_dir": "../../01-贯穿项目工程-数控机加车间预测性维护/analysis/output",
+  "params": {
+    "datasource": [
+      {
+        "widget": "rt-curve",
+        "device": "CNC-02",
+        "key": "vibration"
+      },
+      {
+        "widget": "topology",
+        "device": "CNC-04",
+        "key": "status"
+      },
+      {
+        "widget": "workorder",
+        "device": "workshop-plc",
+        "key": "air_pressure"
+      }
+    ]
+  }
+}

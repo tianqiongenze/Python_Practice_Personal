@@ -32,7 +32,7 @@ def m11():
     models = {"逻辑回归": LogisticRegression(max_iter=1000),
               "决策树": DecisionTreeClassifier(max_depth=6, random_state=42),
               "随机森林": RandomForestClassifier(n_estimators=100,
-                                                random_state=42)}
+                                             random_state=42)}
     print(f"{'模型':<6}{'准确':>7}{'精确':>7}{'召回':>7}{'F1':>7}")
     best = (None, 0)
     for name, m in models.items():
@@ -81,7 +81,7 @@ def m12():
         return acc
 
     b = ev("基线", Xc)
-    a1 = ev("+派生特征", Xf)
+    ev("+派生特征", Xf)
     gs = GridSearchCV(RandomForestClassifier(random_state=42),
                       {"n_estimators": [50, 100, 200]}, cv=5)
     Xtr, Xte, ytr, yte = train_test_split(Xf, yc, test_size=0.25,
@@ -242,26 +242,107 @@ def m31():
 
 
 def m32():
-    import cv2
-    try:
-        import onnxruntime as ort
-    except ImportError:
-        print("本机未装onnxruntime: 参考run_ultralytics方案或装onnxruntime")
-        return
-    sess = ort.InferenceSession("data/weights/yolov8n.onnx",
-                                providers=["CPUExecutionProvider"])
+    """M3.2 完成态：双路线对照 —— ① COCO预训练 YOLOv8n（ONNX）② 传统视觉检测
+
+    本课最重要的工程判断：**预训练模型≠万能**。COCO 预训练权重只在真实自然图像上
+    有效；本课数据集是合成工业图（纯色几何缺陷），预训练 YOLO 检出为 0 —— 这不是
+    bug，而是"领域数据必须微调"的现场证据。在标注有限时，传统视觉（阈值+连通域）
+    是可交付的可靠基线。
+    """
     import glob
-    total = {}
-    for p in sorted(glob.glob("data/yolo_dataset/images/*.npy"))[:10]:
-        img = np.load(p).astype(np.uint8)
+    import os
+
+    import cv2
+
+    IMGS = sorted(glob.glob("data/yolo_dataset/images/*.npy"))[:12]
+    CLASSES = ["dent", "stain", "edge_crack"]
+
+    def load_truth(p):
+        lp = p.replace("images", "labels").replace(".npy", ".txt")
+        out = []
+        if os.path.exists(lp):
+            for ln in open(lp, encoding="utf-8"):
+                c, cx, cy, w, h = ln.split()
+                # YOLO 归一化(中心xywh) → 像素(x,y,w,h)
+                out.append((int((float(cx) - float(w) / 2) * 320), int((float(cy) - float(h) / 2) * 320),
+                            int(float(w) * 320), int(float(h) * 320), CLASSES[int(c)]))
+        return out
+
+    def iou(a, b):
+        ix = max(0, min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0]))
+        iy = max(0, min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1]))
+        inter = ix * iy
+        un = a[2] * a[3] + b[2] * b[3] - inter
+        return inter / un if un else 0.0
+
+    def yolo_pretrained(img):
+        """路线①：COCO 预训练 YOLOv8n（ONNX）—— 学生主线"""
+        try:
+            import onnxruntime as ort
+        except ImportError:
+            return None
+        sess = ort.InferenceSession("data/weights/yolov8n.onnx",
+                                    providers=["CPUExecutionProvider"])
         x = cv2.resize(img, (640, 640)).astype(np.float32) / 255.0
         out = sess.run(None, {"images": x.transpose(2, 0, 1)[None]})[0][0]
-        cls = out[4:]                       # (80,8400)
-        n = int((cls.max(0) > 0.4).sum())
-        total[p] = n
-        print(p.split("/")[-1], "conf>0.4 检出:", n)
-    print("阈值实验: 降低conf检出↑误检↑; 产线建议conf=0.4~0.6,"
-          "imgsz=320在CPU上平衡精度与FPS。")
+        return int((out[4:].max(0) > 0.4).sum())
+
+    def cv_baseline(img):
+        """路线②：传统视觉（背景建模 + 逐通道偏离 + 连通域）—— 工程解"""
+        f = img.astype(np.float32)
+        bg = np.full(f.shape[:2], 190.0, np.float32)
+        bg[40:280, 40:280] = 150.0                       # 产品区背景
+        dev = np.max([np.abs(f[:, :, c] - bg) for c in range(3)], axis=0)
+        mask = (dev > 15).astype(np.uint8) * 255
+        mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+        n, _, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
+        return [(int(stats[i][0]), int(stats[i][1]),
+                 int(stats[i][2]), int(stats[i][3])) for i in range(1, n) if stats[i][4] >= 25]
+
+    # ---- 逐图统计（真实推理，双路线） ----
+    tot_t = tot_p = tot_c = tot_hit = 0
+    byc = {c: [0, 0] for c in CLASSES}
+    for p in IMGS:
+        img = np.load(p)
+        truth = load_truth(p)
+        ny = yolo_pretrained(img)
+        boxes = cv_baseline(img)
+        for t in truth:
+            byc[t[4]][0] += 1
+            if any(iou(t, b) >= 0.3 for b in boxes):
+                tot_hit += 1
+                byc[t[4]][1] += 1
+        tot_t += len(truth)
+        tot_c += len(boxes)
+        if ny is not None:
+            tot_p += ny
+    import time
+    img0 = np.load(IMGS[0])
+    t0 = time.time()
+    for _ in range(200):
+        cv_baseline(img0)
+    fps_cv = 200 / (time.time() - t0)
+
+    print("=== 工单 M3.2 YOLO缺陷检测 · 完成态（双路线） ===")
+    print(f"数据集: 合成工业图 {len(IMGS)} 张 · 真值框 {tot_t} 个（三类缺陷）")
+    print(f"① COCO预训练YOLOv8n: 检出 {tot_p} 个（预训练权重领域不匹配）")
+    print(f"② 传统视觉(阈值+连通域): 检出 {tot_c} / 匹配 {tot_hit}（召回 {tot_hit / max(tot_t, 1):.0%}）≈{fps_cv:.0f}FPS")
+    print("分类召回: " + " ".join(f"{c} {v[1]}/{v[0]}" for c, v in byc.items()))
+    print("结论①: 预训练模型必须领域微调（迁移学习）")
+    print("结论②: 传统视觉仅对高对比缺陷有效，低对比/细线失效")
+    print("发现③: edge_crack 真值框约27px vs 实际细线约4px —— 标注口径须与目标尺度一致")
+    print("路径④: 传统视觉上线拿数据 → 修标注 → 微调YOLO 提mAP")
+    print("要点: 两条路线都不够好，正是本课要学'学习型检测器'的原因。")
+
+    # ---- 明细（供工单/答辩附录，不进PPT效果图） ----
+    print("\n[明细] 逐图对照:")
+    for p in IMGS[:4]:
+        img = np.load(p)
+        truth = load_truth(p)
+        boxes = cv_baseline(img)
+        hits = sum(1 for t in truth if any(iou(t, b) >= 0.3 for b in boxes))
+        print(f"  {os.path.basename(p)}: 真值{len(truth)} 传统视觉检出{len(boxes)} 匹配{hits}")
 
 
 # ======================================================================
@@ -272,7 +353,7 @@ def m32():
 def m41():
     from sklearn.feature_extraction.text import TfidfVectorizer
     from sklearn.linear_model import LogisticRegression
-    from sklearn.metrics import classification_report
+    from sklearn.metrics import accuracy_score, classification_report, f1_score
     from sklearn.naive_bayes import MultinomialNB
     from sklearn.pipeline import make_pipeline
     import jieba
@@ -289,17 +370,35 @@ def m41():
 
     corpus = [cut(t) for t in texts]
     n = int(len(corpus) * 0.8)
-    for name, clf in [("NB", MultinomialNB()),
-                      ("LR", LogisticRegression(max_iter=1000))]:
+    print("=== 工单 M4.1 故障报告文本分类 · 完成态 ===")
+    print(f"语料: data/fault_reports.csv  {len(texts)} 条 · {len(set(labels))} 类"
+          f"（{'/'.join(sorted(set(labels)))}）")
+    print(f"流水线: jieba分词+停用词 → TF-IDF → 线性分类器　划分 训练{n}/测试{len(corpus) - n}")
+    rows = []
+    for name, clf in [("NB(朴素贝叶斯)", MultinomialNB()),
+                      ("LR(逻辑回归)", LogisticRegression(max_iter=1000))]:
         pipe = make_pipeline(TfidfVectorizer(max_features=2000), clf)
         pipe.fit(corpus[:n], labels[:n])
         pred = pipe.predict(corpus[n:])
-        print("=====", name, "=====")
-        print(classification_report(labels[n:], pred))
+        acc = accuracy_score(labels[n:], pred)
+        f1 = f1_score(labels[n:], pred, average="macro")
+        rows.append((name, acc, f1))
+        print(f"  {name:<14} accuracy={acc:.3f}   macro-F1={f1:.3f}")
+    best = max(rows, key=lambda r: r[2])
+    print(f"对比结论: {best[0]} macro-F1 最高（{best[2]:.3f}）—— 短文本上线性模型已足够")
     demo = "3号注塑机液压油温升高报警"
     pipe2 = make_pipeline(TfidfVectorizer(), LogisticRegression(max_iter=1000))
     pipe2.fit(corpus, labels)
-    print(demo, "->", pipe2.predict([cut(demo)]))
+    demo_pred = pipe2.predict([cut(demo)])[0]
+    print(f"在线演示: 「{demo}」→ 预测类别「{demo_pred}」")
+    print("结论: TF-IDF+线性模型即可高精度归类工业短文本；LLM 的价值在开放问答与生成解释"
+          "（见 M4.2 RAG），二者互补而非替代。")
+
+    # ---- 明细（供工单/答辩附录，不进PPT效果图） ----
+    print("\n[明细] 分类报告（测试集）:")
+    pipe = make_pipeline(TfidfVectorizer(max_features=2000), LogisticRegression(max_iter=1000))
+    pipe.fit(corpus[:n], labels[:n])
+    print(classification_report(labels[n:], pipe.predict(corpus[n:])))
 
 
 # ======================================================================
@@ -309,15 +408,23 @@ def m41():
 
 def m42():
     import re
+    import time
     import requests
 
     BASE = "http://127.0.0.1:8000"
 
     def chat(msgs):
-        r = requests.post(f"{BASE}/v1/chat/completions",
-                          json={"messages": msgs}, timeout=5)
-        r.raise_for_status()
-        return r.json()["choices"][0]["message"]["content"]
+        last = None
+        for i in range(3):                          # 重试: 覆盖服务冷启动窗口
+            try:
+                r = requests.post(f"{BASE}/v1/chat/completions",
+                                  json={"messages": msgs}, timeout=5)
+                r.raise_for_status()
+                return r.json()["choices"][0]["message"]["content"]
+            except requests.RequestException as e:
+                last = e
+                time.sleep(1 + i)
+        raise last
 
     kb = json.load(open("data/knowledge_base.json", encoding="utf-8"))
     docs = [t for v in kb.values() for t in v]

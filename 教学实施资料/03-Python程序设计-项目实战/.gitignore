@@ -1,0 +1,33 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+*.bak*
+.ipynb_checkpoints/
+
+# 运行期产物（run.py 的 output/ 才是交付证据）
+工程化项目/*/output/test_run/
+*.db
+*.kuzu
+*.duckdb
+*.onnx
+*.pt
+
+# ===== 考试试卷与答案类：仅本地留存，不同步、不上传（2026-10-28 用户口径）=====
+# 2026-10-31 去掉行首 /：anchored 规则只拦同步根本层，子目录里的试卷/答案 PDF 拦不住。
+*试卷*
+*参考答案与评分细则*
+*印刷转曲*
+*电气制图与CAD*
+PDF-作废*/
+付印转曲版/
+/期末考试Gitee代码托管与提交操作指引.docx
+/期末考试模拟数据/
+/工具/Python程序设计*
+/工具/电气制图与CAD*
+/工具/期末试卷生成/
+
+# 命令行误建垃圾
+/--help
+/.workbuddy

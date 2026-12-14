@@ -1,0 +1,9 @@
+{
+  "week": 6,
+  "project": "rpc-safety",
+  "data_dir": "../../01-贯穿项目工程-数控机加车间预测性维护/analysis/output",
+  "params": {
+    "rate_min": 0,
+    "rate_max": 120
+  }
+}

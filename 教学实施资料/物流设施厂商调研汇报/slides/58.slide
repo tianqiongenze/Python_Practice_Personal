@@ -1,0 +1,41 @@
+<Slide style={{ padding: 0, background: '#061F32', fontFamily: '"Microsoft YaHei", Arial, sans-serif', position: 'relative' }}>
+    <Box style={{ position: 'absolute', top: 0, right: 0, width: 480, height: 720, opacity: 0.08 }}>
+        <svg width={480} height={720} viewBox='0 0 480 720'>
+            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => (
+                <line key={'v' + i} x1={i * 40} y1={0} x2={i * 40} y2={720} stroke='#FFFFFF' strokeWidth={1} />
+            ))}
+            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17].map((i) => (
+                <line key={'h' + i} x1={0} y1={i * 40} x2={480} y2={i * 40} stroke='#FFFFFF' strokeWidth={1} />
+            ))}
+        </svg>
+    </Box>
+    <Box style={{ position: 'relative', padding: '76px 96px 0 96px', flexDirection: 'column' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Box style={{ width: 36, height: 3, background: '#08A6F6' }} />
+            <Text style={{ fontSize: 15, color: '#99BDED', letterSpacing: 3, fontWeight: 'bold' }}>DECISIONS REQUESTED</Text>
+        </Box>
+        <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.25, marginTop: 20 }}>
+            恳请学校支持三项决策
+        </Text>
+        <Box style={{ flexDirection: 'column', gap: 14, marginTop: 30 }}>
+            {[
+                ['01', '实训室一期建设立项', '电气调试工位 6 个 + 故障诊断台，约 300 ㎡ 改造'],
+                ['02', '四门核心课课时调整', '核减 80 学时理论，增加 80 学时实训，同步修订培养方案'],
+                ['03', '师资与订单班授权', '2 名教师下企业 6 个月；授权与 3 家龙头企业签订单班'],
+            ].map((d, i) => (
+                <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 20, padding: '16px 22px', background: 'rgba(255,255,255,0.06)' }}>
+                    <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#08A6F6', width: 46 }}>{d[0]}</Text>
+                    <Box style={{ flexDirection: 'column', flex: 1 }}>
+                        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#FFFFFF' }}>{d[1]}</Text>
+                        <Text style={{ fontSize: 16, color: '#B9D4EC', marginTop: 4 }}>{d[2]}</Text>
+                    </Box>
+                </Box>
+            ))}
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 20, marginTop: 34 }}>
+            <Text style={{ fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>物流工程技术专业教研室</Text>
+            <Box style={{ width: 1, height: 16, background: '#44546A' }} />
+            <Text style={{ fontSize: 16, color: '#8FA6BA' }}>2026 年 10 月</Text>
+        </Box>
+    </Box>
+</Slide>

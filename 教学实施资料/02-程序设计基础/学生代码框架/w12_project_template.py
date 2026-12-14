@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
+# [教学脚手架] 下列导入/变量供 TODO 完成后使用，故标注 noqa 而非删除
 """W12 综合项目《工业互联网完整数据处理系统》—— 项目模板(骨架)
 分工建议(ABCD): 架构/开发/测试/文档, 每人至少负责一个类并答辩一题。
 """
-import json
+import json  # noqa: F401
 import logging
 import random
 import time

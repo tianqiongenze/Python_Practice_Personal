@@ -1,0 +1,19 @@
+# W06 反控安全校验 工程真跑留档（pp03 实测，rc=0）
+=== 限幅测试用例 ===
+set_feed_override(    90) -> ack=True 期望=True  PASS
+set_feed_override(     0) -> ack=True 期望=True  PASS
+set_feed_override(   120) -> ack=True 期望=True  PASS
+set_feed_override(   200) -> ack=False 期望=False  PASS
+set_feed_override(    -5) -> ack=False 期望=False  PASS
+set_feed_override(  '90') -> ack=False 期望=False  PASS
+
+=== 角色权限矩阵测试 ===
+ engineer 调用 stop_machine       ack=True 期望=True  PASS
+ operator 调用 stop_machine       ack=False 期望=False  PASS
+ observer 调用 stop_machine       ack=False 期望=False  PASS
+ observer 调用 query_tool_life    ack=False 期望=False  PASS
+ operator 调用 set_feed_override  ack=True 期望=True  PASS
+
+=== 汇总 ===
+全部断言通过 —— 安全逻辑可上线
+安全三条纪律：权限 · 限幅 · 二次确认（二次确认属 UI 层，接口层由本测试守护）

@@ -1,0 +1,64 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>DEMAND HEAT</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>07 / 岗位与技能要求</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>需求最旺的是实施与运维，不是研发</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 30, marginTop: 16, flex: 1 }}>
+        <Box style={{ width: 700, flexDirection: 'column' }}>
+            <Chart
+                style={{ width: 700, height: 420 }}
+                chartType='barChart'
+                barDirection='bar'
+                grouping='clustered'
+                showLegend={false}
+                showDataLabels={true}
+                dataLabelColor='#061F32'
+                axisColor='#808080'
+                colors={['#061F32']}
+                data={[
+                    ['岗位', '需求强度（5 级）'],
+                    ['售后运维工程师', 5],
+                    ['安装调试工程师', 5],
+                    ['项目实施工程师', 4],
+                    ['装配 / 质检员', 4],
+                    ['机械设计工程师', 3],
+                    ['电气设计工程师', 3],
+                    ['售前规划工程师', 2],
+                    ['销售工程师', 2],
+                ]}
+            />
+        </Box>
+        <Box style={{ width: 438, flexDirection: 'column', gap: 14 }}>
+            <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32' }}>三个反直觉的结论</Text>
+            <Box style={{ padding: '12px 16px', background: '#F5F7F9' }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32' }}>① 研发岗看着体面，招得最少</Text>
+                <Text style={{ fontSize: 15, color: '#333333', lineHeight: 1.55, marginTop: 4 }}>
+                    设计岗集中在总部，一家企业每年招 3–5 人且要本科；实施与运维按项目配人，常年缺口。
+                </Text>
+            </Box>
+            <Box style={{ padding: '12px 16px', background: '#F5F7F9' }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32' }}>② 运维不是"低端岗"</Text>
+                <Text style={{ fontSize: 15, color: '#333333', lineHeight: 1.55, marginTop: 4 }}>
+                    驻场运维要独立判断故障、协调备件、面对客户，2–3 年后转项目经理或区域负责人的路径清晰。
+                </Text>
+            </Box>
+            <Box style={{ padding: '12px 16px', background: '#EAF3FB' }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32' }}>③ 安装调试是"最短跳板"</Text>
+                <Text style={{ fontSize: 15, color: '#333333', lineHeight: 1.55, marginTop: 4 }}>
+                    一个项目 3–6 个月，能在短时间内接触机械、电气、软件三类问题，成长速度最快。
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 13, color: '#808080', lineHeight: 1.5 }}>
+                注：需求强度为基于在招岗位数量与项目配人规律的专家定性评分（5 级），非统计口径。
+            </Text>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: BOSS 直聘、猎聘、中国公共招聘网公开岗位信息抽样；38 家样本企业招聘页。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>39 / 58</Text>
+    </Box>
+</Slide>

@@ -1,0 +1,132 @@
+# -*- coding: utf-8 -*-
+"""03 课程资料同步进 python-programming-practice 仓库（更新模式）。
+
+动作：
+  1) 删除仓库中已跟踪的 .DS_Store（macOS 垃圾），并加入 .gitignore
+  2) 根级 03-Python程序设计-项目实战（原为损坏 gitlink）→ 铺设为当前 03 包真实文件
+  3) 教学实施资料/03-Python程序设计-项目实战（旧快照）→ 同步为当前 03 包内容
+  4) .gitignore 增加 Python/Office 运行时产物与 03 包根目录运行残留规则
+  5) git add -A 后统计（提交与推送由调用方执行）
+"""
+import os
+import shutil
+import subprocess
+import sys
+
+REPO = r"D:/_sync91_repo/repo"
+SRC = r"D:/Python编程实战/教学实施资料/03-Python程序设计-项目实战"
+PKG = "03-Python程序设计-项目实战"
+
+GITIGNORE_ADD = """
+# ---- 91轮 同步03课程时补充 ----
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+output/
+# 03 包根目录运行残留（非教学资料，勿入库）
+{paths}/buffer.db
+{paths}/warehouse.db
+{paths}/ref_warehouse.db
+{paths}/clean.csv
+{paths}/p21_raw.csv
+{paths}/daily_report.html
+{paths}/features.npy
+{paths}/labels.npy
+{paths}/model_v1.joblib
+{paths}/学生代码框架/buffer.db
+{paths}/学生代码框架/clean.csv
+"""
+
+
+def run(args, cwd=REPO, check=True):
+    r = subprocess.run(args, cwd=cwd, capture_output=True, text=True)
+    if check and r.returncode != 0:
+        print("  [FAIL]", " ".join(args[:6]), r.stderr[:200])
+        sys.exit(1)
+    return r
+
+
+def copy_pkg(dst):
+    """把源 03 包内容铺到 dst（先清空 dst）。"""
+    if os.path.isdir(dst):
+        # 已跟踪内容用 git rm 保持索引干净；未跟踪的直接删
+        run(["git", "rm", "-r", "-q", "--cached", os.path.relpath(dst, REPO).replace("\\", "/")], check=False)
+        shutil.rmtree(dst)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    shutil.copytree(SRC, dst)
+    return sum(len(fs) for _, _, fs in os.walk(dst))
+
+
+def main():
+    # 1) 根级 gitlink → 真实文件
+    root_pkg = os.path.join(REPO, PKG)
+    link = run(["git", "ls-files", "-s", PKG]).stdout.strip()
+    if link.startswith("160000"):
+        run(["git", "rm", "-q", "--cached", PKG])
+        print("已移除损坏 gitlink:", PKG)
+    n1 = copy_pkg(root_pkg)
+    print("根级 %s → %d 文件" % (PKG, n1))
+
+    # 2) 教学实施资料/03 → 当前内容
+    sub_pkg = os.path.join(REPO, "教学实施资料", PKG)
+    n2 = copy_pkg(sub_pkg)
+    print("教学实施资料/%s → %d 文件" % (PKG, n2))
+
+    # 3) .gitignore 更新（幂等）
+    gi = os.path.join(REPO, ".gitignore")
+    cur = open(gi, encoding="utf-8").read()
+    add = GITIGNORE_ADD.format(paths=PKG).rstrip() + "\n"
+    add2 = GITIGNORE_ADD.format(paths="教学实施资料/" + PKG).rstrip().replace(
+        "# ---- 91轮 同步03课程时补充 ----\n", ""
+    ).replace(
+        ".DS_Store\n__pycache__/\n*.py[cod]\n.pytest_cache/\n.ipynb_checkpoints/\noutput/\n"
+        "# 03 包根目录运行残留（非教学资料，勿入库）\n", ""
+    ) + "\n"
+    marker = "# ---- 91轮 同步03课程时补充 ----"
+    if marker not in cur:
+        with open(gi, "a", encoding="utf-8") as f:
+            f.write(add)
+            f.write(add2)
+        print(".gitignore 已追加 03 排除规则")
+    else:
+        print(".gitignore 已含规则，跳过")
+
+    # 4) 删除已跟踪的 .DS_Store
+    r = run(["git", "ls-files", "-z"])
+    ds = [x for x in r.stdout.split("\x00") if x and x.endswith(".DS_Store")]
+    if ds:
+        run(["git", "rm", "-q", "--cached"] + ds)
+        for p in ds:
+            fp = os.path.join(REPO, p)
+            if os.path.isfile(fp):
+                os.remove(fp)
+        print("已移除跟踪的 .DS_Store %d 个" % len(ds))
+
+    # 5) 暂存并统计
+    run(["git", "add", "-A"])
+    st = run(["git", "status", "--porcelain"]).stdout
+    adds = [l for l in st.splitlines() if l.startswith("A")]
+    dels = [l for l in st.splitlines() if l.startswith("D") or l.startswith(" D")]
+    mods = [l for l in st.splitlines() if l.startswith("M")]
+    print("\n暂存统计: 新增 %d / 删除 %d / 修改 %d" % (len(adds), len(dels), len(mods)))
+    # 抽验关键文件是否在暂存区
+    for probe in (
+        PKG + "/V2授课PPT/W01-第1次课-带着C语言底子学Python.pptx",
+        PKG + "/分层工单/W01_P1.1_Python基础练习分层工单.docx",
+        PKG + "/微课视频/W01_知识卡片_Python基础练习五题.mp4",
+        "教学实施资料/" + PKG + "/LS3.3工业互联网数据工程教学方案（第1-8周）v3.0.docx",
+    ):
+        code = run(["git", "ls-files", "--cached", probe], check=False).returncode
+        hit = run(["git", "ls-files", "--cached", probe], check=False).stdout.strip()
+        print("  %s %s" % ("✔" if hit else "�’", probe[:66]))
+    # 确认产物未被跟踪
+    for junk in (PKG + "/warehouse.db", PKG + "/学生代码框架/__pycache__", "教学实施资料/" + PKG + "/model_v1.joblib"):
+        hit = run(["git", "ls-files", "--cached", junk], check=False).stdout.strip()
+        print("  %s 产物未跟踪 %s" % ("✔" if not hit else "✘", junk[:60]))
+    print("\n预暂存完成，待提交推送。")
+
+
+if __name__ == "__main__":
+    main()

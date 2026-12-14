@@ -1,0 +1,8 @@
+[submodule "教材出版资料/上册"]
+	path = 教材出版资料/上册
+	url = https://github.com/tianqiongenze/python-textbook-volume1.git
+	branch = main
+[submodule "教材出版资料/下册"]
+	path = 教材出版资料/下册
+	url = https://github.com/tianqiongenze/python-textbook-volume2.git
+	branch = main

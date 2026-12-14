@@ -15,7 +15,7 @@ def _blocks(slot) -> list:
     while b - (a + used) >= 25:
         start = a + used
         mode = "🍅番茄25'+5'休息" if nth % 3 != 2 else "🍅番茄25'+长休15'"
-        out.append((f"{start//60:02d}:{start%60:02d}", 25, mode))
+        out.append((f"{start//60:02d}:{start % 60:02d}", 25, mode))
         used += 30 if nth % 3 != 2 else 40         # 2番茄后长休15'
         nth += 1
     return out

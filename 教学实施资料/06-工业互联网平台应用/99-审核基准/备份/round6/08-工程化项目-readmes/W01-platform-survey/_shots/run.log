@@ -1,0 +1,17 @@
+# W01 平台调研数据比对 工程真跑留档（pp03 实测，rc=0）
+=== 原始调研数据（5 分制） ===
+             平台  功能评分  成本评分  开放性评分
+ThingsBoard 社区版   4.5   5.0    5.0
+        华为云 IoT   4.8   3.0    3.5
+        某商业教学套件   3.5   2.0    2.5
+
+=== 加权评分排序 ===
+             平台  综合得分
+ThingsBoard 社区版  4.80
+        华为云 IoT  3.87
+        某商业教学套件  2.75
+
+[图已保存] w01_platform_rank.png
+
+[stderr]
+findfont: Failed to find font weight bold for PingFang SC, now using 600.

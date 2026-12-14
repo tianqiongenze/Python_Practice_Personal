@@ -1,0 +1,13 @@
+<Slide style={{ padding: 0, background: '#062032', fontFamily: '"Microsoft YaHei", Arial, sans-serif', position: 'relative' }}>
+    <Box style={{ position: 'absolute', left: 72, top: 96 }}>
+        <Text style={{ fontSize: 260, fontWeight: 'bold', color: '#FFFFFF', opacity: 0.10, lineHeight: 1 }}>06</Text>
+    </Box>
+    <Box style={{ position: 'absolute', left: 108, bottom: 176, flexDirection: 'column' }}>
+        <Box style={{ width: 48, height: 3, background: '#08A6F6', marginBottom: 22 }} />
+        <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#FFFFFF' }}>产品与技术图谱</Text>
+        <Text style={{ fontSize: 20, color: '#8FA6BA', marginTop: 12 }}>PRODUCT &amp; TECHNOLOGY MAP</Text>
+    </Box>
+    <Box style={{ position: 'absolute', right: 108, bottom: 96 }}>
+        <Text style={{ fontSize: 14, color: '#5C7288' }}>物流设施生产厂商调研　·　06 / 08</Text>
+    </Box>
+</Slide>

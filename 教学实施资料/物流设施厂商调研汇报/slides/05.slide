@@ -1,0 +1,38 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>KEY FIGURES</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>01 / 调研背景与产业判断</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>四个数字说明物流装备不是"小众配套"</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 0, marginTop: 26, height: 250 }}>
+        {[
+            ['1261', '亿元', '2025 智能物流装备市场规模', '已超过多数传统通用设备细分行业'],
+            ['14.2', '%', '叉车订单同比增速（2025.1–11）', '本土与出口各增 14%，内外需同步'],
+            ['10', '%+', '货架行业全年增速', '高端货架增速高于行业平均'],
+            ['348', '亿元', '2025 自动分拣设备规模（预计）', '2023 年为 287.8 亿元，两年增约 21%'],
+        ].map((k, i) => (
+            <Box key={i} style={{ width: 292, flexDirection: 'column', paddingRight: 22, borderRight: i < 3 ? '1px solid #E7E6E6' : 'none', paddingLeft: i > 0 ? 22 : 0 }}>
+                <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 6 }}>
+                    <Text style={{ fontSize: 76, fontWeight: 'bold', color: '#061F32', lineHeight: 1 }}>{k[0]}</Text>
+                    <Text style={{ fontSize: 20, color: '#44546A', marginBottom: 10 }}>{k[1]}</Text>
+                </Box>
+                <Box style={{ width: 44, height: 3, background: '#08A6F6', marginTop: 12 }} />
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#061F32', marginTop: 12, lineHeight: 1.4 }}>{k[2]}</Text>
+                <Text style={{ fontSize: 15, color: '#44546A', marginTop: 8, lineHeight: 1.5 }}>{k[3]}</Text>
+            </Box>
+        ))}
+    </Box>
+    <Box style={{ marginTop: 22, padding: '16px 22px', background: '#F5F7F9', borderLeft: '3px solid #061F32', flexDirection: 'row', gap: 18, alignItems: 'center' }}>
+        <Text style={{ fontSize: 15, color: '#808080', width: 60 }}>判断</Text>
+        <Text style={{ fontSize: 19, color: '#333333', lineHeight: 1.5, flex: 1 }}>
+            四个数字指向同一结论：行业处于"总量扩张 + 结构升级"阶段，装备制造与系统集成的用人需求会持续释放，而不是短期波动。
+        </Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 中国工程机械工业协会工业车辆分会（2025.1–11 叉车订单）；中商产业研究院《2025–2030 中国物流自动分拣系统行业前景预测》；公开行业报告。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>05 / 58</Text>
+    </Box>
+</Slide>

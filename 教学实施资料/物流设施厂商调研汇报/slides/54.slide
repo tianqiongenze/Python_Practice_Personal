@@ -1,0 +1,70 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>TRAINING BASE</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>08 / 结论与行动计划</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>实训基地：一条微型分拣线 + 一个运维工位群</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ marginTop: 14, flex: 1, flexDirection: 'column' }}>
+        <Box style={{ background: '#F5F7F9', padding: 16, flexDirection: 'column' }}>
+            <Box style={{ flexDirection: 'row', gap: 12, height: 150 }}>
+                <Box style={{ flex: 3, background: '#061F32', padding: '12px 16px', flexDirection: 'column', justifyContent: 'space-between' }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' }}>A 区｜微型分拣线</Text>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                        {['上料', '输送', '读码', '分拣', '落格'].map((s, i) => (
+                            <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                                <Box style={{ background: '#08A6F6', padding: '4px 8px' }}>
+                                    <Text style={{ fontSize: 13, color: '#FFFFFF' }}>{s}</Text>
+                                </Box>
+                                {i < 4 && <Text style={{ fontSize: 12, color: '#B9D4EC' }}>›</Text>}
+                            </Box>
+                        ))}
+                    </Box>
+                    <Text style={{ fontSize: 13, color: '#B9D4EC' }}>覆盖输送、分拣、读码、节拍四类知识点</Text>
+                </Box>
+                <Box style={{ flex: 2, background: '#0B2E4A', padding: '12px 16px', flexDirection: 'column', justifyContent: 'space-between' }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' }}>B 区｜电气调试工位 ×6</Text>
+                    <Text style={{ fontSize: 13, color: '#B9D4EC', lineHeight: 1.5 }}>每工位配 PLC、变频器、传感器、电机与故障模拟开关</Text>
+                    <Text style={{ fontSize: 13, color: '#08A6F6' }}>支持 6 人同时操作</Text>
+                </Box>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 12, height: 120, marginTop: 12 }}>
+                <Box style={{ flex: 2, background: '#44546A', padding: '12px 16px', flexDirection: 'column', justifyContent: 'space-between' }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' }}>C 区｜立体库缩比模型</Text>
+                    <Text style={{ fontSize: 13, color: '#D6DCE3', lineHeight: 1.5 }}>堆垛机 + 货架 + 输送口，可演示出入库与盘点</Text>
+                </Box>
+                <Box style={{ flex: 2, background: '#99BDED', padding: '12px 16px', flexDirection: 'column', justifyContent: 'space-between' }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32' }}>D 区｜故障诊断台</Text>
+                    <Text style={{ fontSize: 13, color: '#0B2E4A', lineHeight: 1.5 }}>预设 20 类故障，学生按"看—查—判—修"流程排故</Text>
+                </Box>
+                <Box style={{ flex: 2, background: '#EAF3FB', padding: '12px 16px', flexDirection: 'column', justifyContent: 'space-between' }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32' }}>E 区｜方案与制图区</Text>
+                    <Text style={{ fontSize: 13, color: '#44546A', lineHeight: 1.5 }}>CAD 布局、方案书撰写、项目沙盘推演</Text>
+                </Box>
+            </Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 16, marginTop: 16 }}>
+            {[
+                ['投入优先级', 'B 区（电气调试）> A 区（分拣线）> D 区（排故台）> C/E 区。'],
+                ['可分期建设', '一期先建 B + D，满足调试与运维课；二期补 A 区整线。'],
+                ['校企共建', 'A 区可由集成商以"样机 + 折扣"方式共建，挂牌实训基地。'],
+            ].map((t, i) => (
+                <Box key={i} style={{ flex: 1, padding: '12px 16px', background: i === 0 ? '#EAF3FB' : '#F5F7F9', borderLeft: '3px solid ' + (i === 0 ? '#08A6F6' : '#061F32') }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#061F32' }}>{t[0]}</Text>
+                    <Text style={{ fontSize: 15, color: '#333333', lineHeight: 1.5, marginTop: 4 }}>{t[1]}</Text>
+                </Box>
+            ))}
+        </Box>
+        <Box style={{ marginTop: 12, padding: '10px 16px', background: '#F5F7F9' }}>
+            <Text style={{ fontSize: 15, color: '#44546A', lineHeight: 1.5 }}>
+                面积估算：A 区约 120 ㎡、B 区约 80 ㎡、C/D/E 区合计约 100 ㎡，总计约 300 ㎡，可利用现有实训室改造。
+            </Text>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 依据四门核心课的实训需求设计；面积与投入为规划估算，需现场勘测后核定。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>54 / 58</Text>
+    </Box>
+</Slide>

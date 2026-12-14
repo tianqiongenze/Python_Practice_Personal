@@ -1,0 +1,36 @@
+# Python 缓存
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# WorkBuddy 本地记忆缓存（项目数据不占资源库，但保留 MEMORY 说明类）
+.workbuddy-ai/__cache__/
+.workbuddy-ai/state/
+
+# 临时/备份内嵌 git 历史（保留在本地，不随主仓推送）
+_docx_work/git_hist.tmp/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+
+# 大型中间产物（若需提交请显式 git add -f）
+*.tmp
+*.bak
+*.bak*
+# pytest 在仓库内实跑时的临时输出目录（run.py 的 output/ 才是交付证据）
+*/工程化项目/*/output/test_run/
+
+# 97号轮：终端截图可由 capture97.py + render97.py 重跑再生，且已内嵌进各 deck
+工具/ppt97/evidence/*/shot_*.png
+
+# 本地 AI Agent / 编辑器 / 调试会话缓存目录（仅本地保留，不随主仓推送）
+.workbuddy/
+.video_agent/
+.v2c/
+.playwright-mcp/
+.kilo/
+.codex_work/
+.pytest_cache/
+**/.loomy-attachments/

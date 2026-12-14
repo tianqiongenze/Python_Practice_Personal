@@ -1,0 +1,59 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>MARKET GROWTH</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>01 / 调研背景与产业判断</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>六个增速对比：装备端快于物流总量端</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 30, marginTop: 18, flex: 1 }}>
+        <Box style={{ width: 700, flexDirection: 'column' }}>
+            <Chart
+                style={{ width: 700, height: 424 }}
+                chartType='barChart'
+                barDirection='bar'
+                grouping='clustered'
+                showLegend={false}
+                showDataLabels={true}
+                dataLabelColor='#061F32'
+                axisColor='#808080'
+                colors={['#061F32']}
+                data={[
+                    ['指标', '同比增速（%）'],
+                    ['叉车订单（2025.1–11）', 14.2],
+                    ['智能物流装备市场规模', 10.0],
+                    ['货架行业', 10.0],
+                    ['自动分拣设备（2023）', 10.0],
+                    ['高技术制造业物流需求', 9.4],
+                    ['装备制造业物流需求', 9.2],
+                    ['工业品物流总额', 5.3],
+                ]}
+            />
+        </Box>
+        <Box style={{ width: 408, flexDirection: 'column', gap: 16 }}>
+            <Box style={{ padding: '14px 18px', background: '#EAF3FB' }}>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#061F32' }}>读法一：装备端高于需求端</Text>
+                <Text style={{ fontSize: 16, color: '#333333', lineHeight: 1.55, marginTop: 6 }}>
+                    装备制造相关物流需求增速 9.2%–9.4%，高于工业品物流总额 5.3%。说明增长来自"装备化替代人工"，不是简单的货量增长。
+                </Text>
+            </Box>
+            <Box style={{ padding: '14px 18px', background: '#F5F7F9' }}>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#061F32' }}>读法二：硬件品类集体过 10%</Text>
+                <Text style={{ fontSize: 16, color: '#333333', lineHeight: 1.55, marginTop: 6 }}>
+                    叉车、货架、分拣设备三条主线同时过 10%，意味着机械、电气、调试类岗位是同步扩招，而非单点机会。
+                </Text>
+            </Box>
+            <Box style={{ padding: '14px 18px', background: '#F5F7F9' }}>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#061F32' }}>读法三：增速差就是专业方向</Text>
+                <Text style={{ fontSize: 16, color: '#333333', lineHeight: 1.55, marginTop: 6 }}>
+                    增速更高的分拣与搬运机器人，对应的是"调试 + 运维"能力；这恰是高职最容易切入、企业最缺人的环节。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 中国物流与采购联合会《2025 年全国物流运行情况分析》；行业报告《2025 年物流技术装备发展与 2026 年展望》；中商产业研究院。单位：%。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>06 / 58</Text>
+    </Box>
+</Slide>

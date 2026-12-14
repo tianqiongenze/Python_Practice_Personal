@@ -1,0 +1,21 @@
+{
+  "week": 2,
+  "project": "deploy-preflight",
+  "data_dir": "../../01-贯穿项目工程-数控机加车间预测性维护/analysis/output",
+  "params": {
+    "min_free_gb": 20,
+    "ports": [
+      8080,
+      1883,
+      6041
+    ],
+    "tb_ports": [
+      "8080",
+      "1883"
+    ],
+    "services": [
+      "thingsboard",
+      "tdengine"
+    ]
+  }
+}

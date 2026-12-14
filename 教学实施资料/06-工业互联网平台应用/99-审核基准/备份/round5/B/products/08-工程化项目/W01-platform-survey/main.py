@@ -1,0 +1,60 @@
+# -*- coding: utf-8 -*-
+# W01 平台调研数据比对 —— 工程入口（与 07-每周Python代码 单文件版逻辑同源）
+# 配置见 config.json（工程化要求：参数与代码分离）
+
+# -*- coding: utf-8 -*-
+"""实训1：平台调研数据比对 —— 用数据方法完成工业互联网平台选型"""
+import os
+import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+plt.rcParams["font.sans-serif"] = ["PingFang SC", "Arial Unicode MS"]
+plt.rcParams["axes.unicode_minus"] = False
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_shots")
+os.makedirs(OUT, exist_ok=True)
+
+# %% [markdown]
+# ## 任务背景
+# 启明智造需要选择工业互联网平台技术路线。作为平台实施工程师，
+# 你要完成主流平台三维评分（功能 / 成本 / 开放性），用数据支撑选型决策。
+# 验收标准：① 评分表合理（权重和为 1）② 排序结论明确 ③ 对比图已保存。
+
+# %%
+# 三家候选平台的原始调研数据（1~5 分制，学生可替换为自己的调研结果）
+raw = pd.DataFrame({
+    "平台": ["ThingsBoard 社区版", "华为云 IoT", "某商业教学套件"],
+    "功能评分": [4.5, 4.8, 3.5],
+    "成本评分": [5.0, 3.0, 2.0],      # 越高越便宜
+    "开放性评分": [5.0, 3.5, 2.5],
+})
+print("=== 原始调研数据（5 分制） ===")
+print(raw.to_string(index=False))
+
+# %%
+W = {"功能评分": 0.4, "成本评分": 0.3, "开放性评分": 0.3}
+assert abs(sum(W.values()) - 1) < 1e-9, "权重和必须为 1"
+raw["综合得分"] = (raw[list(W)].astype(float) * pd.Series(W)).sum(axis=1).round(2)
+rank = raw.sort_values("综合得分", ascending=False).reset_index(drop=True)
+print("\n=== 加权评分排序 ===")
+print(rank[["平台", "综合得分"]].to_string(index=False))
+
+# %%
+# 三维对比条形图
+fig, ax = plt.subplots(figsize=(8.6, 4.2))
+x = range(len(raw)); w = 0.24
+for i, col in enumerate(["功能评分", "成本评分", "开放性评分"]):
+    ax.bar([xi + (i - 1) * w for xi in x], raw[col], w, label=col)
+ax.set_xticks(list(x)); ax.set_xticklabels(raw["平台"], fontsize=10)
+ax.set_ylim(0, 5.5); ax.set_ylabel("得分（5 分制）")
+ax.set_title("工业互联网平台选型三维对比", fontsize=12.5, fontweight="bold")
+ax.legend(fontsize=9); ax.grid(axis="y", alpha=0.3)
+fig.tight_layout()
+fig.savefig(os.path.join(OUT, "w01_platform_rank.png"), dpi=140)
+print("\n[图已保存] w01_platform_rank.png")
+
+# %% [markdown]
+# ## 自检与结论
+# - 结论模板：推荐 ______，理由是 ______（用上表的数字说话）
+# - 思考：如果甲方最在乎"数据自主可控"，权重该怎么改？

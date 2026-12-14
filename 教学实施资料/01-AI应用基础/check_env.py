@@ -4,12 +4,14 @@ import sys
 
 DEEP = "--deep" in sys.argv
 
+
 def imp(mod):
     def f():
         import importlib
         m = importlib.import_module(mod)
         return getattr(m, "__version__", "ok")
     return f
+
 
 def font(path):
     def f():
@@ -18,6 +20,7 @@ def font(path):
         return "OK"
     return f
 
+
 def fileexists(path):
     def f():
         import os
@@ -25,15 +28,18 @@ def fileexists(path):
         return ""
     return f
 
+
 def port(host, p):
     def f():
         import socket
-        s = socket.create_connection((host, p), timeout=2); s.close()
+        s = socket.create_connection((host, p), timeout=2)
+        s.close()
         return f"port {p} ✓"
     return f
 
 
 ok = warn = fail = 0
+
 
 def check(name, need, fn):
     global ok, warn, fail
@@ -49,7 +55,14 @@ def check(name, need, fn):
             print(f"[WARN] {name}（按周可选）—— {e}")
             warn += 1
 
-check("Python≥3.12", True, lambda: (__import__("sys").version_info >= (3, 12) and "v%d.%d" % sys.version_info[:2]) or (_ for _ in ()).throw(RuntimeError(sys.version.split()[0])))
+
+def _py_ver():
+    if sys.version_info >= (3, 12):
+        return "v%d.%d" % sys.version_info[:2]
+    raise RuntimeError(sys.version.split()[0])
+
+
+check("Python≥3.12", True, _py_ver)
 check("numpy", True, lambda: __import__("importlib").import_module("numpy").__version__)
 check("scikit-learn", True, imp("sklearn"))
 check("matplotlib", True, imp("matplotlib"))
@@ -59,7 +72,7 @@ check("torch(CPU)", False, imp("torch"))
 check("onnxruntime", False, imp("onnxruntime"))
 check("opencv", False, imp("cv2"))
 check("notebook", False, imp("notebook"))
-check("思源字体(思源OFL)", True, font("../fonts/SourceHanSansCN-Regular.otf"))
+check("思源字体(思源OFL)", True, font("fonts/ZH_Font.ttf"))
 if DEEP:
     check("本地数据data/", True, fileexists("数据与工具/generate_data.py"))
     check("mock服务:8000", False, port("127.0.0.1", 8000))

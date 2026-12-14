@@ -1,0 +1,55 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>COOPERATION PATH</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>08 / 结论与行动计划</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>校企合作三步走：认识—跟岗—订单</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ marginTop: 20, flexDirection: 'column', flex: 1 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', height: 3, background: '#061F32' }} />
+        <Box style={{ flexDirection: 'row', gap: 16 }}>
+            {[
+                ['第一步', '认识实习', '第 2 学期 · 2 周', ['走进 3 家企业看现场', '完成设备认知报告', '建立企业联系人清单'], '#99BDED', '#061F32', '#44546A', '#08A6F6'],
+                ['第二步', '跟岗实习', '第 4 学期 · 8 周', ['进入 6 家企业跟岗', '按岗位任务书考核', '企业出具实习鉴定'], '#0B2E4A', '#FFFFFF', '#B9D4EC', '#08A6F6'],
+                ['第三步', '订单班 / 就业', '第 5–6 学期', ['3 家企业订单班', '企业工程师授课 32 学时', '毕业即上岗，双向选择'], '#061F32', '#FFFFFF', '#B9D4EC', '#08A6F6'],
+            ].map((s, i) => (
+                <Box key={i} style={{ flex: 1, flexDirection: 'column' }}>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', height: 26 }}>
+                        <Box style={{ width: 14, height: 14, borderRadius: 7, background: '#061F32' }} />
+                    </Box>
+                    <Box style={{ background: s[4], padding: '16px 18px', flexDirection: 'column', marginTop: 6, height: 272 }}>
+                        <Text style={{ fontSize: 14, color: i === 0 ? '#061F32' : '#08A6F6' }}>{s[0]}</Text>
+                        <Text style={{ fontSize: 23, fontWeight: 'bold', color: s[5], marginTop: 4 }}>{s[1]}</Text>
+                        <Text style={{ fontSize: 15, color: s[6], marginTop: 4 }}>{s[2]}</Text>
+                        <Box style={{ height: 1, background: i === 0 ? '#C9D6E3' : '#44546A', marginTop: 12, marginBottom: 12 }} />
+                        {s[3].map((it, j) => (
+                            <Box key={j} style={{ flexDirection: 'row', gap: 6, marginBottom: 8 }}>
+                                <Text style={{ fontSize: 12, color: s[7], lineHeight: 1.7 }}>■</Text>
+                                <Text style={{ fontSize: 15, color: s[5], lineHeight: 1.5, flex: 1 }}>{it}</Text>
+                            </Box>
+                        ))}
+                    </Box>
+                </Box>
+            ))}
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 20, marginTop: 22 }}>
+            <Box style={{ width: 700, flexDirection: 'column' }}>
+                <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#061F32' }}>每一步都要有"可交付物"</Text>
+                <Text style={{ fontSize: 17, color: '#333333', lineHeight: 1.65, marginTop: 8 }}>
+                    认识实习交报告、跟岗实习交鉴定、订单班交录用名单。没有可交付物，合作就会停留在"签个协议、拍张照片"。
+                </Text>
+            </Box>
+            <Box style={{ width: 420, padding: '14px 18px', background: '#EAF3FB', borderLeft: '3px solid #08A6F6' }}>
+                <Text style={{ fontSize: 16, color: '#061F32', lineHeight: 1.55 }}>
+                    建议由专业带头人牵头，每年 3–4 月集中走访，避开企业年底交付高峰。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 依据校企合作通行路径与本次企业类型分层设计；学期与周数为规划建议。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>55 / 58</Text>
+    </Box>
+</Slide>

@@ -1,0 +1,65 @@
+<Slide style={{ padding: '40px 56px 28px 56px', background: '#FFFFFF', fontFamily: '"Microsoft YaHei", Arial, sans-serif' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', height: 30 }}>
+        <Text style={{ fontSize: 13, color: '#808080', letterSpacing: 1 }}>EXECUTIVE SUMMARY</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>01 / 调研背景与产业判断</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 10 }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#061F32' }}>结论先行：产业在长、岗位在缺、专业要改</Text>
+        <Box style={{ height: 1, background: '#061F32' }} />
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 26, marginTop: 18, flex: 1 }}>
+        <Box style={{ width: 392, flexDirection: 'column' }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                <Box style={{ width: 3, height: 24, background: '#061F32' }} />
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#061F32' }}>背景：产业仍在扩张</Text>
+            </Box>
+            <Text style={{ fontSize: 20, color: '#333333', lineHeight: 1.62, marginTop: 14 }}>
+                2025 年我国智能物流装备市场规模达 1261 亿元，叉车订单同比增长 14.2%，货架行业增长超过 10%。仓储自动化正从电商向新能源、医药、装备制造扩散，岗位需求以机电类技术技能人才为主体。
+            </Text>
+            <Box style={{ marginTop: 16, padding: '10px 14px', background: '#EAF3FB' }}>
+                <Text style={{ fontSize: 16, color: '#061F32' }}>关键词：规模扩张 · 场景扩散</Text>
+            </Box>
+        </Box>
+        <Box style={{ width: 340, flexDirection: 'column' }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                <Box style={{ width: 3, height: 24, background: '#F47B39' }} />
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#061F32' }}>矛盾：供需错位</Text>
+            </Box>
+            <Text style={{ fontSize: 20, color: '#333333', lineHeight: 1.62, marginTop: 14 }}>
+                企业招聘集中在安装调试、项目实施、售后运维；院校培养偏仓储管理、运输组织。课程在前端缺位，毕业生对口率与起薪双低，企业二次培训成本高。
+            </Text>
+            <Box style={{ marginTop: 16, padding: '10px 14px', background: '#FBEDE6' }}>
+                <Text style={{ fontSize: 16, color: '#8A3B12' }}>关键词：前端错位 · 二次培训</Text>
+            </Box>
+        </Box>
+        <Box style={{ width: 384, flexDirection: 'column' }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                <Box style={{ width: 3, height: 24, background: '#177B57' }} />
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#061F32' }}>建议：工程化转型</Text>
+            </Box>
+            <Text style={{ fontSize: 20, color: '#333333', lineHeight: 1.62, marginTop: 14 }}>
+                以三大区域 38 家企业为合作底盘，把专业重心从"管理型"转向"工程型"：重构四门核心课、建一条微型分拣线、办三类订单班，三年形成区域辨识度。
+            </Text>
+            <Box style={{ marginTop: 16, padding: '10px 14px', background: '#E8F2ED' }}>
+                <Text style={{ fontSize: 16, color: '#0F5A3E' }}>关键词：四门课 · 一条线 · 三类班</Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 0, marginTop: 18, paddingTop: 16, borderTop: '1px solid #E7E6E6' }}>
+        {[
+            ['1261 亿元', '2025 智能物流装备市场规模'],
+            ['14.2%', '叉车订单同比增速'],
+            ['38 家', '本次调研样本企业'],
+            ['6 类', '核心岗位族'],
+        ].map((k, i) => (
+            <Box key={i} style={{ width: 292, flexDirection: 'column', paddingLeft: i > 0 ? 24 : 0, paddingRight: 24, borderRight: i < 3 ? '1px solid #E7E6E6' : 'none' }}>
+                <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#061F32' }}>{k[0]}</Text>
+                <Text style={{ fontSize: 14, color: '#44546A', marginTop: 4 }}>{k[1]}</Text>
+            </Box>
+        ))}
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', height: 22 }}>
+        <Text style={{ fontSize: 13, color: '#808080' }}>Source: 中国物流与采购联合会；中国工程机械工业协会工业车辆分会；中商产业研究院；企业公开资料。</Text>
+        <Text style={{ fontSize: 13, color: '#808080' }}>04 / 58</Text>
+    </Box>
+</Slide>

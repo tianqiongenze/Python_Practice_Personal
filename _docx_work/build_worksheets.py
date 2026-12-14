@@ -9,8 +9,12 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH    # noqa: E402
 from docx.oxml.ns import qn                      # noqa: E402
 from docx.shared import Cm, Pt, RGBColor         # noqa: E402
 
-import meta3_ai, meta3_py, meta3_pp              # noqa: E402
+import meta3_ai, meta3_py, meta3_pp, meta3_ai48   # noqa: E402
 import sessions_meta as SM                       # noqa: E402
+import data_ai48 as D48                          # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "v1"))
+import v1_content as VC                          # noqa: E402
+import v1_deep as VD                             # noqa: E402
 import universe as UNI                           # noqa: E402
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -32,6 +36,9 @@ PYN = {1: "设备参数初始化系统", 2: "工业实时告警系统Ⅰ", 3: "�
        4: "工业设备类设计", 5: "工业设备继承体系", 6: "健壮的工业数据采集程序",
        7: "工业数据格式转换工具", 8: "工业数据文件处理系统", 9: "工业故障分析报告生成系统",
        10: "工业图像处理与报告生成", 11: "工业互联网数据采集系统", 12: "综合项目数据处理系统"}
+for i, b in enumerate(D48.BLOCKS, 1):
+    TASKS.append(("ai48", i + 3, meta3_ai48.AI48[i], b["no"], b["title"],
+                  "05-AI应用基础48课时版", "AI应用基础（48课时版）"))
 for w in range(1, 13):
     TASKS.append(("py", w, meta3_py.PY3[w], PYW[w], PYN[w], "02-程序设计基础",
                   "Python编程基础"))
@@ -152,6 +159,37 @@ def build(course_code, week, m3, wono, woname, folder, cname, meta):
         r2 = cell.paragraphs[0].add_run(v)
         r2.font.size = Pt(9)
 
+    # 知识精讲·四要素详解（V1.2深度版·与授课PPT同源）
+    wk_key = week - 3 if course_code == "ai48" else week
+    md_path = VC.find_order_md(course_code, wk_key)
+    details = VC.parse_details(md_path) if md_path else []
+    deepmap = VD.DEEP.get((course_code, wk_key), {})
+    # 知识窗（71轮：1+X考点对照）
+    wins = VD.DEEP_WINDOW.get((course_code, wk_key)) or {}
+    if wins:
+        WIN_NAME = {"W-KM": "K-Means与无监督聚类", "W-MN": "MNIST基准",
+                    "W-RPI": "树莓派/工业网关边缘部署", "W-SP": "语音识别与合成"}
+        heading(doc, "〇.五、知识窗（1+X考点对照·业界12讲补全）", ORANGE)
+        for bid, w4 in wins.items():
+            para(doc, f"{bid} {WIN_NAME.get(bid, bid)}", size=11, bold=True,
+                 color=NAVY, after=1)
+            rows = [f"{lbl}：{val}" for lbl, val in
+                    zip(["是什么", "何时用", "最小示例", "进阶方向"], w4)]
+            bullets(doc, rows)
+    if details:
+        heading(doc, "〇、知识精讲·四要素详解（V1.2深度版·与授课PPT同源）", ORANGE)
+        for d in details:
+            bid, bname = d[0], d[1]
+            para(doc, f"{bid} {bname}", size=11, bold=True, color=NAVY, after=1)
+            rows = [f"定义：{d[2]}", f"使用场景：{d[3]}", f"应用实例：{d[4]}",
+                    f"扩展与误区：{d[5]}"]
+            dp = deepmap.get(bid)
+            if dp and len(dp) == 4:
+                rows += [f"原理：{dp[0]}", f"判断依据：{dp[1]}",
+                         f"逐行解释：{dp[2]}", f"进阶优化：{dp[3]}"]
+            bullets(doc, rows)
+            para(doc, "", size=6, after=0)
+
     heading(doc, "一、本课基础知识（课前资讯对应）")
     bullets(doc, m3["basics"])
     heading(doc, "二、本课技能点（做完你应该会）")
@@ -208,6 +246,8 @@ def get_meta(course, week):
 if __name__ == "__main__":
     n = 0
     for code, w, m3, wo, nm, folder, cn in TASKS:
-        build(code, w, m3, wo, nm, folder, cn, get_meta(code, w))
+        if code == "ai":          # 01包持续排除（56号轮指令）
+            continue
+        build(code, w, m3, wo, nm, folder, cn, None)
         n += 1
     print("生成分层工单:", n, "份")

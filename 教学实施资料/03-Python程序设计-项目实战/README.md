@@ -3,6 +3,51 @@
 配套文件：授课计划表v3.0.docx / LS3.3教学方案（第1-8周）v3.0.docx（统一项目载体：重庆两江智造集团·数字化转型办公室）
 前置：C语言编程基础；教学法：**完整六步法 + 决策三件套（备选方案对比+决策矩阵+决策追责）+ 骨架先行**。
 
+## Python工程化实践（71m轮新增·国标GB/T 8566+TOGAF落地）
+
+> **《Python工程化实践指南（国标GB-T8566+TOGAF）.md/.docx》**：把软件工程流程、国家标准、TOGAF架构落到8个工单的可执行检查单——
+> 国标过程组→工单活动映射表 / TOGAF四域→项目四问 / ABCD四层工程化检查单 / P2.1单文件vs工程化对照实验。
+> **《工程化示范项目_p21/》**：P2.1清洗管道的多文件工业版（src/cleaning分层 + config/rules.yaml规则外置 +
+> tests/5用例pytest全绿 + run.py一键入口）——`python run.py` 与 `python -m pytest tests/ -v` 真实可跑。
+> 8份工单任务书已各追加"工程化要求"节（3-4条/工单，评分占比15%）；期末项目"工程规范20分"按A层检查单验收。
+> **《工程化资料包/》**（71n轮）：P1.1/P1.2/P2.2/P3/P4/P5/P6 七个工单各一份独立资料包——本项目专属TOGAF四域答案 + GB/T 8566过程落地表 + 模板四件套骨架清单 + A层定制检查单 + 期末G项目映射（与P2.1示范项目合为8工单全覆盖）。
+
+## 工程化项目（74号轮新增 · 第三种代码形态 · 8个工单全覆盖）
+
+> **《工程化项目/》**：把 71m/71n 轮的"示范项目 + 资料包"升级为**8 个工单各一个可运行的完整工程**，
+> 位于 `工程化项目/<slug>/`（W01_exercises … W08_ml_service），使 **8/8 工单**都有企业级代码实体（此前仅 1/8）。
+> 清单见 `工程化项目/README.md`。
+>
+> **每个项目 23 个文件**：`run.py` + `config/rules.yaml`（规则外置）+
+> `src/<pkg>/{config,core,io_utils,report,pipeline}.py` + `tests/` 三档测试 + `docs/01~08` 全套过程文档。
+> 其中 P5 自研**极简 ORM**（建表/倒排索引/查询计划 INDEX SCAN vs FULL SCAN，原理可见）、
+> P6 训练后**评估门禁硬阻断**（macro-F1 不达标即拒绝上线）。
+>
+> **标准落地**：GB/T 8566 / 9385 / 15532 / 8567 + **TOGAF 四域** + ADR-001。
+> 终验：**pytest 8/8 通过 · run.py 8/8 产出 report.txt**。
+
+## V2精简版授课PPT（71j新增·71k上下节去重·72轮精简至≤80页）
+
+> **《V2授课PPT/》**：课堂投屏版——**上节（单周第1次课）= 全量知识deck；下节（单周第2次课）= 精简实操deck（6-8页）**。
+> 72轮去重复/填充页后：**557页（16deck：上节55-66页 / 下节6-8页）**，**单册≤80页**达标（最大66页）。
+> 上下节去重后两线重复页归零（71k轮）；下节被删的递进知识详解在V1同课deck以深度版完整覆盖。
+> **三版口径：课堂投屏用V2 · 精讲骨架用V1（23页/deck·深度详解）· 深度讲义参考用旧版授课PPT（72轮后67-75页）**。
+> 效果图完成态页16/16保留（真实运行·参考实现）。
+
+
+
+> **《V2授课PPT/》**：旧版授课PPT（112页深度讲义版）的精简版——九类低信息量页面已删除
+> （知识点分隔小页/课堂即时练习/章节小结页/工具箱页/重复详解页/目录重复页/节奏重复页/虚拟指标页/快闪复述页），
+> 再经**72轮册内结构重复清除**，页码全部重编；效果图完成态页16/16保留。
+> 三版口径：**课堂授课用V2（55-66页/deck）· 自学参考用旧版授课PPT · 精讲骨架用V1（366页）**。
+
+## 期末工业级项目册（71c轮新增·20选1·每组≤9人）
+
+> **《期末工业级项目册-20选1.md/.docx》**：20个工业级期末项目（3-9人/组·第7周开题·第8周验收答辩）。
+> **工业级≠demo**：每项目必须回答四问——断电重启会怎样？并发扛得住吗？出问题查得到人吗？换机器跑得起来吗？
+> L1功能完整(6-7人)/L2+故障注入与性能实测(7-8人)/L3+平台化多协议(9人满编)；现场故障注入答辩（教师随机断网/坏数据/kill进程）。
+> **交付硬要求：GitHub或Gitee仓库+现场克隆演示；缺README或一键运行失败扣20%，无单测扣15%。**
+
 ## 目录结构
 
 ```
@@ -20,14 +65,14 @@
 
 | 周 | 工单 | starter | 交付物 | 决策点 |
 |----|------|---------|--------|--------|
-| 1 | P1.1 语法迁移五题 | p11_exercises.py | 5题+Git仓库 | 容器选型 |
-| 2 | P1.2 工程模板 | p12_template.py | 标准工程模板推送 | 目录结构/工具链 |
-| 3 | P2.1 数据管道 | p21_pipeline.py | 清洁数据+质量报告 | 缺失值策略/异常值判定 |
-| 4 | P2.2 特征提取 | p22_features.py | 30维特征矩阵 | 特征字典补齐策略 |
-| 5 | P3 仪表盘+日报 | p33_dashboard.py | Streamlit仪表盘+PDF日报 | 框架选型(Dash/Streamlit) |
-| 6 | P4 多源采集 | p41_collector.py | 三线程采集系统 | 并发模型(单线程/多线程/asyncio) |
-| 7 | P5 数据库 | p55_warehouse.py | SQLite数据仓库+ORM | SQL vs ORM |
-| 8 | P6 机器学习 | p66_ml_service.py | 诊断模型+推理服务 | 模型选型/部署形态 |
+| 1 | P1.1 语法迁移五题 | W01_exercises.py | 5题+Git仓库 | 容器选型 |
+| 2 | P1.2 工程模板 | W02_template.py | 标准工程模板推送 | 目录结构/工具链 |
+| 3 | P2.1 数据管道 | W03_pipeline.py | 清洁数据+质量报告 | 缺失值策略/异常值判定 |
+| 4 | P2.2 特征提取 | W04_features.py | 30维特征矩阵 | 特征字典补齐策略 |
+| 5 | P3 仪表盘+日报 | W05_dashboard.py | Streamlit仪表盘+PDF日报 | 框架选型(Dash/Streamlit) |
+| 6 | P4 多源采集 | W06_collector.py | 三线程采集系统 | 并发模型(单线程/多线程/asyncio) |
+| 7 | P5 数据库 | W07_warehouse.py | SQLite数据仓库+ORM | SQL vs ORM |
+| 8 | P6 机器学习 | W08_ml_service.py | 诊断模型+推理服务 | 模型选型/部署形态 |
 
 ## 决策三件套用法（每工单必做）
 
@@ -38,10 +83,44 @@
 
 ## 环境要点
 
-- Python 3.12+ + venv + Git（第2周起所有工单在模板仓库上开发）；
+- Python 3.12+ + conda环境(pp03) + Git（第2周起所有工单在模板仓库上开发）；
 - 数据库用 **SQLite**（零安装，文件即库），PostgreSQL为选做；
 - W5 可视化默认 **Streamlit**（`pip install streamlit plotly`，比Dash轻量）；离线wheel随包；
 - W6 复用 `../02-Python编程基础/虚拟产线/` 两个模拟器（或用本包 plc_simulator.py）。
+
+### 期末考核项目环境（pp09，学生自建）
+
+期末A/B/C三卷不再由考场预装环境，每位考生用Anaconda新建conda环境 **pp09**（Python 3.12），
+下列命令与屏显原样贴进个人工程README的“项目环境”小节——这是任务分析环节的第一份留痕证据。
+
+```bash
+conda create -n pp09 python=3.12 -y
+conda activate pp09            # 本身无屏显，记录其后 python -V 的返回即可
+python -V
+pip install pandas numpy matplotlib sqlalchemy jinja2
+python -c "import pandas,numpy,matplotlib,sqlalchemy,jinja2,sqlite3;print(pandas.__version__,numpy.__version__,matplotlib.__version__,sqlalchemy.__version__,jinja2.__version__,sqlite3.sqlite_version)"
+```
+
+三卷按题面各取所需，最小安装为：A卷 `pandas numpy matplotlib`；B卷 `pandas sqlalchemy`
+（sqlite3 是标准库，无需安装）；C卷 `pandas matplotlib jinja2`。
+
+教师机pp09实测版本（2026-11-04，与三份卷面“项目环境与运行提示”③一致）：
+
+| 组件 | 版本 | 说明 |
+| --- | --- | --- |
+| Python | 3.12.11 | `conda create -n pp09 python=3.12` 解析到的补丁版 |
+| pandas | 3.1.0 | 读CSV用 `pd.read_csv`，随卷csv带UTF-8 BOM |
+| numpy | 2.5.4 | A卷统计计算 |
+| matplotlib | 3.11.2 | A/C卷出图，须设 `font.sans-serif` 否则中文呈方框 |
+| SQLAlchemy | 2.1.8 | B卷ORM建表；`to_sql` 须 `if_exists="append"` |
+| Jinja2 | 3.1.6 | C卷日报模板渲染（与f-string拼接等效） |
+| SQLite | 3.50.2 | `sqlite3.sqlite_version`，零安装 |
+
+未安装的库：seaborn、plotly、openpyxl。题面白名单之外的库须自行联网安装，风险自担；
+交 `.xlsx` 需另装 openpyxl。机房无外网时改用 `conda install` 或本地离线源/wheel，
+版本与上表不一致一律以现场 `python -V`、`pip list` 实测为准，并在README“项目环境”写明差异与处理方式。
+
+pip下载慢属考场故障场景：立即举手，由教师切换conda源或本地离线源，不作为扣分项。
 
 ## 评分要点
 
